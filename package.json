@@ -1,0 +1,30 @@
+{
+  "name": "analytics-core",
+  "version": "0.1.0",
+  "description": "Shared JavaScript library for CSV validation and sales analytics",
+  "type": "module",
+  "main": "index.js",
+  "scripts": {
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:coverage": "vitest run --coverage"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/iolanta-pushchayenka/analytics-core.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/iolanta-pushchayenka/analytics-core/issues"
+  },
+  "homepage": "https://github.com/iolanta-pushchayenka/analytics-core#readme",
+  "devDependencies": {
+    "@vitest/coverage-v8": "^5.1.2",
+    "vitest": "^5.1.2"
+  },
+  "dependencies": {
+    "papaparse": "^5.7.1"
+  }
+}
