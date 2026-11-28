@@ -29,7 +29,9 @@ it("counts distinct IDs and includes signed and zero sales", () => {
 });
 
 it("returns no average when every sale lacks an order ID", () => {
-  expect(calculateAverageOrderValue([{ amount: "10", orderId: null }])).toBeNull();
+  expect(
+    calculateAverageOrderValue([{ amount: "10", orderId: null }]),
+  ).toBeNull();
 });
 
 it.each([
@@ -40,4 +42,39 @@ it.each([
   const rows = [{ amount, orderId: "A" }];
   expect(calculateTotalRevenue(rows)).toBe(amount);
   expect(calculateAverageOrderValue(rows)).toBe(expected);
+});
+
+// Verify exact revenue for whole-number sales.
+it("calculates total revenue for positive amounts", () => {
+  const rows = [{ amount: "100" }, { amount: "200" }];
+
+  expect(calculateTotalRevenue(rows)).toBe("300");
+});
+
+// Include negative amounts when calculating net revenue.
+it("calculates net revenue with returns", () => {
+  const rows = [{ amount: "100.50" }, { amount: "-20.25" }];
+
+  expect(calculateTotalRevenue(rows)).toBe("80.25");
+});
+
+// Preserve decimal precision without floating-point errors.
+it("calculates fractional revenue exactly", () => {
+  const rows = [{ amount: "0.10" }, { amount: "0.20" }];
+
+  expect(calculateTotalRevenue(rows)).toBe("0.3");
+});
+
+// Correctly aggregate multiple negative sales amounts.
+it("calculates negative net revenue", () => {
+  const rows = [{ amount: "-10.50" }, { amount: "-2.25" }];
+
+  expect(calculateTotalRevenue(rows)).toBe("-12.75");
+});
+
+// Avoid negative zero when positive and negative sales cancel out.
+it("returns zero when sales and returns cancel out", () => {
+  const rows = [{ amount: "10.50" }, { amount: "-10.50" }];
+
+  expect(calculateTotalRevenue(rows)).toBe("0");
 });

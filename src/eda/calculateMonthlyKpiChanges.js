@@ -5,19 +5,21 @@ import {
   calculateUniqueCustomers,
 } from "./calculateKpis.js";
 
-// Select two calendar months before the latest dataset month.
+// Select the latest dataset month and the preceding calendar month.
 export function selectComparisonMonths(rows) {
   const datedRows = rows.filter((row) => row.dateStatus === "valid");
 
   if (datedRows.length === 0) return null;
 
+  // Find the latest date in the uploaded dataset.
   const latestDate = datedRows.reduce(
     (latest, row) => (row.date > latest ? row.date : latest),
     datedRows[0].date,
   );
 
-  const latestMonth = latestDate.slice(0, 7);
+  const currentMonth = latestDate.slice(0, 7);
 
+  // Get the previous calendar month, including year transitions.
   const previousMonth = (month) => {
     const [year, number] = month.split("-").map(Number);
 
@@ -26,7 +28,6 @@ export function selectComparisonMonths(rows) {
       : `${year}-${String(number - 1).padStart(2, "0")}`;
   };
 
-  const currentMonth = previousMonth(latestMonth);
   const comparisonMonth = previousMonth(currentMonth);
 
   return {

@@ -1,26 +1,26 @@
-// Calculate total signed revenue from eligible records.
+// Calculate total signed revenue using exact decimal arithmetic.
 export function calculateTotalRevenue(rows) {
   let total = 0n;
 
   for (const row of rows) {
-    const [integer, fraction = ""] = row.amount.split(".");
+    const negative = row.amount.startsWith("-");
+    const [integer, fraction = ""] = row.amount.replace(/^-/, "").split(".");
 
-    const units = BigInt(integer) * 1000000n;
-    const decimals = BigInt(fraction.padEnd(6, "0"));
+    const units = BigInt(integer) * 1000000n + BigInt(fraction.padEnd(6, "0"));
 
-    total += row.amount.startsWith("-") ? units - decimals : units + decimals;
+    total += negative ? -units : units;
   }
 
   const negative = total < 0n;
   const absolute = negative ? -total : total;
 
   const whole = absolute / 1000000n;
-  const cents = (absolute % 1000000n)
+  const decimals = (absolute % 1000000n)
     .toString()
     .padStart(6, "0")
     .replace(/0+$/, "");
 
-  return `${negative ? "-" : ""}${whole}${cents ? "." + cents : ""}`;
+  return `${negative ? "-" : ""}${whole}${decimals ? "." + decimals : ""}`;
 }
 
 // Count unique orders among records with valid amounts.
