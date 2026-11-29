@@ -81,14 +81,47 @@ describe("detectDataFormats", () => {
     expect(result.amount.suggestedFormat).toBe("us");
   });
 
-  // Avoid guessing a decimal separator from whole numbers.
-  it("reports ambiguous amounts for whole numbers", () => {
+  // Plain integers can safely use the DOT format.
+  it("detects DOT for plain integers", () => {
     const rows = createRows(["2026-01-01", "2026-01-02"], ["100", "200"]);
+
+    const result = detectDataFormats(rows, mapping);
+
+    expect(result.amount.status).toBe("detected");
+    expect(result.amount.suggestedFormat).toBe("dot");
+  });
+
+  // DOT and US are equivalent for ungrouped decimal-point values.
+  it("resolves equivalent DOT and US formats", () => {
+    const rows = createRows(
+      ["2026-01-01", "2026-01-02", "2026-01-03"],
+      ["100.50", "250.75", "1234.56"],
+    );
+
+    const result = detectDataFormats(rows, mapping);
+
+    expect(result.amount.status).toBe("detected");
+    expect(result.amount.suggestedFormat).toBe("dot");
+  });
+
+  // Do not guess when a dot may represent thousands.
+  it("keeps potentially ambiguous thousands separators", () => {
+    const rows = createRows(["2026-01-01", "2026-01-02"], ["1.250", "2.500"]);
 
     const result = detectDataFormats(rows, mapping);
 
     expect(result.amount.status).toBe("ambiguous");
     expect(result.amount.suggestedFormat).toBeNull();
+  });
+
+  // Date ambiguity must remain unchanged.
+  it("does not automatically resolve ambiguous dates", () => {
+    const rows = createRows(["05/06/2026", "07/08/2026"], ["100.50", "200.75"]);
+
+    const result = detectDataFormats(rows, mapping);
+
+    expect(result.date.status).toBe("ambiguous");
+    expect(result.date.suggestedFormat).toBeNull();
   });
 
   // Handle empty data without selecting a format.

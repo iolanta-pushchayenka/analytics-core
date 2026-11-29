@@ -17,7 +17,7 @@ function isValidResult(result) {
   return result.status === "valid" || result.status === "negative";
 }
 
-// Evaluate how well each supported format matches the column.
+// Evaluate how well each format matches the column values.
 function evaluateFormats(values, formats, normalize) {
   return formats
     .map((format) => {
@@ -41,8 +41,43 @@ function evaluateFormats(values, formats, normalize) {
     .sort((a, b) => b.validCount - a.validCount);
 }
 
-// Detect a format only when one candidate has a clear advantage.
-function detectColumnFormat(rows, column, formats, normalize) {
+// Resolve only clearly equivalent amount-format matches.
+function resolveEquivalentAmountFormats(values, candidates) {
+  const bestCoverage = candidates[0]?.coverage ?? 0;
+
+  const tiedFormats = candidates
+    .filter((candidate) => candidate.coverage === bestCoverage)
+    .map((candidate) => candidate.format);
+
+  // Plain integers have no decimal or thousands separators.
+  const allIntegers = values.every((value) =>
+    /^[+-]?\d+$/.test(String(value).trim()),
+  );
+
+  if (allIntegers && tiedFormats.includes(AMOUNT_FORMATS.DOT)) {
+    return AMOUNT_FORMATS.DOT;
+  }
+
+  // Decimal-point values with one or two fractional digits.
+  const allPlainDecimals = values.every((value) =>
+    /^[+-]?\d+(?:\.\d{1,2})?$/.test(String(value).trim()),
+  );
+
+  if (!allPlainDecimals) {
+    return null;
+  }
+
+  // DOT and US interpret these ungrouped values identically.
+  const onlyDotAndUs =
+    tiedFormats.length === 2 &&
+    tiedFormats.includes(AMOUNT_FORMATS.DOT) &&
+    tiedFormats.includes(AMOUNT_FORMATS.US);
+
+  return onlyDotAndUs ? AMOUNT_FORMATS.DOT : null;
+}
+
+// Detect a format when the available evidence is sufficiently clear.
+function detectColumnFormat(rows, column, formats, normalize, fieldType) {
   if (!column) {
     return {
       status: "unavailable",
@@ -76,7 +111,7 @@ function detectColumnFormat(rows, column, formats, normalize) {
 
   const advantage = second ? best.coverage - second.coverage : best.coverage;
 
-  // Low coverage suggests mixed formats or unsupported values.
+  // Low coverage suggests mixed or invalid values.
   if (best.coverage < MIN_COVERAGE) {
     return {
       status: "mixed_or_invalid",
@@ -85,7 +120,20 @@ function detectColumnFormat(rows, column, formats, normalize) {
     };
   }
 
-  // Similar scores mean the format cannot be chosen confidently.
+  // Check safe equivalence cases for amount formats.
+  if (fieldType === "amount" && advantage < MIN_ADVANTAGE) {
+    const equivalentFormat = resolveEquivalentAmountFormats(values, candidates);
+
+    if (equivalentFormat) {
+      return {
+        status: "detected",
+        suggestedFormat: equivalentFormat,
+        candidates,
+      };
+    }
+  }
+
+  // Similar scores with unresolved interpretations are ambiguous.
   if (advantage < MIN_ADVANTAGE) {
     return {
       status: "ambiguous",
@@ -112,12 +160,19 @@ export function detectDataFormats(rows, mapping) {
   }
 
   return {
-    date: detectColumnFormat(rows, mapping.date, DATE_VALUES, normalizeDate),
+    date: detectColumnFormat(
+      rows,
+      mapping.date,
+      DATE_VALUES,
+      normalizeDate,
+      "date",
+    ),
     amount: detectColumnFormat(
       rows,
       mapping.amount,
       AMOUNT_VALUES,
       normalizeAmount,
+      "amount",
     ),
   };
 }
