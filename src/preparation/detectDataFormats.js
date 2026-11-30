@@ -7,6 +7,15 @@ const MIN_ADVANTAGE = 0.05;
 const DATE_VALUES = Object.values(DATE_FORMATS);
 const AMOUNT_VALUES = Object.values(AMOUNT_FORMATS);
 
+// Prefer formats without thousands separators when results are equivalent.
+const AMOUNT_PREFERENCE = [
+  AMOUNT_FORMATS.DOT,
+  AMOUNT_FORMATS.COMMA,
+  AMOUNT_FORMATS.US,
+  AMOUNT_FORMATS.EU_DOT,
+  AMOUNT_FORMATS.EU_SPACE,
+];
+
 // Check whether a CSV cell contains a non-empty value.
 function hasValue(value) {
   return value !== null && value !== undefined && String(value).trim() !== "";
@@ -41,7 +50,7 @@ function evaluateFormats(values, formats, normalize) {
     .sort((a, b) => b.validCount - a.validCount);
 }
 
-// Resolve only clearly equivalent amount-format matches.
+// Compare actual normalized values for equally ranked amount formats.
 function resolveEquivalentAmountFormats(values, candidates) {
   const bestCoverage = candidates[0]?.coverage ?? 0;
 
@@ -49,31 +58,36 @@ function resolveEquivalentAmountFormats(values, candidates) {
     .filter((candidate) => candidate.coverage === bestCoverage)
     .map((candidate) => candidate.format);
 
-  // Plain integers have no decimal or thousands separators.
-  const allIntegers = values.every((value) =>
-    /^[+-]?\d+$/.test(String(value).trim()),
-  );
-
-  if (allIntegers && tiedFormats.includes(AMOUNT_FORMATS.DOT)) {
-    return AMOUNT_FORMATS.DOT;
-  }
-
-  // Decimal-point values with one or two fractional digits.
-  const allPlainDecimals = values.every((value) =>
-    /^[+-]?\d+(?:\.\d{1,2})?$/.test(String(value).trim()),
-  );
-
-  if (!allPlainDecimals) {
+  if (tiedFormats.length < 2) {
     return null;
   }
 
-  // DOT and US interpret these ungrouped values identically.
-  const onlyDotAndUs =
-    tiedFormats.length === 2 &&
-    tiedFormats.includes(AMOUNT_FORMATS.DOT) &&
-    tiedFormats.includes(AMOUNT_FORMATS.US);
+  const referenceFormat = tiedFormats[0];
 
-  return onlyDotAndUs ? AMOUNT_FORMATS.DOT : null;
+  for (const value of values) {
+    const reference = normalizeAmount(value, referenceFormat);
+    const referenceValid = isValidResult(reference);
+
+    for (const format of tiedFormats.slice(1)) {
+      const current = normalizeAmount(value, format);
+      const currentValid = isValidResult(current);
+
+      // Formats must recognize exactly the same records.
+      if (referenceValid !== currentValid) {
+        return null;
+      }
+
+      // Recognized values must have identical numeric meaning.
+      if (referenceValid && reference.value !== current.value) {
+        return null;
+      }
+    }
+  }
+
+  // Choose a deterministic format when interpretations match.
+  return (
+    AMOUNT_PREFERENCE.find((format) => tiedFormats.includes(format)) ?? null
+  );
 }
 
 // Detect a format when the available evidence is sufficiently clear.
@@ -120,7 +134,7 @@ function detectColumnFormat(rows, column, formats, normalize, fieldType) {
     };
   }
 
-  // Check safe equivalence cases for amount formats.
+  // Resolve equivalent amount formats using normalized values.
   if (fieldType === "amount" && advantage < MIN_ADVANTAGE) {
     const equivalentFormat = resolveEquivalentAmountFormats(values, candidates);
 

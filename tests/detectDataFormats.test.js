@@ -138,4 +138,40 @@ describe("detectDataFormats", () => {
       "Dataset rows must be an array",
     );
   });
+
+  // Equivalent DOT and US formats can contain up to six decimal places.
+  it("detects DOT for equivalent amounts with six decimal places", () => {
+    const rows = createRows(
+      ["2026-01-01", "2026-01-02"],
+      ["100.123456", "250.500"],
+    );
+
+    const result = detectDataFormats(rows, mapping);
+
+    expect(result.amount.status).toBe("detected");
+    expect(result.amount.suggestedFormat).toBe("dot");
+  });
+
+  // Different numeric interpretations must require confirmation.
+  it("keeps formats ambiguous when normalized amounts differ", () => {
+    const rows = createRows(["2026-01-01", "2026-01-02"], ["1.250", "2.500"]);
+
+    const result = detectDataFormats(rows, mapping);
+
+    expect(result.amount.status).toBe("ambiguous");
+    expect(result.amount.suggestedFormat).toBeNull();
+  });
+
+  // Negative decimal amounts are supported by the same equivalence rules.
+  it("detects DOT for equivalent negative amounts", () => {
+    const rows = createRows(
+      ["2026-01-01", "2026-01-02"],
+      ["-100.123456", "250.50"],
+    );
+
+    const result = detectDataFormats(rows, mapping);
+
+    expect(result.amount.status).toBe("detected");
+    expect(result.amount.suggestedFormat).toBe("dot");
+  });
 });
