@@ -349,12 +349,6 @@ describe("runForecast", () => {
             test: { regression: { metrics: { mae: 15 } } }
         };
 
-        const finalForecast = {
-            horizon: 7,
-            regression: [],
-            naive: []
-        };
-
         calculateDailyRevenue.mockReturnValue([]);
         prepareDailySeries.mockReturnValue({ series, summary });
         splitTimeSeries.mockReturnValue(split);
