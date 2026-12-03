@@ -36,3 +36,50 @@ export {
 export { profileDataset } from "./preparation/profileDataset.js";
 
 export { detectDataFormats } from "./preparation/detectDataFormats.js";
+
+// Forecasting data preparation.
+export { calculateDailyRevenue } from "./forecasts/calculateDailyRevenue.js";
+export { prepareDailySeries } from "./forecasts/prepareDailySeries.js";
+
+export { splitTimeSeries } from "./forecasts/splitTimeSeries.js";
+
+// Regression feature engineering.
+export {
+    buildDateFeatures,
+    buildRegressionFeatures
+} from "./forecasts/buildRegressionFeatures.js";
+
+// Linear regression training.
+export {
+    validateRegressionData,
+    trainLinearRegression
+} from "./forecasts/trainLinearRegression.js";
+
+// Linear regression predictions.
+export {
+    predictFromFeatures,
+    predictRevenue
+} from "./forecasts/predictRevenue.js";
+
+// Naïve baseline forecasting.
+export { calculateNaiveForecast } from "./forecasts/calculateNaiveForecast.js";
+
+// Forecast quality metrics.
+export { calculateForecastMetrics } from "./forecasts/calculateForecastMetrics.js";
+
+// Forecast evaluation and rolling windows.
+export {
+    createForecastWindow,
+    evaluateForecastWindow,
+    createEvaluationWindows,
+    evaluateForecastPeriod
+} from "./forecasts/evaluateForecast.js";
+
+// Full forecasting pipeline.
+export {
+    prepareForecastData,
+    splitForecastData,
+    evaluateForecastSplits,
+    generateFinalForecast,
+    runForecast
+} from "./forecasts/runForecast.js";

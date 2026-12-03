@@ -1,0 +1,5131 @@
+{
+  "dataset": "Sample Superstore",
+  "inputRows": 9994,
+  "eligibleRows": 9994,
+  "preparationReport": {
+    "totalRows": 9994,
+    "validDateRows": 9994,
+    "validAmountRows": 9994,
+    "validSalesRows": 9994,
+    "missingDates": 0,
+    "invalidDates": 0,
+    "missingAmounts": 0,
+    "invalidAmounts": 0,
+    "negativeAmounts": 0,
+    "zeroAmounts": 0,
+    "highValueOutlierCount": 1167,
+    "missingCustomerIds": 0
+  },
+  "integrity": {
+    "status": "passed",
+    "violations": []
+  },
+  "forecasting": {
+    "dataQuality": {
+      "totalDays": 1458,
+      "observedDays": 1237,
+      "missingDays": 221,
+      "missingPercentage": 15.157750342935527
+    },
+    "split": {
+      "trainDays": 1020,
+      "validationDays": 218,
+      "testDays": 220
+    },
+    "evaluation": {
+      "validation": {
+        "startDate": "2016-10-19",
+        "endDate": "2017-05-24",
+        "horizon": 7,
+        "totalDays": 218,
+        "evaluatedDays": 187,
+        "coverage": 0.8577981651376146,
+        "windows": [
+          {
+            "originDate": "2016-10-18",
+            "horizon": 7,
+            "regression": {
+              "predictions": [
+                {
+                  "date": "2016-10-19",
+                  "predictedRevenue": 1163.9846829018516
+                },
+                {
+                  "date": "2016-10-20",
+                  "predictedRevenue": 1770.5850549671893
+                },
+                {
+                  "date": "2016-10-21",
+                  "predictedRevenue": 2061.528361501432
+                },
+                {
+                  "date": "2016-10-22",
+                  "predictedRevenue": 1611.2245863262883
+                },
+                {
+                  "date": "2016-10-23",
+                  "predictedRevenue": 1957.3712322971348
+                },
+                {
+                  "date": "2016-10-24",
+                  "predictedRevenue": 2226.4948075508337
+                },
+                {
+                  "date": "2016-10-25",
+                  "predictedRevenue": 2127.8316516192635
+                }
+              ],
+              "metrics": {
+                "mae": 1972.0394952098795,
+                "rmse": 2650.928446863219,
+                "evaluatedCount": 6
+              }
+            },
+            "naive": {
+              "predictions": [
+                {
+                  "date": "2016-10-19",
+                  "predictedRevenue": 307.92
+                },
+                {
+                  "date": "2016-10-20",
+                  "predictedRevenue": 307.92
+                },
+                {
+                  "date": "2016-10-21",
+                  "predictedRevenue": 307.92
+                },
+                {
+                  "date": "2016-10-22",
+                  "predictedRevenue": 307.92
+                },
+                {
+                  "date": "2016-10-23",
+                  "predictedRevenue": 307.92
+                },
+                {
+                  "date": "2016-10-24",
+                  "predictedRevenue": 307.92
+                },
+                {
+                  "date": "2016-10-25",
+                  "predictedRevenue": 307.92
+                }
+              ],
+              "metrics": {
+                "mae": 1682.4476666666667,
+                "rmse": 3168.0154076168883,
+                "evaluatedCount": 6
+              }
+            },
+            "coverage": 0.8571428571428571
+          },
+          {
+            "originDate": "2016-10-25",
+            "horizon": 7,
+            "regression": {
+              "predictions": [
+                {
+                  "date": "2016-10-26",
+                  "predictedRevenue": 1168.4884047591197
+                },
+                {
+                  "date": "2016-10-27",
+                  "predictedRevenue": 1766.7315217355026
+                },
+                {
+                  "date": "2016-10-28",
+                  "predictedRevenue": 2109.585932084678
+                },
+                {
+                  "date": "2016-10-29",
+                  "predictedRevenue": 1605.696406758232
+                },
+                {
+                  "date": "2016-10-30",
+                  "predictedRevenue": 1950.9047119380828
+                },
+                {
+                  "date": "2016-10-31",
+                  "predictedRevenue": 2224.727779964248
+                },
+                {
+                  "date": "2016-11-01",
+                  "predictedRevenue": 2121.4319767165725
+                }
+              ],
+              "metrics": {
+                "mae": 1339.608484183244,
+                "rmse": 1398.7878941000977,
+                "evaluatedCount": 6
+              }
+            },
+            "naive": {
+              "predictions": [
+                {
+                  "date": "2016-10-26",
+                  "predictedRevenue": 783.96
+                },
+                {
+                  "date": "2016-10-27",
+                  "predictedRevenue": 783.96
+                },
+                {
+                  "date": "2016-10-28",
+                  "predictedRevenue": 783.96
+                },
+                {
+                  "date": "2016-10-29",
+                  "predictedRevenue": 783.96
+                },
+                {
+                  "date": "2016-10-30",
+                  "predictedRevenue": 783.96
+                },
+                {
+                  "date": "2016-10-31",
+                  "predictedRevenue": 783.96
+                },
+                {
+                  "date": "2016-11-01",
+                  "predictedRevenue": 783.96
+                }
+              ],
+              "metrics": {
+                "mae": 1147.4633333333334,
+                "rmse": 1540.4442367889637,
+                "evaluatedCount": 6
+              }
+            },
+            "coverage": 0.8571428571428571
+          },
+          {
+            "originDate": "2016-11-01",
+            "horizon": 7,
+            "regression": {
+              "predictions": [
+                {
+                  "date": "2016-11-02",
+                  "predictedRevenue": 1159.539530845587
+                },
+                {
+                  "date": "2016-11-03",
+                  "predictedRevenue": 1753.9875278888717
+                },
+                {
+                  "date": "2016-11-04",
+                  "predictedRevenue": 2108.0284534395064
+                },
+                {
+                  "date": "2016-11-05",
+                  "predictedRevenue": 1588.1875569548943
+                },
+                {
+                  "date": "2016-11-06",
+                  "predictedRevenue": 1930.9179609650366
+                },
+                {
+                  "date": "2016-11-07",
+                  "predictedRevenue": 2228.267050144874
+                },
+                {
+                  "date": "2016-11-08",
+                  "predictedRevenue": 2100.5264632622866
+                }
+              ],
+              "metrics": {
+                "mae": 1725.7991059665294,
+                "rmse": 1807.9671835765528,
+                "evaluatedCount": 6
+              }
+            },
+            "naive": {
+              "predictions": [
+                {
+                  "date": "2016-11-02",
+                  "predictedRevenue": 453.374
+                },
+                {
+                  "date": "2016-11-03",
+                  "predictedRevenue": 453.374
+                },
+                {
+                  "date": "2016-11-04",
+                  "predictedRevenue": 453.374
+                },
+                {
+                  "date": "2016-11-05",
+                  "predictedRevenue": 453.374
+                },
+                {
+                  "date": "2016-11-06",
+                  "predictedRevenue": 453.374
+                },
+                {
+                  "date": "2016-11-07",
+                  "predictedRevenue": 453.374
+                },
+                {
+                  "date": "2016-11-08",
+                  "predictedRevenue": 453.374
+                }
+              ],
+              "metrics": {
+                "mae": 2469.3148,
+                "rmse": 2864.391172370813,
+                "evaluatedCount": 6
+              }
+            },
+            "coverage": 0.8571428571428571
+          },
+          {
+            "originDate": "2016-11-08",
+            "horizon": 7,
+            "regression": {
+              "predictions": [
+                {
+                  "date": "2016-11-09",
+                  "predictedRevenue": 1184.8202153705763
+                },
+                {
+                  "date": "2016-11-10",
+                  "predictedRevenue": 1792.482654469087
+                },
+                {
+                  "date": "2016-11-11",
+                  "predictedRevenue": 2143.5333133585455
+                },
+                {
+                  "date": "2016-11-12",
+                  "predictedRevenue": 1629.0215029692827
+                },
+                {
+                  "date": "2016-11-13",
+                  "predictedRevenue": 1944.5032781574887
+                },
+                {
+                  "date": "2016-11-14",
+                  "predictedRevenue": 2261.9935287791004
+                },
+                {
+                  "date": "2016-11-15",
+                  "predictedRevenue": 2114.5662668874293
+                }
+              ],
+              "metrics": {
+                "mae": 1609.4828101070918,
+                "rmse": 2035.1735900066808,
+                "evaluatedCount": 7
+              }
+            },
+            "naive": {
+              "predictions": [
+                {
+                  "date": "2016-11-09",
+                  "predictedRevenue": 993.9
+                },
+                {
+                  "date": "2016-11-10",
+                  "predictedRevenue": 993.9
+                },
+                {
+                  "date": "2016-11-11",
+                  "predictedRevenue": 993.9
+                },
+                {
+                  "date": "2016-11-12",
+                  "predictedRevenue": 993.9
+                },
+                {
+                  "date": "2016-11-13",
+                  "predictedRevenue": 993.9
+                },
+                {
+                  "date": "2016-11-14",
+                  "predictedRevenue": 993.9
+                },
+                {
+                  "date": "2016-11-15",
+                  "predictedRevenue": 993.9
+                }
+              ],
+              "metrics": {
+                "mae": 2428.308571428571,
+                "rmse": 2763.4614640042605,
+                "evaluatedCount": 7
+              }
+            },
+            "coverage": 1
+          },
+          {
+            "originDate": "2016-11-15",
+            "horizon": 7,
+            "regression": {
+              "predictions": [
+                {
+                  "date": "2016-11-16",
+                  "predictedRevenue": 1215.0407859041009
+                },
+                {
+                  "date": "2016-11-17",
+                  "predictedRevenue": 1849.4658228577923
+                },
+                {
+                  "date": "2016-11-18",
+                  "predictedRevenue": 2199.103617591538
+                },
+                {
+                  "date": "2016-11-19",
+                  "predictedRevenue": 1686.574405530364
+                },
+                {
+                  "date": "2016-11-20",
+                  "predictedRevenue": 1985.954500502487
+                },
+                {
+                  "date": "2016-11-21",
+                  "predictedRevenue": 2300.878990435463
+                },
+                {
+                  "date": "2016-11-22",
+                  "predictedRevenue": 2150.5863927457885
+                }
+              ],
+              "metrics": {
+                "mae": 1390.7074684827835,
+                "rmse": 1429.1947310236346,
+                "evaluatedCount": 7
+              }
+            },
+            "naive": {
+              "predictions": [
+                {
+                  "date": "2016-11-16",
+                  "predictedRevenue": 2145.718
+                },
+                {
+                  "date": "2016-11-17",
+                  "predictedRevenue": 2145.718
+                },
+                {
+                  "date": "2016-11-18",
+                  "predictedRevenue": 2145.718
+                },
+                {
+                  "date": "2016-11-19",
+                  "predictedRevenue": 2145.718
+                },
+                {
+                  "date": "2016-11-20",
+                  "predictedRevenue": 2145.718
+                },
+                {
+                  "date": "2016-11-21",
+                  "predictedRevenue": 2145.718
+                },
+                {
+                  "date": "2016-11-22",
+                  "predictedRevenue": 2145.718
+                }
+              ],
+              "metrics": {
+                "mae": 1593.516857142857,
+                "rmse": 1654.3091212657755,
+                "evaluatedCount": 7
+              }
+            },
+            "coverage": 1
+          },
+          {
+            "originDate": "2016-11-22",
+            "horizon": 7,
+            "regression": {
+              "predictions": [
+                {
+                  "date": "2016-11-23",
+                  "predictedRevenue": 1188.9079133625348
+                },
+                {
+                  "date": "2016-11-24",
+                  "predictedRevenue": 1827.0472096981089
+                },
+                {
+                  "date": "2016-11-25",
+                  "predictedRevenue": 2202.8649578387544
+                },
+                {
+                  "date": "2016-11-26",
+                  "predictedRevenue": 1670.6355674603437
+                },
+                {
+                  "date": "2016-11-27",
+                  "predictedRevenue": 1985.1511999775933
+                },
+                {
+                  "date": "2016-11-28",
+                  "predictedRevenue": 2284.1151288951182
+                },
+                {
+                  "date": "2016-11-29",
+                  "predictedRevenue": 2127.1614877427774
+                }
+              ],
+              "metrics": {
+                "mae": 3056.4735338843684,
+                "rmse": 3863.8579850754927,
+                "evaluatedCount": 7
+              }
+            },
+            "naive": {
+              "predictions": [
+                {
+                  "date": "2016-11-23",
+                  "predictedRevenue": 317.044
+                },
+                {
+                  "date": "2016-11-24",
+                  "predictedRevenue": 317.044
+                },
+                {
+                  "date": "2016-11-25",
+                  "predictedRevenue": 317.044
+                },
+                {
+                  "date": "2016-11-26",
+                  "predictedRevenue": 317.044
+                },
+                {
+                  "date": "2016-11-27",
+                  "predictedRevenue": 317.044
+                },
+                {
+                  "date": "2016-11-28",
+                  "predictedRevenue": 317.044
+                },
+                {
+                  "date": "2016-11-29",
+                  "predictedRevenue": 317.044
+                }
+              ],
+              "metrics": {
+                "mae": 3775.7290000000003,
+                "rmse": 4947.517675775586,
+                "evaluatedCount": 7
+              }
+            },
+            "coverage": 1
+          },
+          {
+            "originDate": "2016-11-29",
+            "horizon": 7,
+            "regression": {
+              "predictions": [
+                {
+                  "date": "2016-11-30",
+                  "predictedRevenue": 1230.9742912393453
+                },
+                {
+                  "date": "2016-12-01",
+                  "predictedRevenue": 1911.1876746551898
+                },
+                {
+                  "date": "2016-12-02",
+                  "predictedRevenue": 2294.67142611957
+                },
+                {
+                  "date": "2016-12-03",
+                  "predictedRevenue": 1765.8873431831516
+                },
+                {
+                  "date": "2016-12-04",
+                  "predictedRevenue": 2031.9604325944588
+                },
+                {
+                  "date": "2016-12-05",
+                  "predictedRevenue": 2342.637591535058
+                },
+                {
+                  "date": "2016-12-06",
+                  "predictedRevenue": 2164.2171990465226
+                }
+              ],
+              "metrics": {
+                "mae": 2476.4389270420443,
+                "rmse": 2939.372352200476,
+                "evaluatedCount": 7
+              }
+            },
+            "naive": {
+              "predictions": [
+                {
+                  "date": "2016-11-30",
+                  "predictedRevenue": 300.592
+                },
+                {
+                  "date": "2016-12-01",
+                  "predictedRevenue": 300.592
+                },
+                {
+                  "date": "2016-12-02",
+                  "predictedRevenue": 300.592
+                },
+                {
+                  "date": "2016-12-03",
+                  "predictedRevenue": 300.592
+                },
+                {
+                  "date": "2016-12-04",
+                  "predictedRevenue": 300.592
+                },
+                {
+                  "date": "2016-12-05",
+                  "predictedRevenue": 300.592
+                },
+                {
+                  "date": "2016-12-06",
+                  "predictedRevenue": 300.592
+                }
+              ],
+              "metrics": {
+                "mae": 3753.6358571428573,
+                "rmse": 4344.9947053930755,
+                "evaluatedCount": 7
+              }
+            },
+            "coverage": 1
+          },
+          {
+            "originDate": "2016-12-06",
+            "horizon": 7,
+            "regression": {
+              "predictions": [
+                {
+                  "date": "2016-12-07",
+                  "predictedRevenue": 1282.6310836514435
+                },
+                {
+                  "date": "2016-12-08",
+                  "predictedRevenue": 2002.8361181026842
+                },
+                {
+                  "date": "2016-12-09",
+                  "predictedRevenue": 2361.4906951468056
+                },
+                {
+                  "date": "2016-12-10",
+                  "predictedRevenue": 1839.0080527372954
+                },
+                {
+                  "date": "2016-12-11",
+                  "predictedRevenue": 2072.893532917041
+                },
+                {
+                  "date": "2016-12-12",
+                  "predictedRevenue": 2412.707373994226
+                },
+                {
+                  "date": "2016-12-13",
+                  "predictedRevenue": 2227.8809857156057
+                }
+              ],
+              "metrics": {
+                "mae": 1721.2850585166027,
+                "rmse": 2148.5370673509083,
+                "evaluatedCount": 6
+              }
+            },
+            "naive": {
+              "predictions": [
+                {
+                  "date": "2016-12-07",
+                  "predictedRevenue": 3878.276
+                },
+                {
+                  "date": "2016-12-08",
+                  "predictedRevenue": 3878.276
+                },
+                {
+                  "date": "2016-12-09",
+                  "predictedRevenue": 3878.276
+                },
+                {
+                  "date": "2016-12-10",
+                  "predictedRevenue": 3878.276
+                },
+                {
+                  "date": "2016-12-11",
+                  "predictedRevenue": 3878.276
+                },
+                {
+                  "date": "2016-12-12",
+                  "predictedRevenue": 3878.276
+                },
+                {
+                  "date": "2016-12-13",
+                  "predictedRevenue": 3878.276
+                }
+              ],
+              "metrics": {
+                "mae": 1679.5835,
+                "rmse": 1857.744809345774,
+                "evaluatedCount": 6
+              }
+            },
+            "coverage": 0.8571428571428571
+          },
+          {
+            "originDate": "2016-12-13",
+            "horizon": 7,
+            "regression": {
+              "predictions": [
+                {
+                  "date": "2016-12-14",
+                  "predictedRevenue": 1309.1330014054465
+                },
+                {
+                  "date": "2016-12-15",
+                  "predictedRevenue": 2048.3057707984935
+                },
+                {
+                  "date": "2016-12-16",
+                  "predictedRevenue": 2382.165418397082
+                },
+                {
+                  "date": "2016-12-17",
+                  "predictedRevenue": 1873.948597700437
+                },
+                {
+                  "date": "2016-12-18",
+                  "predictedRevenue": 2124.5663940096806
+                },
+                {
+                  "date": "2016-12-19",
+                  "predictedRevenue": 2434.006412236139
+                },
+                {
+                  "date": "2016-12-20",
+                  "predictedRevenue": 2244.467782753406
+                }
+              ],
+              "metrics": {
+                "mae": 3112.810693183352,
+                "rmse": 4493.154697782855,
+                "evaluatedCount": 7
+              }
+            },
+            "naive": {
+              "predictions": [
+                {
+                  "date": "2016-12-14",
+                  "predictedRevenue": 1194.088
+                },
+                {
+                  "date": "2016-12-15",
+                  "predictedRevenue": 1194.088
+                },
+                {
+                  "date": "2016-12-16",
+                  "predictedRevenue": 1194.088
+                },
+                {
+                  "date": "2016-12-17",
+                  "predictedRevenue": 1194.088
+                },
+                {
+                  "date": "2016-12-18",
+                  "predictedRevenue": 1194.088
+                },
+                {
+                  "date": "2016-12-19",
+                  "predictedRevenue": 1194.088
+                },
+                {
+                  "date": "2016-12-20",
+                  "predictedRevenue": 1194.088
+                }
+              ],
+              "metrics": {
+                "mae": 2951.5444285714284,
+                "rmse": 4764.639178125709,
+                "evaluatedCount": 7
+              }
+            },
+            "coverage": 1
+          },
+          {
+            "originDate": "2016-12-20",
+            "horizon": 7,
+            "regression": {
+              "predictions": [
+                {
+                  "date": "2016-12-21",
+                  "predictedRevenue": 1343.2075232197415
+                },
+                {
+                  "date": "2016-12-22",
+                  "predictedRevenue": 2084.1031210341835
+                },
+                {
+                  "date": "2016-12-23",
+                  "predictedRevenue": 2406.5735634970274
+                },
+                {
+                  "date": "2016-12-24",
+                  "predictedRevenue": 1978.7508693452685
+                },
+                {
+                  "date": "2016-12-25",
+                  "predictedRevenue": 2194.329001576076
+                },
+                {
+                  "date": "2016-12-26",
+                  "predictedRevenue": 2459.698274071369
+                },
+                {
+                  "date": "2016-12-27",
+                  "predictedRevenue": 2265.5270868070916
+                }
+              ],
+              "metrics": {
+                "mae": 2645.1321310308017,
+                "rmse": 3931.946320429082,
+                "evaluatedCount": 6
+              }
+            },
+            "naive": {
+              "predictions": [
+                {
+                  "date": "2016-12-21",
+                  "predictedRevenue": 134.54
+                },
+                {
+                  "date": "2016-12-22",
+                  "predictedRevenue": 134.54
+                },
+                {
+                  "date": "2016-12-23",
+                  "predictedRevenue": 134.54
+                },
+                {
+                  "date": "2016-12-24",
+                  "predictedRevenue": 134.54
+                },
+                {
+                  "date": "2016-12-25",
+                  "predictedRevenue": 134.54
+                },
+                {
+                  "date": "2016-12-26",
+                  "predictedRevenue": 134.54
+                },
+                {
+                  "date": "2016-12-27",
+                  "predictedRevenue": 134.54
+                }
+              ],
+              "metrics": {
+                "mae": 3736.1613333333335,
+                "rmse": 5188.0352212123935,
+                "evaluatedCount": 6
+              }
+            },
+            "coverage": 0.8571428571428571
+          },
+          {
+            "originDate": "2016-12-27",
+            "horizon": 7,
+            "regression": {
+              "predictions": [
+                {
+                  "date": "2016-12-28",
+                  "predictedRevenue": 1384.9412524282727
+                },
+                {
+                  "date": "2016-12-29",
+                  "predictedRevenue": 2106.165660063297
+                },
+                {
+                  "date": "2016-12-30",
+                  "predictedRevenue": 2476.186020106709
+                },
+                {
+                  "date": "2016-12-31",
+                  "predictedRevenue": 2016.2894635993994
+                },
+                {
+                  "date": "2017-01-01",
+                  "predictedRevenue": 2288.1891688759115
+                },
+                {
+                  "date": "2017-01-02",
+                  "predictedRevenue": 2493.430357214545
+                },
+                {
+                  "date": "2017-01-03",
+                  "predictedRevenue": 2294.0175899331866
+                }
+              ],
+              "metrics": {
+                "mae": 876.5670432988414,
+                "rmse": 1008.808259641752,
+                "evaluatedCount": 6
+              }
+            },
+            "naive": {
+              "predictions": [
+                {
+                  "date": "2016-12-28",
+                  "predictedRevenue": 959.49
+                },
+                {
+                  "date": "2016-12-29",
+                  "predictedRevenue": 959.49
+                },
+                {
+                  "date": "2016-12-30",
+                  "predictedRevenue": 959.49
+                },
+                {
+                  "date": "2016-12-31",
+                  "predictedRevenue": 959.49
+                },
+                {
+                  "date": "2017-01-01",
+                  "predictedRevenue": 959.49
+                },
+                {
+                  "date": "2017-01-02",
+                  "predictedRevenue": 959.49
+                },
+                {
+                  "date": "2017-01-03",
+                  "predictedRevenue": 959.49
+                }
+              ],
+              "metrics": {
+                "mae": 580.802,
+                "rmse": 701.047979801668,
+                "evaluatedCount": 6
+              }
+            },
+            "coverage": 0.8571428571428571
+          },
+          {
+            "originDate": "2017-01-03",
+            "horizon": 7,
+            "regression": {
+              "predictions": [
+                {
+                  "date": "2017-01-04",
+                  "predictedRevenue": 1372.9665713451327
+                },
+                {
+                  "date": "2017-01-05",
+                  "predictedRevenue": 2092.0596787557856
+                },
+                {
+                  "date": "2017-01-06",
+                  "predictedRevenue": 2454.515722279084
+                },
+                {
+                  "date": "2017-01-07",
+                  "predictedRevenue": 1998.0324931209534
+                },
+                {
+                  "date": "2017-01-08",
+                  "predictedRevenue": 2273.22780633843
+                },
+                {
+                  "date": "2017-01-09",
+                  "predictedRevenue": 2480.6998381934127
+                },
+                {
+                  "date": "2017-01-10",
+                  "predictedRevenue": 2282.245211857309
+                }
+              ],
+              "metrics": {
+                "mae": 1851.1974684224936,
+                "rmse": 1909.5656264733725,
+                "evaluatedCount": 4
+              }
+            },
+            "naive": {
+              "predictions": [
+                {
+                  "date": "2017-01-04",
+                  "predictedRevenue": 2070.272
+                },
+                {
+                  "date": "2017-01-05",
+                  "predictedRevenue": 2070.272
+                },
+                {
+                  "date": "2017-01-06",
+                  "predictedRevenue": 2070.272
+                },
+                {
+                  "date": "2017-01-07",
+                  "predictedRevenue": 2070.272
+                },
+                {
+                  "date": "2017-01-08",
+                  "predictedRevenue": 2070.272
+                },
+                {
+                  "date": "2017-01-09",
+                  "predictedRevenue": 2070.272
+                },
+                {
+                  "date": "2017-01-10",
+                  "predictedRevenue": 2070.272
+                }
+              ],
+              "metrics": {
+                "mae": 1583.73075,
+                "rmse": 1621.3247855822258,
+                "evaluatedCount": 4
+              }
+            },
+            "coverage": 0.5714285714285714
+          },
+          {
+            "originDate": "2017-01-10",
+            "horizon": 7,
+            "regression": {
+              "predictions": [
+                {
+                  "date": "2017-01-11",
+                  "predictedRevenue": 1362.4748303714755
+                },
+                {
+                  "date": "2017-01-12",
+                  "predictedRevenue": 2086.356743656759
+                },
+                {
+                  "date": "2017-01-13",
+                  "predictedRevenue": 2429.3807819815456
+                },
+                {
+                  "date": "2017-01-14",
+                  "predictedRevenue": 1998.6087959706326
+                },
+                {
+                  "date": "2017-01-15",
+                  "predictedRevenue": 2255.750768432851
+                },
+                {
+                  "date": "2017-01-16",
+                  "predictedRevenue": 2457.414020911009
+                },
+                {
+                  "date": "2017-01-17",
+                  "predictedRevenue": 2273.4346350335863
+                }
+              ],
+              "metrics": {
+                "mae": 1651.7411010335377,
+                "rmse": 2071.93140959445,
+                "evaluatedCount": 5
+              }
+            },
+            "naive": {
+              "predictions": [
+                {
+                  "date": "2017-01-11",
+                  "predictedRevenue": 274.491
+                },
+                {
+                  "date": "2017-01-12",
+                  "predictedRevenue": 274.491
+                },
+                {
+                  "date": "2017-01-13",
+                  "predictedRevenue": 274.491
+                },
+                {
+                  "date": "2017-01-14",
+                  "predictedRevenue": 274.491
+                },
+                {
+                  "date": "2017-01-15",
+                  "predictedRevenue": 274.491
+                },
+                {
+                  "date": "2017-01-16",
+                  "predictedRevenue": 274.491
+                },
+                {
+                  "date": "2017-01-17",
+                  "predictedRevenue": 274.491
+                }
+              ],
+              "metrics": {
+                "mae": 2704.4010000000003,
+                "rmse": 3428.4306930749817,
+                "evaluatedCount": 5
+              }
+            },
+            "coverage": 0.7142857142857143
+          },
+          {
+            "originDate": "2017-01-17",
+            "horizon": 7,
+            "regression": {
+              "predictions": [
+                {
+                  "date": "2017-01-18",
+                  "predictedRevenue": 1382.9071746754378
+                },
+                {
+                  "date": "2017-01-19",
+                  "predictedRevenue": 2091.5839033870943
+                },
+                {
+                  "date": "2017-01-20",
+                  "predictedRevenue": 2462.9816715574957
+                },
+                {
+                  "date": "2017-01-21",
+                  "predictedRevenue": 2011.1885694122502
+                },
+                {
+                  "date": "2017-01-22",
+                  "predictedRevenue": 2273.340429389032
+                },
+                {
+                  "date": "2017-01-23",
+                  "predictedRevenue": 2501.1252891319295
+                },
+                {
+                  "date": "2017-01-24",
+                  "predictedRevenue": 2292.4407928285186
+                }
+              ],
+              "metrics": {
+                "mae": 1362.010776350626,
+                "rmse": 1562.2050333965549,
+                "evaluatedCount": 6
+              }
+            },
+            "naive": {
+              "predictions": [
+                {
+                  "date": "2017-01-18",
+                  "predictedRevenue": 6230.292
+                },
+                {
+                  "date": "2017-01-19",
+                  "predictedRevenue": 6230.292
+                },
+                {
+                  "date": "2017-01-20",
+                  "predictedRevenue": 6230.292
+                },
+                {
+                  "date": "2017-01-21",
+                  "predictedRevenue": 6230.292
+                },
+                {
+                  "date": "2017-01-22",
+                  "predictedRevenue": 6230.292
+                },
+                {
+                  "date": "2017-01-23",
+                  "predictedRevenue": 6230.292
+                },
+                {
+                  "date": "2017-01-24",
+                  "predictedRevenue": 6230.292
+                }
+              ],
+              "metrics": {
+                "mae": 4495.3640000000005,
+                "rmse": 4698.263999008677,
+                "evaluatedCount": 6
+              }
+            },
+            "coverage": 0.8571428571428571
+          },
+          {
+            "originDate": "2017-01-24",
+            "horizon": 7,
+            "regression": {
+              "predictions": [
+                {
+                  "date": "2017-01-25",
+                  "predictedRevenue": 1377.0221640154077
+                },
+                {
+                  "date": "2017-01-26",
+                  "predictedRevenue": 2088.547950377392
+                },
+                {
+                  "date": "2017-01-27",
+                  "predictedRevenue": 2447.155866661171
+                },
+                {
+                  "date": "2017-01-28",
+                  "predictedRevenue": 2010.2803139686107
+                },
+                {
+                  "date": "2017-01-29",
+                  "predictedRevenue": 2282.174702296292
+                },
+                {
+                  "date": "2017-01-30",
+                  "predictedRevenue": 2483.2409757926384
+                },
+                {
+                  "date": "2017-01-31",
+                  "predictedRevenue": 2273.945033076026
+                }
+              ],
+              "metrics": {
+                "mae": 1467.6321913512086,
+                "rmse": 1547.050910944049,
+                "evaluatedCount": 5
+              }
+            },
+            "naive": {
+              "predictions": [
+                {
+                  "date": "2017-01-25",
+                  "predictedRevenue": 418.666
+                },
+                {
+                  "date": "2017-01-26",
+                  "predictedRevenue": 418.666
+                },
+                {
+                  "date": "2017-01-27",
+                  "predictedRevenue": 418.666
+                },
+                {
+                  "date": "2017-01-28",
+                  "predictedRevenue": 418.666
+                },
+                {
+                  "date": "2017-01-29",
+                  "predictedRevenue": 418.666
+                },
+                {
+                  "date": "2017-01-30",
+                  "predictedRevenue": 418.666
+                },
+                {
+                  "date": "2017-01-31",
+                  "predictedRevenue": 418.666
+                }
+              ],
+              "metrics": {
+                "mae": 1353.3426,
+                "rmse": 1919.098574766445,
+                "evaluatedCount": 5
+              }
+            },
+            "coverage": 0.7142857142857143
+          },
+          {
+            "originDate": "2017-01-31",
+            "horizon": 7,
+            "regression": {
+              "predictions": [
+                {
+                  "date": "2017-02-01",
+                  "predictedRevenue": 1372.1072943801644
+                },
+                {
+                  "date": "2017-02-02",
+                  "predictedRevenue": 2095.3618025392716
+                },
+                {
+                  "date": "2017-02-03",
+                  "predictedRevenue": 2429.4688544100454
+                },
+                {
+                  "date": "2017-02-04",
+                  "predictedRevenue": 2000.42740723844
+                },
+                {
+                  "date": "2017-02-05",
+                  "predictedRevenue": 2265.771599784728
+                },
+                {
+                  "date": "2017-02-06",
+                  "predictedRevenue": 2488.005686936401
+                },
+                {
+                  "date": "2017-02-07",
+                  "predictedRevenue": 2270.1711232848397
+                }
+              ],
+              "metrics": {
+                "mae": 1248.6636701817772,
+                "rmse": 1417.6493578630434,
+                "evaluatedCount": 5
+              }
+            },
+            "naive": {
+              "predictions": [
+                {
+                  "date": "2017-02-01",
+                  "predictedRevenue": 3749.335
+                },
+                {
+                  "date": "2017-02-02",
+                  "predictedRevenue": 3749.335
+                },
+                {
+                  "date": "2017-02-03",
+                  "predictedRevenue": 3749.335
+                },
+                {
+                  "date": "2017-02-04",
+                  "predictedRevenue": 3749.335
+                },
+                {
+                  "date": "2017-02-05",
+                  "predictedRevenue": 3749.335
+                },
+                {
+                  "date": "2017-02-06",
+                  "predictedRevenue": 3749.335
+                },
+                {
+                  "date": "2017-02-07",
+                  "predictedRevenue": 3749.335
+                }
+              ],
+              "metrics": {
+                "mae": 2742.1915999999997,
+                "rmse": 2833.776072216716,
+                "evaluatedCount": 5
+              }
+            },
+            "coverage": 0.7142857142857143
+          },
+          {
+            "originDate": "2017-02-07",
+            "horizon": 7,
+            "regression": {
+              "predictions": [
+                {
+                  "date": "2017-02-08",
+                  "predictedRevenue": 1355.974987742893
+                },
+                {
+                  "date": "2017-02-09",
+                  "predictedRevenue": 2075.5389493065286
+                },
+                {
+                  "date": "2017-02-10",
+                  "predictedRevenue": 2406.2450219064485
+                },
+                {
+                  "date": "2017-02-11",
+                  "predictedRevenue": 1974.8396736155978
+                },
+                {
+                  "date": "2017-02-12",
+                  "predictedRevenue": 2253.066570287647
+                },
+                {
+                  "date": "2017-02-13",
+                  "predictedRevenue": 2464.50392394279
+                },
+                {
+                  "date": "2017-02-14",
+                  "predictedRevenue": 2256.3054614537336
+                }
+              ],
+              "metrics": {
+                "mae": 1405.0786421928412,
+                "rmse": 1496.5030454494145,
+                "evaluatedCount": 4
+              }
+            },
+            "naive": {
+              "predictions": [
+                {
+                  "date": "2017-02-08",
+                  "predictedRevenue": 904.354
+                },
+                {
+                  "date": "2017-02-09",
+                  "predictedRevenue": 904.354
+                },
+                {
+                  "date": "2017-02-10",
+                  "predictedRevenue": 904.354
+                },
+                {
+                  "date": "2017-02-11",
+                  "predictedRevenue": 904.354
+                },
+                {
+                  "date": "2017-02-12",
+                  "predictedRevenue": 904.354
+                },
+                {
+                  "date": "2017-02-13",
+                  "predictedRevenue": 904.354
+                },
+                {
+                  "date": "2017-02-14",
+                  "predictedRevenue": 904.354
+                }
+              ],
+              "metrics": {
+                "mae": 324.76975000000004,
+                "rmse": 391.5163767714577,
+                "evaluatedCount": 4
+              }
+            },
+            "coverage": 0.5714285714285714
+          },
+          {
+            "originDate": "2017-02-14",
+            "horizon": 7,
+            "regression": {
+              "predictions": [
+                {
+                  "date": "2017-02-15",
+                  "predictedRevenue": 1341.8685305274778
+                },
+                {
+                  "date": "2017-02-16",
+                  "predictedRevenue": 2056.1795944080254
+                },
+                {
+                  "date": "2017-02-17",
+                  "predictedRevenue": 2380.4450364008576
+                },
+                {
+                  "date": "2017-02-18",
+                  "predictedRevenue": 1958.89096305191
+                },
+                {
+                  "date": "2017-02-19",
+                  "predictedRevenue": 2242.019941939933
+                },
+                {
+                  "date": "2017-02-20",
+                  "predictedRevenue": 2444.0238528495424
+                },
+                {
+                  "date": "2017-02-21",
+                  "predictedRevenue": 2244.2119722497773
+                }
+              ],
+              "metrics": {
+                "mae": 1232.0244480163883,
+                "rmse": 1354.6122755755719,
+                "evaluatedCount": 6
+              }
+            },
+            "naive": {
+              "predictions": [
+                {
+                  "date": "2017-02-15",
+                  "predictedRevenue": 1058.43
+                },
+                {
+                  "date": "2017-02-16",
+                  "predictedRevenue": 1058.43
+                },
+                {
+                  "date": "2017-02-17",
+                  "predictedRevenue": 1058.43
+                },
+                {
+                  "date": "2017-02-18",
+                  "predictedRevenue": 1058.43
+                },
+                {
+                  "date": "2017-02-19",
+                  "predictedRevenue": 1058.43
+                },
+                {
+                  "date": "2017-02-20",
+                  "predictedRevenue": 1058.43
+                },
+                {
+                  "date": "2017-02-21",
+                  "predictedRevenue": 1058.43
+                }
+              ],
+              "metrics": {
+                "mae": 719.1748999999999,
+                "rmse": 948.8572948301868,
+                "evaluatedCount": 6
+              }
+            },
+            "coverage": 0.8571428571428571
+          },
+          {
+            "originDate": "2017-02-21",
+            "horizon": 7,
+            "regression": {
+              "predictions": [
+                {
+                  "date": "2017-02-22",
+                  "predictedRevenue": 1324.6816873720222
+                },
+                {
+                  "date": "2017-02-23",
+                  "predictedRevenue": 2039.7447253676369
+                },
+                {
+                  "date": "2017-02-24",
+                  "predictedRevenue": 2370.3310738514583
+                },
+                {
+                  "date": "2017-02-25",
+                  "predictedRevenue": 1934.5147736159768
+                },
+                {
+                  "date": "2017-02-26",
+                  "predictedRevenue": 2222.3612133199276
+                },
+                {
+                  "date": "2017-02-27",
+                  "predictedRevenue": 2421.723837937114
+                },
+                {
+                  "date": "2017-02-28",
+                  "predictedRevenue": 2213.3041436010467
+                }
+              ],
+              "metrics": {
+                "mae": 1433.7183006232383,
+                "rmse": 1550.3170017125349,
+                "evaluatedCount": 5
+              }
+            },
+            "naive": {
+              "predictions": [
+                {
+                  "date": "2017-02-22",
+                  "predictedRevenue": 47.904
+                },
+                {
+                  "date": "2017-02-23",
+                  "predictedRevenue": 47.904
+                },
+                {
+                  "date": "2017-02-24",
+                  "predictedRevenue": 47.904
+                },
+                {
+                  "date": "2017-02-25",
+                  "predictedRevenue": 47.904
+                },
+                {
+                  "date": "2017-02-26",
+                  "predictedRevenue": 47.904
+                },
+                {
+                  "date": "2017-02-27",
+                  "predictedRevenue": 47.904
+                },
+                {
+                  "date": "2017-02-28",
+                  "predictedRevenue": 47.904
+                }
+              ],
+              "metrics": {
+                "mae": 936.6563999999998,
+                "rmse": 1410.8787057549632,
+                "evaluatedCount": 5
+              }
+            },
+            "coverage": 0.7142857142857143
+          },
+          {
+            "originDate": "2017-02-28",
+            "horizon": 7,
+            "regression": {
+              "predictions": [
+                {
+                  "date": "2017-03-01",
+                  "predictedRevenue": 1309.1056456832462
+                },
+                {
+                  "date": "2017-03-02",
+                  "predictedRevenue": 2014.270514000388
+                },
+                {
+                  "date": "2017-03-03",
+                  "predictedRevenue": 2351.7814809155466
+                },
+                {
+                  "date": "2017-03-04",
+                  "predictedRevenue": 1912.6683095478047
+                },
+                {
+                  "date": "2017-03-05",
+                  "predictedRevenue": 2214.2214521771966
+                },
+                {
+                  "date": "2017-03-06",
+                  "predictedRevenue": 2409.0384417871746
+                },
+                {
+                  "date": "2017-03-07",
+                  "predictedRevenue": 2184.04317907428
+                }
+              ],
+              "metrics": {
+                "mae": 1203.6875629170652,
+                "rmse": 1351.2942487826062,
+                "evaluatedCount": 6
+              }
+            },
+            "naive": {
+              "predictions": [
+                {
+                  "date": "2017-03-01",
+                  "predictedRevenue": 17.62
+                },
+                {
+                  "date": "2017-03-02",
+                  "predictedRevenue": 17.62
+                },
+                {
+                  "date": "2017-03-03",
+                  "predictedRevenue": 17.62
+                },
+                {
+                  "date": "2017-03-04",
+                  "predictedRevenue": 17.62
+                },
+                {
+                  "date": "2017-03-05",
+                  "predictedRevenue": 17.62
+                },
+                {
+                  "date": "2017-03-06",
+                  "predictedRevenue": 17.62
+                },
+                {
+                  "date": "2017-03-07",
+                  "predictedRevenue": 17.62
+                }
+              ],
+              "metrics": {
+                "mae": 959.6963333333334,
+                "rmse": 1163.4655886224855,
+                "evaluatedCount": 6
+              }
+            },
+            "coverage": 0.8571428571428571
+          },
+          {
+            "originDate": "2017-03-07",
+            "horizon": 7,
+            "regression": {
+              "predictions": [
+                {
+                  "date": "2017-03-08",
+                  "predictedRevenue": 1287.6835765098247
+                },
+                {
+                  "date": "2017-03-09",
+                  "predictedRevenue": 1996.2905059979762
+                },
+                {
+                  "date": "2017-03-10",
+                  "predictedRevenue": 2332.0546268461094
+                },
+                {
+                  "date": "2017-03-11",
+                  "predictedRevenue": 1884.8500075896436
+                },
+                {
+                  "date": "2017-03-12",
+                  "predictedRevenue": 2190.898727920558
+                },
+                {
+                  "date": "2017-03-13",
+                  "predictedRevenue": 2381.0057400363326
+                },
+                {
+                  "date": "2017-03-14",
+                  "predictedRevenue": 2151.1137888387475
+                }
+              ],
+              "metrics": {
+                "mae": 1321.070211212463,
+                "rmse": 1541.121267728924,
+                "evaluatedCount": 7
+              }
+            },
+            "naive": {
+              "predictions": [
+                {
+                  "date": "2017-03-08",
+                  "predictedRevenue": 166.59
+                },
+                {
+                  "date": "2017-03-09",
+                  "predictedRevenue": 166.59
+                },
+                {
+                  "date": "2017-03-10",
+                  "predictedRevenue": 166.59
+                },
+                {
+                  "date": "2017-03-11",
+                  "predictedRevenue": 166.59
+                },
+                {
+                  "date": "2017-03-12",
+                  "predictedRevenue": 166.59
+                },
+                {
+                  "date": "2017-03-13",
+                  "predictedRevenue": 166.59
+                },
+                {
+                  "date": "2017-03-14",
+                  "predictedRevenue": 166.59
+                }
+              ],
+              "metrics": {
+                "mae": 1291.804,
+                "rmse": 1950.7007403655891,
+                "evaluatedCount": 7
+              }
+            },
+            "coverage": 1
+          },
+          {
+            "originDate": "2017-03-14",
+            "horizon": 7,
+            "regression": {
+              "predictions": [
+                {
+                  "date": "2017-03-15",
+                  "predictedRevenue": 1272.0696813814563
+                },
+                {
+                  "date": "2017-03-16",
+                  "predictedRevenue": 1980.0192577300932
+                },
+                {
+                  "date": "2017-03-17",
+                  "predictedRevenue": 2317.167408456837
+                },
+                {
+                  "date": "2017-03-18",
+                  "predictedRevenue": 1877.4765132267937
+                },
+                {
+                  "date": "2017-03-19",
+                  "predictedRevenue": 2171.419831239158
+                },
+                {
+                  "date": "2017-03-20",
+                  "predictedRevenue": 2388.2213712499724
+                },
+                {
+                  "date": "2017-03-21",
+                  "predictedRevenue": 2127.5955854653275
+                }
+              ],
+              "metrics": {
+                "mae": 892.8945468295569,
+                "rmse": 1121.0123121592892,
+                "evaluatedCount": 6
+              }
+            },
+            "naive": {
+              "predictions": [
+                {
+                  "date": "2017-03-15",
+                  "predictedRevenue": 49.616
+                },
+                {
+                  "date": "2017-03-16",
+                  "predictedRevenue": 49.616
+                },
+                {
+                  "date": "2017-03-17",
+                  "predictedRevenue": 49.616
+                },
+                {
+                  "date": "2017-03-18",
+                  "predictedRevenue": 49.616
+                },
+                {
+                  "date": "2017-03-19",
+                  "predictedRevenue": 49.616
+                },
+                {
+                  "date": "2017-03-20",
+                  "predictedRevenue": 49.616
+                },
+                {
+                  "date": "2017-03-21",
+                  "predictedRevenue": 49.616
+                }
+              ],
+              "metrics": {
+                "mae": 1614.2735,
+                "rmse": 1872.6545428178063,
+                "evaluatedCount": 6
+              }
+            },
+            "coverage": 0.8571428571428571
+          },
+          {
+            "originDate": "2017-03-21",
+            "horizon": 7,
+            "regression": {
+              "predictions": [
+                {
+                  "date": "2017-03-22",
+                  "predictedRevenue": 1266.4073962471211
+                },
+                {
+                  "date": "2017-03-23",
+                  "predictedRevenue": 1977.788554508951
+                },
+                {
+                  "date": "2017-03-24",
+                  "predictedRevenue": 2301.650328258322
+                },
+                {
+                  "date": "2017-03-25",
+                  "predictedRevenue": 1868.1545125523862
+                },
+                {
+                  "date": "2017-03-26",
+                  "predictedRevenue": 2167.398149953311
+                },
+                {
+                  "date": "2017-03-27",
+                  "predictedRevenue": 2374.637029012407
+                },
+                {
+                  "date": "2017-03-28",
+                  "predictedRevenue": 2131.7434697567164
+                }
+              ],
+              "metrics": {
+                "mae": 2975.484258664664,
+                "rmse": 5333.573736134566,
+                "evaluatedCount": 6
+              }
+            },
+            "naive": {
+              "predictions": [
+                {
+                  "date": "2017-03-22",
+                  "predictedRevenue": 3332.636
+                },
+                {
+                  "date": "2017-03-23",
+                  "predictedRevenue": 3332.636
+                },
+                {
+                  "date": "2017-03-24",
+                  "predictedRevenue": 3332.636
+                },
+                {
+                  "date": "2017-03-25",
+                  "predictedRevenue": 3332.636
+                },
+                {
+                  "date": "2017-03-26",
+                  "predictedRevenue": 3332.636
+                },
+                {
+                  "date": "2017-03-27",
+                  "predictedRevenue": 3332.636
+                },
+                {
+                  "date": "2017-03-28",
+                  "predictedRevenue": 3332.636
+                }
+              ],
+              "metrics": {
+                "mae": 2683.3283333333325,
+                "rmse": 4825.939934134765,
+                "evaluatedCount": 6
+              }
+            },
+            "coverage": 0.8571428571428571
+          },
+          {
+            "originDate": "2017-03-28",
+            "horizon": 7,
+            "regression": {
+              "predictions": [
+                {
+                  "date": "2017-03-29",
+                  "predictedRevenue": 1314.473971824731
+                },
+                {
+                  "date": "2017-03-30",
+                  "predictedRevenue": 2117.6817145686496
+                },
+                {
+                  "date": "2017-03-31",
+                  "predictedRevenue": 2336.477235573852
+                },
+                {
+                  "date": "2017-04-01",
+                  "predictedRevenue": 1919.933426557368
+                },
+                {
+                  "date": "2017-04-02",
+                  "predictedRevenue": 2215.1094606383895
+                },
+                {
+                  "date": "2017-04-03",
+                  "predictedRevenue": 2419.9421300696667
+                },
+                {
+                  "date": "2017-04-04",
+                  "predictedRevenue": 2170.064452379821
+                }
+              ],
+              "metrics": {
+                "mae": 2076.154981050005,
+                "rmse": 2285.617838296819,
+                "evaluatedCount": 7
+              }
+            },
+            "naive": {
+              "predictions": [
+                {
+                  "date": "2017-03-29",
+                  "predictedRevenue": 1504.702
+                },
+                {
+                  "date": "2017-03-30",
+                  "predictedRevenue": 1504.702
+                },
+                {
+                  "date": "2017-03-31",
+                  "predictedRevenue": 1504.702
+                },
+                {
+                  "date": "2017-04-01",
+                  "predictedRevenue": 1504.702
+                },
+                {
+                  "date": "2017-04-02",
+                  "predictedRevenue": 1504.702
+                },
+                {
+                  "date": "2017-04-03",
+                  "predictedRevenue": 1504.702
+                },
+                {
+                  "date": "2017-04-04",
+                  "predictedRevenue": 1504.702
+                }
+              ],
+              "metrics": {
+                "mae": 1866.6185428571428,
+                "rmse": 2327.2451354983896,
+                "evaluatedCount": 7
+              }
+            },
+            "coverage": 1
+          },
+          {
+            "originDate": "2017-04-04",
+            "horizon": 7,
+            "regression": {
+              "predictions": [
+                {
+                  "date": "2017-04-05",
+                  "predictedRevenue": 1300.265643176104
+                },
+                {
+                  "date": "2017-04-06",
+                  "predictedRevenue": 2108.0129352779004
+                },
+                {
+                  "date": "2017-04-07",
+                  "predictedRevenue": 2354.8031023582703
+                },
+                {
+                  "date": "2017-04-08",
+                  "predictedRevenue": 1945.9363493573896
+                },
+                {
+                  "date": "2017-04-09",
+                  "predictedRevenue": 2207.999873207745
+                },
+                {
+                  "date": "2017-04-10",
+                  "predictedRevenue": 2406.6711594333865
+                },
+                {
+                  "date": "2017-04-11",
+                  "predictedRevenue": 2161.9496444659253
+                }
+              ],
+              "metrics": {
+                "mae": 1817.9458108976396,
+                "rmse": 2252.2224459602585,
+                "evaluatedCount": 6
+              }
+            },
+            "naive": {
+              "predictions": [
+                {
+                  "date": "2017-04-05",
+                  "predictedRevenue": 808.47
+                },
+                {
+                  "date": "2017-04-06",
+                  "predictedRevenue": 808.47
+                },
+                {
+                  "date": "2017-04-07",
+                  "predictedRevenue": 808.47
+                },
+                {
+                  "date": "2017-04-08",
+                  "predictedRevenue": 808.47
+                },
+                {
+                  "date": "2017-04-09",
+                  "predictedRevenue": 808.47
+                },
+                {
+                  "date": "2017-04-10",
+                  "predictedRevenue": 808.47
+                },
+                {
+                  "date": "2017-04-11",
+                  "predictedRevenue": 808.47
+                }
+              ],
+              "metrics": {
+                "mae": 1468.3625833333335,
+                "rmse": 2381.5878331237072,
+                "evaluatedCount": 6
+              }
+            },
+            "coverage": 0.8571428571428571
+          },
+          {
+            "originDate": "2017-04-11",
+            "horizon": 7,
+            "regression": {
+              "predictions": [
+                {
+                  "date": "2017-04-12",
+                  "predictedRevenue": 1299.234500977663
+                },
+                {
+                  "date": "2017-04-13",
+                  "predictedRevenue": 2092.721907198418
+                },
+                {
+                  "date": "2017-04-14",
+                  "predictedRevenue": 2352.246785645622
+                },
+                {
+                  "date": "2017-04-15",
+                  "predictedRevenue": 1972.4710885365985
+                },
+                {
+                  "date": "2017-04-16",
+                  "predictedRevenue": 2204.3078061306746
+                },
+                {
+                  "date": "2017-04-17",
+                  "predictedRevenue": 2396.288670545252
+                },
+                {
+                  "date": "2017-04-18",
+                  "predictedRevenue": 2148.757378560067
+                }
+              ],
+              "metrics": {
+                "mae": 1268.4952363239538,
+                "rmse": 1310.616664045474,
+                "evaluatedCount": 6
+              }
+            },
+            "naive": {
+              "predictions": [
+                {
+                  "date": "2017-04-12",
+                  "predictedRevenue": 319.806
+                },
+                {
+                  "date": "2017-04-13",
+                  "predictedRevenue": 319.806
+                },
+                {
+                  "date": "2017-04-14",
+                  "predictedRevenue": 319.806
+                },
+                {
+                  "date": "2017-04-15",
+                  "predictedRevenue": 319.806
+                },
+                {
+                  "date": "2017-04-16",
+                  "predictedRevenue": 319.806
+                },
+                {
+                  "date": "2017-04-17",
+                  "predictedRevenue": 319.806
+                },
+                {
+                  "date": "2017-04-18",
+                  "predictedRevenue": 319.806
+                }
+              ],
+              "metrics": {
+                "mae": 893.016,
+                "rmse": 1372.2823380885095,
+                "evaluatedCount": 6
+              }
+            },
+            "coverage": 0.8571428571428571
+          },
+          {
+            "originDate": "2017-04-18",
+            "horizon": 7,
+            "regression": {
+              "predictions": [
+                {
+                  "date": "2017-04-19",
+                  "predictedRevenue": 1269.6867545483133
+                },
+                {
+                  "date": "2017-04-20",
+                  "predictedRevenue": 2077.9936686969654
+                },
+                {
+                  "date": "2017-04-21",
+                  "predictedRevenue": 2329.832379389991
+                },
+                {
+                  "date": "2017-04-22",
+                  "predictedRevenue": 1950.8982045791959
+                },
+                {
+                  "date": "2017-04-23",
+                  "predictedRevenue": 2184.964633754877
+                },
+                {
+                  "date": "2017-04-24",
+                  "predictedRevenue": 2390.694795371311
+                },
+                {
+                  "date": "2017-04-25",
+                  "predictedRevenue": 2136.31902067874
+                }
+              ],
+              "metrics": {
+                "mae": 1004.8856170785134,
+                "rmse": 1110.5948116968991,
+                "evaluatedCount": 6
+              }
+            },
+            "naive": {
+              "predictions": [
+                {
+                  "date": "2017-04-19",
+                  "predictedRevenue": 3431.459
+                },
+                {
+                  "date": "2017-04-20",
+                  "predictedRevenue": 3431.459
+                },
+                {
+                  "date": "2017-04-21",
+                  "predictedRevenue": 3431.459
+                },
+                {
+                  "date": "2017-04-22",
+                  "predictedRevenue": 3431.459
+                },
+                {
+                  "date": "2017-04-23",
+                  "predictedRevenue": 3431.459
+                },
+                {
+                  "date": "2017-04-24",
+                  "predictedRevenue": 3431.459
+                },
+                {
+                  "date": "2017-04-25",
+                  "predictedRevenue": 3431.459
+                }
+              ],
+              "metrics": {
+                "mae": 2257.8941666666665,
+                "rmse": 2298.2346978699757,
+                "evaluatedCount": 6
+              }
+            },
+            "coverage": 0.8571428571428571
+          },
+          {
+            "originDate": "2017-04-25",
+            "horizon": 7,
+            "regression": {
+              "predictions": [
+                {
+                  "date": "2017-04-26",
+                  "predictedRevenue": 1253.2468136469722
+                },
+                {
+                  "date": "2017-04-27",
+                  "predictedRevenue": 2067.557035732481
+                },
+                {
+                  "date": "2017-04-28",
+                  "predictedRevenue": 2309.794825247319
+                },
+                {
+                  "date": "2017-04-29",
+                  "predictedRevenue": 1931.5802647126213
+                },
+                {
+                  "date": "2017-04-30",
+                  "predictedRevenue": 2165.815281669724
+                },
+                {
+                  "date": "2017-05-01",
+                  "predictedRevenue": 2368.256965929496
+                },
+                {
+                  "date": "2017-05-02",
+                  "predictedRevenue": 2112.1578648273126
+                }
+              ],
+              "metrics": {
+                "mae": 1329.1842171295618,
+                "rmse": 1376.9740169349589,
+                "evaluatedCount": 7
+              }
+            },
+            "naive": {
+              "predictions": [
+                {
+                  "date": "2017-04-26",
+                  "predictedRevenue": 678.113
+                },
+                {
+                  "date": "2017-04-27",
+                  "predictedRevenue": 678.113
+                },
+                {
+                  "date": "2017-04-28",
+                  "predictedRevenue": 678.113
+                },
+                {
+                  "date": "2017-04-29",
+                  "predictedRevenue": 678.113
+                },
+                {
+                  "date": "2017-04-30",
+                  "predictedRevenue": 678.113
+                },
+                {
+                  "date": "2017-05-01",
+                  "predictedRevenue": 678.113
+                },
+                {
+                  "date": "2017-05-02",
+                  "predictedRevenue": 678.113
+                }
+              ],
+              "metrics": {
+                "mae": 804.5207714285714,
+                "rmse": 1357.3252930434683,
+                "evaluatedCount": 7
+              }
+            },
+            "coverage": 1
+          },
+          {
+            "originDate": "2017-05-02",
+            "horizon": 7,
+            "regression": {
+              "predictions": [
+                {
+                  "date": "2017-05-03",
+                  "predictedRevenue": 1223.6069870569368
+                },
+                {
+                  "date": "2017-05-04",
+                  "predictedRevenue": 2046.364085341307
+                },
+                {
+                  "date": "2017-05-05",
+                  "predictedRevenue": 2287.9168591253897
+                },
+                {
+                  "date": "2017-05-06",
+                  "predictedRevenue": 1913.8581815957446
+                },
+                {
+                  "date": "2017-05-07",
+                  "predictedRevenue": 2148.8007814154503
+                },
+                {
+                  "date": "2017-05-08",
+                  "predictedRevenue": 2366.119698766688
+                },
+                {
+                  "date": "2017-05-09",
+                  "predictedRevenue": 2087.1977086537245
+                }
+              ],
+              "metrics": {
+                "mae": 984.8686863265144,
+                "rmse": 1155.1396707814176,
+                "evaluatedCount": 7
+              }
+            },
+            "naive": {
+              "predictions": [
+                {
+                  "date": "2017-05-03",
+                  "predictedRevenue": 399.11
+                },
+                {
+                  "date": "2017-05-04",
+                  "predictedRevenue": 399.11
+                },
+                {
+                  "date": "2017-05-05",
+                  "predictedRevenue": 399.11
+                },
+                {
+                  "date": "2017-05-06",
+                  "predictedRevenue": 399.11
+                },
+                {
+                  "date": "2017-05-07",
+                  "predictedRevenue": 399.11
+                },
+                {
+                  "date": "2017-05-08",
+                  "predictedRevenue": 399.11
+                },
+                {
+                  "date": "2017-05-09",
+                  "predictedRevenue": 399.11
+                }
+              ],
+              "metrics": {
+                "mae": 1580.670257142857,
+                "rmse": 1907.2201162436106,
+                "evaluatedCount": 7
+              }
+            },
+            "coverage": 1
+          },
+          {
+            "originDate": "2017-05-09",
+            "horizon": 7,
+            "regression": {
+              "predictions": [
+                {
+                  "date": "2017-05-10",
+                  "predictedRevenue": 1228.0520174850926
+                },
+                {
+                  "date": "2017-05-11",
+                  "predictedRevenue": 2044.2506915191502
+                },
+                {
+                  "date": "2017-05-12",
+                  "predictedRevenue": 2277.759123500474
+                },
+                {
+                  "date": "2017-05-13",
+                  "predictedRevenue": 1924.0222854688843
+                },
+                {
+                  "date": "2017-05-14",
+                  "predictedRevenue": 2154.011036584404
+                },
+                {
+                  "date": "2017-05-15",
+                  "predictedRevenue": 2376.6343746497137
+                },
+                {
+                  "date": "2017-05-16",
+                  "predictedRevenue": 2082.9759121017773
+                }
+              ],
+              "metrics": {
+                "mae": 1648.314296619638,
+                "rmse": 1681.3121795650468,
+                "evaluatedCount": 6
+              }
+            },
+            "naive": {
+              "predictions": [
+                {
+                  "date": "2017-05-10",
+                  "predictedRevenue": 1078.222
+                },
+                {
+                  "date": "2017-05-11",
+                  "predictedRevenue": 1078.222
+                },
+                {
+                  "date": "2017-05-12",
+                  "predictedRevenue": 1078.222
+                },
+                {
+                  "date": "2017-05-13",
+                  "predictedRevenue": 1078.222
+                },
+                {
+                  "date": "2017-05-14",
+                  "predictedRevenue": 1078.222
+                },
+                {
+                  "date": "2017-05-15",
+                  "predictedRevenue": 1078.222
+                },
+                {
+                  "date": "2017-05-16",
+                  "predictedRevenue": 1078.222
+                }
+              ],
+              "metrics": {
+                "mae": 1223.7905,
+                "rmse": 1589.5454601948843,
+                "evaluatedCount": 6
+              }
+            },
+            "coverage": 0.8571428571428571
+          },
+          {
+            "originDate": "2017-05-16",
+            "horizon": 7,
+            "regression": {
+              "predictions": [
+                {
+                  "date": "2017-05-17",
+                  "predictedRevenue": 1221.0012636495412
+                },
+                {
+                  "date": "2017-05-18",
+                  "predictedRevenue": 2028.1377870569215
+                },
+                {
+                  "date": "2017-05-19",
+                  "predictedRevenue": 2264.285092302649
+                },
+                {
+                  "date": "2017-05-20",
+                  "predictedRevenue": 1925.1413954320822
+                },
+                {
+                  "date": "2017-05-21",
+                  "predictedRevenue": 2160.9527568604
+                },
+                {
+                  "date": "2017-05-22",
+                  "predictedRevenue": 2359.3346943212227
+                },
+                {
+                  "date": "2017-05-23",
+                  "predictedRevenue": 2064.475524002201
+                }
+              ],
+              "metrics": {
+                "mae": 1565.6180457510025,
+                "rmse": 1745.787721264458,
+                "evaluatedCount": 6
+              }
+            },
+            "naive": {
+              "predictions": [
+                {
+                  "date": "2017-05-17",
+                  "predictedRevenue": 221.024
+                },
+                {
+                  "date": "2017-05-18",
+                  "predictedRevenue": 221.024
+                },
+                {
+                  "date": "2017-05-19",
+                  "predictedRevenue": 221.024
+                },
+                {
+                  "date": "2017-05-20",
+                  "predictedRevenue": 221.024
+                },
+                {
+                  "date": "2017-05-21",
+                  "predictedRevenue": 221.024
+                },
+                {
+                  "date": "2017-05-22",
+                  "predictedRevenue": 221.024
+                },
+                {
+                  "date": "2017-05-23",
+                  "predictedRevenue": 221.024
+                }
+              ],
+              "metrics": {
+                "mae": 1589.5236666666667,
+                "rmse": 2326.8946257956477,
+                "evaluatedCount": 6
+              }
+            },
+            "coverage": 0.8571428571428571
+          },
+          {
+            "originDate": "2017-05-23",
+            "horizon": 1,
+            "regression": {
+              "predictions": [
+                {
+                  "date": "2017-05-24",
+                  "predictedRevenue": 1218.5985905233708
+                }
+              ],
+              "metrics": null
+            },
+            "naive": {
+              "predictions": [
+                {
+                  "date": "2017-05-24",
+                  "predictedRevenue": 241.436
+                }
+              ],
+              "metrics": null
+            },
+            "coverage": 0
+          }
+        ],
+        "regression": {
+          "metrics": {
+            "mae": 1684.7324757393978,
+            "rmse": 2315.6583908844664,
+            "evaluatedCount": 187
+          }
+        },
+        "naive": {
+          "metrics": {
+            "mae": 1934.9870465240642,
+            "rmse": 2847.8332691358887,
+            "evaluatedCount": 187
+          }
+        }
+      },
+      "test": {
+        "startDate": "2017-05-25",
+        "endDate": "2017-12-30",
+        "horizon": 7,
+        "totalDays": 220,
+        "evaluatedDays": 203,
+        "coverage": 0.9227272727272727,
+        "windows": [
+          {
+            "originDate": "2017-05-24",
+            "horizon": 7,
+            "regression": {
+              "predictions": [
+                {
+                  "date": "2017-05-25",
+                  "predictedRevenue": 2026.1427805409076
+                },
+                {
+                  "date": "2017-05-26",
+                  "predictedRevenue": 2278.8945767901223
+                },
+                {
+                  "date": "2017-05-27",
+                  "predictedRevenue": 1929.8465314895257
+                },
+                {
+                  "date": "2017-05-28",
+                  "predictedRevenue": 2149.7821024862287
+                },
+                {
+                  "date": "2017-05-29",
+                  "predictedRevenue": 2345.7624474596005
+                },
+                {
+                  "date": "2017-05-30",
+                  "predictedRevenue": 2050.4918009516014
+                },
+                {
+                  "date": "2017-05-31",
+                  "predictedRevenue": 1222.6806383894734
+                }
+              ],
+              "metrics": {
+                "mae": 1156.9612961231558,
+                "rmse": 1308.3388719118925,
+                "evaluatedCount": 6
+              }
+            },
+            "naive": {
+              "predictions": [
+                {
+                  "date": "2017-05-25",
+                  "predictedRevenue": 241.436
+                },
+                {
+                  "date": "2017-05-26",
+                  "predictedRevenue": 241.436
+                },
+                {
+                  "date": "2017-05-27",
+                  "predictedRevenue": 241.436
+                },
+                {
+                  "date": "2017-05-28",
+                  "predictedRevenue": 241.436
+                },
+                {
+                  "date": "2017-05-29",
+                  "predictedRevenue": 241.436
+                },
+                {
+                  "date": "2017-05-30",
+                  "predictedRevenue": 241.436
+                },
+                {
+                  "date": "2017-05-31",
+                  "predictedRevenue": 241.436
+                }
+              ],
+              "metrics": {
+                "mae": 783.4432333333333,
+                "rmse": 982.9115643715834,
+                "evaluatedCount": 6
+              }
+            },
+            "coverage": 0.8571428571428571
+          },
+          {
+            "originDate": "2017-05-31",
+            "horizon": 7,
+            "regression": {
+              "predictions": [
+                {
+                  "date": "2017-06-01",
+                  "predictedRevenue": 2006.2922033436694
+                },
+                {
+                  "date": "2017-06-02",
+                  "predictedRevenue": 2252.347376656156
+                },
+                {
+                  "date": "2017-06-03",
+                  "predictedRevenue": 1916.2429904098126
+                },
+                {
+                  "date": "2017-06-04",
+                  "predictedRevenue": 2131.6072591761304
+                },
+                {
+                  "date": "2017-06-05",
+                  "predictedRevenue": 2321.3562673334754
+                },
+                {
+                  "date": "2017-06-06",
+                  "predictedRevenue": 2026.6393385826202
+                },
+                {
+                  "date": "2017-06-07",
+                  "predictedRevenue": 1204.8932484247919
+                }
+              ],
+              "metrics": {
+                "mae": 1980.3718413324834,
+                "rmse": 2066.7914510119545,
+                "evaluatedCount": 6
+              }
+            },
+            "naive": {
+              "predictions": [
+                {
+                  "date": "2017-06-01",
+                  "predictedRevenue": 736.8904
+                },
+                {
+                  "date": "2017-06-02",
+                  "predictedRevenue": 736.8904
+                },
+                {
+                  "date": "2017-06-03",
+                  "predictedRevenue": 736.8904
+                },
+                {
+                  "date": "2017-06-04",
+                  "predictedRevenue": 736.8904
+                },
+                {
+                  "date": "2017-06-05",
+                  "predictedRevenue": 736.8904
+                },
+                {
+                  "date": "2017-06-06",
+                  "predictedRevenue": 736.8904
+                },
+                {
+                  "date": "2017-06-07",
+                  "predictedRevenue": 736.8904
+                }
+              ],
+              "metrics": {
+                "mae": 1424.4328000000003,
+                "rmse": 2029.404199763441,
+                "evaluatedCount": 6
+              }
+            },
+            "coverage": 0.8571428571428571
+          },
+          {
+            "originDate": "2017-06-07",
+            "horizon": 7,
+            "regression": {
+              "predictions": [
+                {
+                  "date": "2017-06-08",
+                  "predictedRevenue": 2023.2128435177
+                },
+                {
+                  "date": "2017-06-09",
+                  "predictedRevenue": 2231.300036108142
+                },
+                {
+                  "date": "2017-06-10",
+                  "predictedRevenue": 1913.7543736129765
+                },
+                {
+                  "date": "2017-06-11",
+                  "predictedRevenue": 2112.3933405804264
+                },
+                {
+                  "date": "2017-06-12",
+                  "predictedRevenue": 2302.105918288231
+                },
+                {
+                  "date": "2017-06-13",
+                  "predictedRevenue": 2004.5879400089157
+                },
+                {
+                  "date": "2017-06-14",
+                  "predictedRevenue": 1194.251663840134
+                }
+              ],
+              "metrics": {
+                "mae": 682.9646696425065,
+                "rmse": 759.4257639831545,
+                "evaluatedCount": 6
+              }
+            },
+            "naive": {
+              "predictions": [
+                {
+                  "date": "2017-06-08",
+                  "predictedRevenue": 31.35
+                },
+                {
+                  "date": "2017-06-09",
+                  "predictedRevenue": 31.35
+                },
+                {
+                  "date": "2017-06-10",
+                  "predictedRevenue": 31.35
+                },
+                {
+                  "date": "2017-06-11",
+                  "predictedRevenue": 31.35
+                },
+                {
+                  "date": "2017-06-12",
+                  "predictedRevenue": 31.35
+                },
+                {
+                  "date": "2017-06-13",
+                  "predictedRevenue": 31.35
+                },
+                {
+                  "date": "2017-06-14",
+                  "predictedRevenue": 31.35
+                }
+              ],
+              "metrics": {
+                "mae": 1651.3823333333332,
+                "rmse": 1741.1352162964447,
+                "evaluatedCount": 6
+              }
+            },
+            "coverage": 0.8571428571428571
+          },
+          {
+            "originDate": "2017-06-14",
+            "horizon": 7,
+            "regression": {
+              "predictions": [
+                {
+                  "date": "2017-06-15",
+                  "predictedRevenue": 2022.5390763117616
+                },
+                {
+                  "date": "2017-06-16",
+                  "predictedRevenue": 2220.127812925237
+                },
+                {
+                  "date": "2017-06-17",
+                  "predictedRevenue": 1913.65827420995
+                },
+                {
+                  "date": "2017-06-18",
+                  "predictedRevenue": 2105.8744991553554
+                },
+                {
+                  "date": "2017-06-19",
+                  "predictedRevenue": 2294.921296584267
+                },
+                {
+                  "date": "2017-06-20",
+                  "predictedRevenue": 1995.2730586911625
+                },
+                {
+                  "date": "2017-06-21",
+                  "predictedRevenue": 1189.398550211923
+                }
+              ],
+              "metrics": {
+                "mae": 1048.0768201708227,
+                "rmse": 1242.2499203957323,
+                "evaluatedCount": 7
+              }
+            },
+            "naive": {
+              "predictions": [
+                {
+                  "date": "2017-06-15",
+                  "predictedRevenue": 1156.018
+                },
+                {
+                  "date": "2017-06-16",
+                  "predictedRevenue": 1156.018
+                },
+                {
+                  "date": "2017-06-17",
+                  "predictedRevenue": 1156.018
+                },
+                {
+                  "date": "2017-06-18",
+                  "predictedRevenue": 1156.018
+                },
+                {
+                  "date": "2017-06-19",
+                  "predictedRevenue": 1156.018
+                },
+                {
+                  "date": "2017-06-20",
+                  "predictedRevenue": 1156.018
+                },
+                {
+                  "date": "2017-06-21",
+                  "predictedRevenue": 1156.018
+                }
+              ],
+              "metrics": {
+                "mae": 1283.3227857142858,
+                "rmse": 1675.7256341117786,
+                "evaluatedCount": 7
+              }
+            },
+            "coverage": 1
+          },
+          {
+            "originDate": "2017-06-21",
+            "horizon": 7,
+            "regression": {
+              "predictions": [
+                {
+                  "date": "2017-06-22",
+                  "predictedRevenue": 2044.2189573170026
+                },
+                {
+                  "date": "2017-06-23",
+                  "predictedRevenue": 2230.210513109758
+                },
+                {
+                  "date": "2017-06-24",
+                  "predictedRevenue": 1931.9731635188118
+                },
+                {
+                  "date": "2017-06-25",
+                  "predictedRevenue": 2106.6023021466312
+                },
+                {
+                  "date": "2017-06-26",
+                  "predictedRevenue": 2301.0121424056847
+                },
+                {
+                  "date": "2017-06-27",
+                  "predictedRevenue": 1996.109972574392
+                },
+                {
+                  "date": "2017-06-28",
+                  "predictedRevenue": 1190.1379578014212
+                }
+              ],
+              "metrics": {
+                "mae": 996.4274506302306,
+                "rmse": 1161.1772192522053,
+                "evaluatedCount": 5
+              }
+            },
+            "naive": {
+              "predictions": [
+                {
+                  "date": "2017-06-22",
+                  "predictedRevenue": 595.656
+                },
+                {
+                  "date": "2017-06-23",
+                  "predictedRevenue": 595.656
+                },
+                {
+                  "date": "2017-06-24",
+                  "predictedRevenue": 595.656
+                },
+                {
+                  "date": "2017-06-25",
+                  "predictedRevenue": 595.656
+                },
+                {
+                  "date": "2017-06-26",
+                  "predictedRevenue": 595.656
+                },
+                {
+                  "date": "2017-06-27",
+                  "predictedRevenue": 595.656
+                },
+                {
+                  "date": "2017-06-28",
+                  "predictedRevenue": 595.656
+                }
+              ],
+              "metrics": {
+                "mae": 1259.8042,
+                "rmse": 1765.156612023364,
+                "evaluatedCount": 5
+              }
+            },
+            "coverage": 0.7142857142857143
+          },
+          {
+            "originDate": "2017-06-28",
+            "horizon": 7,
+            "regression": {
+              "predictions": [
+                {
+                  "date": "2017-06-29",
+                  "predictedRevenue": 2035.0689217211593
+                },
+                {
+                  "date": "2017-06-30",
+                  "predictedRevenue": 2231.477297545792
+                },
+                {
+                  "date": "2017-07-01",
+                  "predictedRevenue": 1929.6255647094576
+                },
+                {
+                  "date": "2017-07-02",
+                  "predictedRevenue": 2104.419406493536
+                },
+                {
+                  "date": "2017-07-03",
+                  "predictedRevenue": 2313.387416761991
+                },
+                {
+                  "date": "2017-07-04",
+                  "predictedRevenue": 1995.0285727857631
+                },
+                {
+                  "date": "2017-07-05",
+                  "predictedRevenue": 1190.9703280454664
+                }
+              ],
+              "metrics": {
+                "mae": 2261.17964386992,
+                "rmse": 2579.7086276170053,
+                "evaluatedCount": 6
+              }
+            },
+            "naive": {
+              "predictions": [
+                {
+                  "date": "2017-06-29",
+                  "predictedRevenue": 1644.906
+                },
+                {
+                  "date": "2017-06-30",
+                  "predictedRevenue": 1644.906
+                },
+                {
+                  "date": "2017-07-01",
+                  "predictedRevenue": 1644.906
+                },
+                {
+                  "date": "2017-07-02",
+                  "predictedRevenue": 1644.906
+                },
+                {
+                  "date": "2017-07-03",
+                  "predictedRevenue": 1644.906
+                },
+                {
+                  "date": "2017-07-04",
+                  "predictedRevenue": 1644.906
+                },
+                {
+                  "date": "2017-07-05",
+                  "predictedRevenue": 1644.906
+                }
+              ],
+              "metrics": {
+                "mae": 2486.999366666667,
+                "rmse": 2903.613539350007,
+                "evaluatedCount": 6
+              }
+            },
+            "coverage": 0.8571428571428571
+          },
+          {
+            "originDate": "2017-07-05",
+            "horizon": 7,
+            "regression": {
+              "predictions": [
+                {
+                  "date": "2017-07-06",
+                  "predictedRevenue": 2068.9485625641087
+                },
+                {
+                  "date": "2017-07-07",
+                  "predictedRevenue": 2264.326231021231
+                },
+                {
+                  "date": "2017-07-08",
+                  "predictedRevenue": 1940.5899314344342
+                },
+                {
+                  "date": "2017-07-09",
+                  "predictedRevenue": 2111.0783033943553
+                },
+                {
+                  "date": "2017-07-10",
+                  "predictedRevenue": 2358.3589878835387
+                },
+                {
+                  "date": "2017-07-11",
+                  "predictedRevenue": 2013.6270682728791
+                },
+                {
+                  "date": "2017-07-12",
+                  "predictedRevenue": 1203.3374134779328
+                }
+              ],
+              "metrics": {
+                "mae": 899.3695193113732,
+                "rmse": 1132.4856187240816,
+                "evaluatedCount": 7
+              }
+            },
+            "naive": {
+              "predictions": [
+                {
+                  "date": "2017-07-06",
+                  "predictedRevenue": 476.354
+                },
+                {
+                  "date": "2017-07-07",
+                  "predictedRevenue": 476.354
+                },
+                {
+                  "date": "2017-07-08",
+                  "predictedRevenue": 476.354
+                },
+                {
+                  "date": "2017-07-09",
+                  "predictedRevenue": 476.354
+                },
+                {
+                  "date": "2017-07-10",
+                  "predictedRevenue": 476.354
+                },
+                {
+                  "date": "2017-07-11",
+                  "predictedRevenue": 476.354
+                },
+                {
+                  "date": "2017-07-12",
+                  "predictedRevenue": 476.354
+                }
+              ],
+              "metrics": {
+                "mae": 825.8368571428572,
+                "rmse": 986.5532019236034,
+                "evaluatedCount": 7
+              }
+            },
+            "coverage": 1
+          },
+          {
+            "originDate": "2017-07-12",
+            "horizon": 7,
+            "regression": {
+              "predictions": [
+                {
+                  "date": "2017-07-13",
+                  "predictedRevenue": 2046.4624641813807
+                },
+                {
+                  "date": "2017-07-14",
+                  "predictedRevenue": 2247.3604243156315
+                },
+                {
+                  "date": "2017-07-15",
+                  "predictedRevenue": 1927.6397245154635
+                },
+                {
+                  "date": "2017-07-16",
+                  "predictedRevenue": 2095.6697984901807
+                },
+                {
+                  "date": "2017-07-17",
+                  "predictedRevenue": 2333.677679515591
+                },
+                {
+                  "date": "2017-07-18",
+                  "predictedRevenue": 1998.1272217251862
+                },
+                {
+                  "date": "2017-07-19",
+                  "predictedRevenue": 1173.5922255135724
+                }
+              ],
+              "metrics": {
+                "mae": 854.5980952718119,
+                "rmse": 1113.777724084148,
+                "evaluatedCount": 6
+              }
+            },
+            "naive": {
+              "predictions": [
+                {
+                  "date": "2017-07-13",
+                  "predictedRevenue": 3.816
+                },
+                {
+                  "date": "2017-07-14",
+                  "predictedRevenue": 3.816
+                },
+                {
+                  "date": "2017-07-15",
+                  "predictedRevenue": 3.816
+                },
+                {
+                  "date": "2017-07-16",
+                  "predictedRevenue": 3.816
+                },
+                {
+                  "date": "2017-07-17",
+                  "predictedRevenue": 3.816
+                },
+                {
+                  "date": "2017-07-18",
+                  "predictedRevenue": 3.816
+                },
+                {
+                  "date": "2017-07-19",
+                  "predictedRevenue": 3.816
+                }
+              ],
+              "metrics": {
+                "mae": 1804.6853333333336,
+                "rmse": 2121.8587808688717,
+                "evaluatedCount": 6
+              }
+            },
+            "coverage": 0.8571428571428571
+          },
+          {
+            "originDate": "2017-07-19",
+            "horizon": 7,
+            "regression": {
+              "predictions": [
+                {
+                  "date": "2017-07-20",
+                  "predictedRevenue": 2035.548111544465
+                },
+                {
+                  "date": "2017-07-21",
+                  "predictedRevenue": 2254.7470476113685
+                },
+                {
+                  "date": "2017-07-22",
+                  "predictedRevenue": 1928.304352975677
+                },
+                {
+                  "date": "2017-07-23",
+                  "predictedRevenue": 2085.0534312261007
+                },
+                {
+                  "date": "2017-07-24",
+                  "predictedRevenue": 2332.38613510752
+                },
+                {
+                  "date": "2017-07-25",
+                  "predictedRevenue": 1998.2517693018563
+                },
+                {
+                  "date": "2017-07-26",
+                  "predictedRevenue": 1172.4346125335599
+                }
+              ],
+              "metrics": {
+                "mae": 906.3805209581029,
+                "rmse": 1038.504031202779,
+                "evaluatedCount": 7
+              }
+            },
+            "naive": {
+              "predictions": [
+                {
+                  "date": "2017-07-20",
+                  "predictedRevenue": 2106.794
+                },
+                {
+                  "date": "2017-07-21",
+                  "predictedRevenue": 2106.794
+                },
+                {
+                  "date": "2017-07-22",
+                  "predictedRevenue": 2106.794
+                },
+                {
+                  "date": "2017-07-23",
+                  "predictedRevenue": 2106.794
+                },
+                {
+                  "date": "2017-07-24",
+                  "predictedRevenue": 2106.794
+                },
+                {
+                  "date": "2017-07-25",
+                  "predictedRevenue": 2106.794
+                },
+                {
+                  "date": "2017-07-26",
+                  "predictedRevenue": 2106.794
+                }
+              ],
+              "metrics": {
+                "mae": 887.1942857142857,
+                "rmse": 1082.0237911205359,
+                "evaluatedCount": 7
+              }
+            },
+            "coverage": 1
+          },
+          {
+            "originDate": "2017-07-26",
+            "horizon": 7,
+            "regression": {
+              "predictions": [
+                {
+                  "date": "2017-07-27",
+                  "predictedRevenue": 2038.4688866012755
+                },
+                {
+                  "date": "2017-07-28",
+                  "predictedRevenue": 2263.631205446184
+                },
+                {
+                  "date": "2017-07-29",
+                  "predictedRevenue": 1921.380506014282
+                },
+                {
+                  "date": "2017-07-30",
+                  "predictedRevenue": 2078.939436697057
+                },
+                {
+                  "date": "2017-07-31",
+                  "predictedRevenue": 2333.368473214689
+                },
+                {
+                  "date": "2017-08-01",
+                  "predictedRevenue": 1991.1003739952428
+                },
+                {
+                  "date": "2017-08-02",
+                  "predictedRevenue": 1182.11663193708
+                }
+              ],
+              "metrics": {
+                "mae": 824.0660223297076,
+                "rmse": 940.5756602217856,
+                "evaluatedCount": 6
+              }
+            },
+            "naive": {
+              "predictions": [
+                {
+                  "date": "2017-07-27",
+                  "predictedRevenue": 2012.302
+                },
+                {
+                  "date": "2017-07-28",
+                  "predictedRevenue": 2012.302
+                },
+                {
+                  "date": "2017-07-29",
+                  "predictedRevenue": 2012.302
+                },
+                {
+                  "date": "2017-07-30",
+                  "predictedRevenue": 2012.302
+                },
+                {
+                  "date": "2017-07-31",
+                  "predictedRevenue": 2012.302
+                },
+                {
+                  "date": "2017-08-01",
+                  "predictedRevenue": 2012.302
+                },
+                {
+                  "date": "2017-08-02",
+                  "predictedRevenue": 2012.302
+                }
+              ],
+              "metrics": {
+                "mae": 724.8193333333332,
+                "rmse": 844.4980411708088,
+                "evaluatedCount": 6
+              }
+            },
+            "coverage": 0.8571428571428571
+          },
+          {
+            "originDate": "2017-08-02",
+            "horizon": 7,
+            "regression": {
+              "predictions": [
+                {
+                  "date": "2017-08-03",
+                  "predictedRevenue": 2025.3664590001492
+                },
+                {
+                  "date": "2017-08-04",
+                  "predictedRevenue": 2248.4497797048566
+                },
+                {
+                  "date": "2017-08-05",
+                  "predictedRevenue": 1909.5942312258708
+                },
+                {
+                  "date": "2017-08-06",
+                  "predictedRevenue": 2061.4353597520617
+                },
+                {
+                  "date": "2017-08-07",
+                  "predictedRevenue": 2320.067039239684
+                },
+                {
+                  "date": "2017-08-08",
+                  "predictedRevenue": 1982.50696418076
+                },
+                {
+                  "date": "2017-08-09",
+                  "predictedRevenue": 1171.178393681359
+                }
+              ],
+              "metrics": {
+                "mae": 1385.0565580886507,
+                "rmse": 1478.190563389657,
+                "evaluatedCount": 5
+              }
+            },
+            "naive": {
+              "predictions": [
+                {
+                  "date": "2017-08-03",
+                  "predictedRevenue": 2085.65
+                },
+                {
+                  "date": "2017-08-04",
+                  "predictedRevenue": 2085.65
+                },
+                {
+                  "date": "2017-08-05",
+                  "predictedRevenue": 2085.65
+                },
+                {
+                  "date": "2017-08-06",
+                  "predictedRevenue": 2085.65
+                },
+                {
+                  "date": "2017-08-07",
+                  "predictedRevenue": 2085.65
+                },
+                {
+                  "date": "2017-08-08",
+                  "predictedRevenue": 2085.65
+                },
+                {
+                  "date": "2017-08-09",
+                  "predictedRevenue": 2085.65
+                }
+              ],
+              "metrics": {
+                "mae": 1451.4908,
+                "rmse": 1520.9225496606985,
+                "evaluatedCount": 5
+              }
+            },
+            "coverage": 0.7142857142857143
+          },
+          {
+            "originDate": "2017-08-09",
+            "horizon": 7,
+            "regression": {
+              "predictions": [
+                {
+                  "date": "2017-08-10",
+                  "predictedRevenue": 2008.4930189112517
+                },
+                {
+                  "date": "2017-08-11",
+                  "predictedRevenue": 2227.373806237738
+                },
+                {
+                  "date": "2017-08-12",
+                  "predictedRevenue": 1893.6168862412992
+                },
+                {
+                  "date": "2017-08-13",
+                  "predictedRevenue": 2049.709511158706
+                },
+                {
+                  "date": "2017-08-14",
+                  "predictedRevenue": 2318.158004160222
+                },
+                {
+                  "date": "2017-08-15",
+                  "predictedRevenue": 1973.819300382348
+                },
+                {
+                  "date": "2017-08-16",
+                  "predictedRevenue": 1160.8530474969855
+                }
+              ],
+              "metrics": {
+                "mae": 1011.2358256840771,
+                "rmse": 1231.9122336665023,
+                "evaluatedCount": 7
+              }
+            },
+            "naive": {
+              "predictions": [
+                {
+                  "date": "2017-08-10",
+                  "predictedRevenue": 3479.624
+                },
+                {
+                  "date": "2017-08-11",
+                  "predictedRevenue": 3479.624
+                },
+                {
+                  "date": "2017-08-12",
+                  "predictedRevenue": 3479.624
+                },
+                {
+                  "date": "2017-08-13",
+                  "predictedRevenue": 3479.624
+                },
+                {
+                  "date": "2017-08-14",
+                  "predictedRevenue": 3479.624
+                },
+                {
+                  "date": "2017-08-15",
+                  "predictedRevenue": 3479.624
+                },
+                {
+                  "date": "2017-08-16",
+                  "predictedRevenue": 3479.624
+                }
+              ],
+              "metrics": {
+                "mae": 1920.7245714285712,
+                "rmse": 2213.4610173135775,
+                "evaluatedCount": 7
+              }
+            },
+            "coverage": 1
+          },
+          {
+            "originDate": "2017-08-16",
+            "horizon": 7,
+            "regression": {
+              "predictions": [
+                {
+                  "date": "2017-08-17",
+                  "predictedRevenue": 2005.0246430229977
+                },
+                {
+                  "date": "2017-08-18",
+                  "predictedRevenue": 2215.4261089680776
+                },
+                {
+                  "date": "2017-08-19",
+                  "predictedRevenue": 1900.026176676061
+                },
+                {
+                  "date": "2017-08-20",
+                  "predictedRevenue": 2049.845248828549
+                },
+                {
+                  "date": "2017-08-21",
+                  "predictedRevenue": 2304.383193109849
+                },
+                {
+                  "date": "2017-08-22",
+                  "predictedRevenue": 1970.160957383689
+                },
+                {
+                  "date": "2017-08-23",
+                  "predictedRevenue": 1144.335196275731
+                }
+              ],
+              "metrics": {
+                "mae": 3751.156748787377,
+                "rmse": 4421.306675900411,
+                "evaluatedCount": 7
+              }
+            },
+            "naive": {
+              "predictions": [
+                {
+                  "date": "2017-08-17",
+                  "predictedRevenue": 80.564
+                },
+                {
+                  "date": "2017-08-18",
+                  "predictedRevenue": 80.564
+                },
+                {
+                  "date": "2017-08-19",
+                  "predictedRevenue": 80.564
+                },
+                {
+                  "date": "2017-08-20",
+                  "predictedRevenue": 80.564
+                },
+                {
+                  "date": "2017-08-21",
+                  "predictedRevenue": 80.564
+                },
+                {
+                  "date": "2017-08-22",
+                  "predictedRevenue": 80.564
+                },
+                {
+                  "date": "2017-08-23",
+                  "predictedRevenue": 80.564
+                }
+              ],
+              "metrics": {
+                "mae": 4414.736857142857,
+                "rmse": 5742.9287454917985,
+                "evaluatedCount": 7
+              }
+            },
+            "coverage": 1
+          },
+          {
+            "originDate": "2017-08-23",
+            "horizon": 7,
+            "regression": {
+              "predictions": [
+                {
+                  "date": "2017-08-24",
+                  "predictedRevenue": 2098.5452431218564
+                },
+                {
+                  "date": "2017-08-25",
+                  "predictedRevenue": 2291.838327444715
+                },
+                {
+                  "date": "2017-08-26",
+                  "predictedRevenue": 1941.5058556970857
+                },
+                {
+                  "date": "2017-08-27",
+                  "predictedRevenue": 2090.380186876986
+                },
+                {
+                  "date": "2017-08-28",
+                  "predictedRevenue": 2388.0135688750242
+                },
+                {
+                  "date": "2017-08-29",
+                  "predictedRevenue": 2011.2589988061818
+                },
+                {
+                  "date": "2017-08-30",
+                  "predictedRevenue": 1238.519329282563
+                }
+              ],
+              "metrics": {
+                "mae": 1985.7526345113129,
+                "rmse": 2222.7730296770046,
+                "evaluatedCount": 6
+              }
+            },
+            "naive": {
+              "predictions": [
+                {
+                  "date": "2017-08-24",
+                  "predictedRevenue": 4590.344
+                },
+                {
+                  "date": "2017-08-25",
+                  "predictedRevenue": 4590.344
+                },
+                {
+                  "date": "2017-08-26",
+                  "predictedRevenue": 4590.344
+                },
+                {
+                  "date": "2017-08-27",
+                  "predictedRevenue": 4590.344
+                },
+                {
+                  "date": "2017-08-28",
+                  "predictedRevenue": 4590.344
+                },
+                {
+                  "date": "2017-08-29",
+                  "predictedRevenue": 4590.344
+                },
+                {
+                  "date": "2017-08-30",
+                  "predictedRevenue": 4590.344
+                }
+              ],
+              "metrics": {
+                "mae": 3605.851666666667,
+                "rmse": 3739.7604724877774,
+                "evaluatedCount": 6
+              }
+            },
+            "coverage": 0.8571428571428571
+          },
+          {
+            "originDate": "2017-08-30",
+            "horizon": 7,
+            "regression": {
+              "predictions": [
+                {
+                  "date": "2017-08-31",
+                  "predictedRevenue": 2084.545774432078
+                },
+                {
+                  "date": "2017-09-01",
+                  "predictedRevenue": 2275.158366287095
+                },
+                {
+                  "date": "2017-09-02",
+                  "predictedRevenue": 1926.301856579093
+                },
+                {
+                  "date": "2017-09-03",
+                  "predictedRevenue": 2107.490139430573
+                },
+                {
+                  "date": "2017-09-04",
+                  "predictedRevenue": 2376.9479295058304
+                },
+                {
+                  "date": "2017-09-05",
+                  "predictedRevenue": 1994.0693092649813
+                },
+                {
+                  "date": "2017-09-06",
+                  "predictedRevenue": 1231.1807648372715
+                }
+              ],
+              "metrics": {
+                "mae": 2447.017542410941,
+                "rmse": 3398.8604368841166,
+                "evaluatedCount": 6
+              }
+            },
+            "naive": {
+              "predictions": [
+                {
+                  "date": "2017-08-31",
+                  "predictedRevenue": 235.468
+                },
+                {
+                  "date": "2017-09-01",
+                  "predictedRevenue": 235.468
+                },
+                {
+                  "date": "2017-09-02",
+                  "predictedRevenue": 235.468
+                },
+                {
+                  "date": "2017-09-03",
+                  "predictedRevenue": 235.468
+                },
+                {
+                  "date": "2017-09-04",
+                  "predictedRevenue": 235.468
+                },
+                {
+                  "date": "2017-09-05",
+                  "predictedRevenue": 235.468
+                },
+                {
+                  "date": "2017-09-06",
+                  "predictedRevenue": 235.468
+                }
+              ],
+              "metrics": {
+                "mae": 3274.9635,
+                "rmse": 4489.022692388938,
+                "evaluatedCount": 6
+              }
+            },
+            "coverage": 0.8571428571428571
+          },
+          {
+            "originDate": "2017-09-06",
+            "horizon": 7,
+            "regression": {
+              "predictions": [
+                {
+                  "date": "2017-09-07",
+                  "predictedRevenue": 2113.3152997171933
+                },
+                {
+                  "date": "2017-09-08",
+                  "predictedRevenue": 2294.5226611109206
+                },
+                {
+                  "date": "2017-09-09",
+                  "predictedRevenue": 1990.8534248145252
+                },
+                {
+                  "date": "2017-09-10",
+                  "predictedRevenue": 2129.314453448642
+                },
+                {
+                  "date": "2017-09-11",
+                  "predictedRevenue": 2418.3635933244527
+                },
+                {
+                  "date": "2017-09-12",
+                  "predictedRevenue": 2009.2877555525915
+                },
+                {
+                  "date": "2017-09-13",
+                  "predictedRevenue": 1259.6715475087224
+                }
+              ],
+              "metrics": {
+                "mae": 1499.3023132667745,
+                "rmse": 1793.0553546165083,
+                "evaluatedCount": 7
+              }
+            },
+            "naive": {
+              "predictions": [
+                {
+                  "date": "2017-09-07",
+                  "predictedRevenue": 327.044
+                },
+                {
+                  "date": "2017-09-08",
+                  "predictedRevenue": 327.044
+                },
+                {
+                  "date": "2017-09-09",
+                  "predictedRevenue": 327.044
+                },
+                {
+                  "date": "2017-09-10",
+                  "predictedRevenue": 327.044
+                },
+                {
+                  "date": "2017-09-11",
+                  "predictedRevenue": 327.044
+                },
+                {
+                  "date": "2017-09-12",
+                  "predictedRevenue": 327.044
+                },
+                {
+                  "date": "2017-09-13",
+                  "predictedRevenue": 327.044
+                }
+              ],
+              "metrics": {
+                "mae": 2471.4307142857147,
+                "rmse": 3032.7706454913705,
+                "evaluatedCount": 7
+              }
+            },
+            "coverage": 1
+          },
+          {
+            "originDate": "2017-09-13",
+            "horizon": 7,
+            "regression": {
+              "predictions": [
+                {
+                  "date": "2017-09-14",
+                  "predictedRevenue": 2138.2250940025633
+                },
+                {
+                  "date": "2017-09-15",
+                  "predictedRevenue": 2308.8392682416425
+                },
+                {
+                  "date": "2017-09-16",
+                  "predictedRevenue": 2018.3059011012315
+                },
+                {
+                  "date": "2017-09-17",
+                  "predictedRevenue": 2146.125279096696
+                },
+                {
+                  "date": "2017-09-18",
+                  "predictedRevenue": 2450.434860897979
+                },
+                {
+                  "date": "2017-09-19",
+                  "predictedRevenue": 2015.1212725128228
+                },
+                {
+                  "date": "2017-09-20",
+                  "predictedRevenue": 1262.639185473756
+                }
+              ],
+              "metrics": {
+                "mae": 2658.5403153853395,
+                "rmse": 3323.420688592742,
+                "evaluatedCount": 7
+              }
+            },
+            "naive": {
+              "predictions": [
+                {
+                  "date": "2017-09-14",
+                  "predictedRevenue": 15.92
+                },
+                {
+                  "date": "2017-09-15",
+                  "predictedRevenue": 15.92
+                },
+                {
+                  "date": "2017-09-16",
+                  "predictedRevenue": 15.92
+                },
+                {
+                  "date": "2017-09-17",
+                  "predictedRevenue": 15.92
+                },
+                {
+                  "date": "2017-09-18",
+                  "predictedRevenue": 15.92
+                },
+                {
+                  "date": "2017-09-19",
+                  "predictedRevenue": 15.92
+                },
+                {
+                  "date": "2017-09-20",
+                  "predictedRevenue": 15.92
+                }
+              ],
+              "metrics": {
+                "mae": 3984.263571428571,
+                "rmse": 4719.881695037175,
+                "evaluatedCount": 7
+              }
+            },
+            "coverage": 1
+          },
+          {
+            "originDate": "2017-09-20",
+            "horizon": 7,
+            "regression": {
+              "predictions": [
+                {
+                  "date": "2017-09-21",
+                  "predictedRevenue": 2187.7728046895713
+                },
+                {
+                  "date": "2017-09-22",
+                  "predictedRevenue": 2376.9915512322395
+                },
+                {
+                  "date": "2017-09-23",
+                  "predictedRevenue": 2052.8547952660274
+                },
+                {
+                  "date": "2017-09-24",
+                  "predictedRevenue": 2201.642058023201
+                },
+                {
+                  "date": "2017-09-25",
+                  "predictedRevenue": 2486.1783482178707
+                },
+                {
+                  "date": "2017-09-26",
+                  "predictedRevenue": 2054.4025511814566
+                },
+                {
+                  "date": "2017-09-27",
+                  "predictedRevenue": 1374.9374654911387
+                }
+              ],
+              "metrics": {
+                "mae": 2262.894216594572,
+                "rmse": 2979.188752460626,
+                "evaluatedCount": 6
+              }
+            },
+            "naive": {
+              "predictions": [
+                {
+                  "date": "2017-09-21",
+                  "predictedRevenue": 7359.918
+                },
+                {
+                  "date": "2017-09-22",
+                  "predictedRevenue": 7359.918
+                },
+                {
+                  "date": "2017-09-23",
+                  "predictedRevenue": 7359.918
+                },
+                {
+                  "date": "2017-09-24",
+                  "predictedRevenue": 7359.918
+                },
+                {
+                  "date": "2017-09-25",
+                  "predictedRevenue": 7359.918
+                },
+                {
+                  "date": "2017-09-26",
+                  "predictedRevenue": 7359.918
+                },
+                {
+                  "date": "2017-09-27",
+                  "predictedRevenue": 7359.918
+                }
+              ],
+              "metrics": {
+                "mae": 4204.612666666666,
+                "rmse": 4914.390386251551,
+                "evaluatedCount": 6
+              }
+            },
+            "coverage": 0.8571428571428571
+          },
+          {
+            "originDate": "2017-09-27",
+            "horizon": 7,
+            "regression": {
+              "predictions": [
+                {
+                  "date": "2017-09-28",
+                  "predictedRevenue": 2194.262099950979
+                },
+                {
+                  "date": "2017-09-29",
+                  "predictedRevenue": 2429.172308084111
+                },
+                {
+                  "date": "2017-09-30",
+                  "predictedRevenue": 2076.6666539064704
+                },
+                {
+                  "date": "2017-10-01",
+                  "predictedRevenue": 2246.430077242007
+                },
+                {
+                  "date": "2017-10-02",
+                  "predictedRevenue": 2502.4738702160535
+                },
+                {
+                  "date": "2017-10-03",
+                  "predictedRevenue": 2073.337612842573
+                },
+                {
+                  "date": "2017-10-04",
+                  "predictedRevenue": 1399.5944364778668
+                }
+              ],
+              "metrics": {
+                "mae": 1302.0472768741135,
+                "rmse": 1530.3144837596626,
+                "evaluatedCount": 7
+              }
+            },
+            "naive": {
+              "predictions": [
+                {
+                  "date": "2017-09-28",
+                  "predictedRevenue": 1486.576
+                },
+                {
+                  "date": "2017-09-29",
+                  "predictedRevenue": 1486.576
+                },
+                {
+                  "date": "2017-09-30",
+                  "predictedRevenue": 1486.576
+                },
+                {
+                  "date": "2017-10-01",
+                  "predictedRevenue": 1486.576
+                },
+                {
+                  "date": "2017-10-02",
+                  "predictedRevenue": 1486.576
+                },
+                {
+                  "date": "2017-10-03",
+                  "predictedRevenue": 1486.576
+                },
+                {
+                  "date": "2017-10-04",
+                  "predictedRevenue": 1486.576
+                }
+              ],
+              "metrics": {
+                "mae": 1462.6372857142856,
+                "rmse": 1806.0536371700039,
+                "evaluatedCount": 7
+              }
+            },
+            "coverage": 1
+          },
+          {
+            "originDate": "2017-10-04",
+            "horizon": 7,
+            "regression": {
+              "predictions": [
+                {
+                  "date": "2017-10-05",
+                  "predictedRevenue": 2185.9569005674284
+                },
+                {
+                  "date": "2017-10-06",
+                  "predictedRevenue": 2428.811543503565
+                },
+                {
+                  "date": "2017-10-07",
+                  "predictedRevenue": 2070.9536255756184
+                },
+                {
+                  "date": "2017-10-08",
+                  "predictedRevenue": 2252.713909830763
+                },
+                {
+                  "date": "2017-10-09",
+                  "predictedRevenue": 2520.345193625093
+                },
+                {
+                  "date": "2017-10-10",
+                  "predictedRevenue": 2078.1914002568765
+                },
+                {
+                  "date": "2017-10-11",
+                  "predictedRevenue": 1386.7305135467595
+                }
+              ],
+              "metrics": {
+                "mae": 1768.837086845542,
+                "rmse": 2186.8775614693022,
+                "evaluatedCount": 6
+              }
+            },
+            "naive": {
+              "predictions": [
+                {
+                  "date": "2017-10-05",
+                  "predictedRevenue": 19.98
+                },
+                {
+                  "date": "2017-10-06",
+                  "predictedRevenue": 19.98
+                },
+                {
+                  "date": "2017-10-07",
+                  "predictedRevenue": 19.98
+                },
+                {
+                  "date": "2017-10-08",
+                  "predictedRevenue": 19.98
+                },
+                {
+                  "date": "2017-10-09",
+                  "predictedRevenue": 19.98
+                },
+                {
+                  "date": "2017-10-10",
+                  "predictedRevenue": 19.98
+                },
+                {
+                  "date": "2017-10-11",
+                  "predictedRevenue": 19.98
+                }
+              ],
+              "metrics": {
+                "mae": 2192.9835000000003,
+                "rmse": 3072.192100008315,
+                "evaluatedCount": 6
+              }
+            },
+            "coverage": 0.8571428571428571
+          },
+          {
+            "originDate": "2017-10-11",
+            "horizon": 7,
+            "regression": {
+              "predictions": [
+                {
+                  "date": "2017-10-12",
+                  "predictedRevenue": 2218.231671666896
+                },
+                {
+                  "date": "2017-10-13",
+                  "predictedRevenue": 2425.5961477255305
+                },
+                {
+                  "date": "2017-10-14",
+                  "predictedRevenue": 2076.2974500983673
+                },
+                {
+                  "date": "2017-10-15",
+                  "predictedRevenue": 2245.751082761963
+                },
+                {
+                  "date": "2017-10-16",
+                  "predictedRevenue": 2516.722109787634
+                },
+                {
+                  "date": "2017-10-17",
+                  "predictedRevenue": 2068.891909651009
+                },
+                {
+                  "date": "2017-10-18",
+                  "predictedRevenue": 1388.1709761034313
+                }
+              ],
+              "metrics": {
+                "mae": 2577.7532522218794,
+                "rmse": 3093.2024333691556,
+                "evaluatedCount": 6
+              }
+            },
+            "naive": {
+              "predictions": [
+                {
+                  "date": "2017-10-12",
+                  "predictedRevenue": 239.358
+                },
+                {
+                  "date": "2017-10-13",
+                  "predictedRevenue": 239.358
+                },
+                {
+                  "date": "2017-10-14",
+                  "predictedRevenue": 239.358
+                },
+                {
+                  "date": "2017-10-15",
+                  "predictedRevenue": 239.358
+                },
+                {
+                  "date": "2017-10-16",
+                  "predictedRevenue": 239.358
+                },
+                {
+                  "date": "2017-10-17",
+                  "predictedRevenue": 239.358
+                },
+                {
+                  "date": "2017-10-18",
+                  "predictedRevenue": 239.358
+                }
+              ],
+              "metrics": {
+                "mae": 2965.5488333333337,
+                "rmse": 4220.937358251699,
+                "evaluatedCount": 6
+              }
+            },
+            "coverage": 0.8571428571428571
+          },
+          {
+            "originDate": "2017-10-18",
+            "horizon": 7,
+            "regression": {
+              "predictions": [
+                {
+                  "date": "2017-10-19",
+                  "predictedRevenue": 2255.1435339279965
+                },
+                {
+                  "date": "2017-10-20",
+                  "predictedRevenue": 2474.186454681599
+                },
+                {
+                  "date": "2017-10-21",
+                  "predictedRevenue": 2082.5763767220974
+                },
+                {
+                  "date": "2017-10-22",
+                  "predictedRevenue": 2255.26030197379
+                },
+                {
+                  "date": "2017-10-23",
+                  "predictedRevenue": 2538.1036090754633
+                },
+                {
+                  "date": "2017-10-24",
+                  "predictedRevenue": 2073.765956997574
+                },
+                {
+                  "date": "2017-10-25",
+                  "predictedRevenue": 1406.2367295064853
+                }
+              ],
+              "metrics": {
+                "mae": 3230.7112983299708,
+                "rmse": 5433.774072038603,
+                "evaluatedCount": 6
+              }
+            },
+            "naive": {
+              "predictions": [
+                {
+                  "date": "2017-10-19",
+                  "predictedRevenue": 126.352
+                },
+                {
+                  "date": "2017-10-20",
+                  "predictedRevenue": 126.352
+                },
+                {
+                  "date": "2017-10-21",
+                  "predictedRevenue": 126.352
+                },
+                {
+                  "date": "2017-10-22",
+                  "predictedRevenue": 126.352
+                },
+                {
+                  "date": "2017-10-23",
+                  "predictedRevenue": 126.352
+                },
+                {
+                  "date": "2017-10-24",
+                  "predictedRevenue": 126.352
+                },
+                {
+                  "date": "2017-10-25",
+                  "predictedRevenue": 126.352
+                }
+              ],
+              "metrics": {
+                "mae": 4489.1955333333335,
+                "rmse": 6639.676012201778,
+                "evaluatedCount": 6
+              }
+            },
+            "coverage": 0.8571428571428571
+          },
+          {
+            "originDate": "2017-10-25",
+            "horizon": 7,
+            "regression": {
+              "predictions": [
+                {
+                  "date": "2017-10-26",
+                  "predictedRevenue": 2292.0399314361543
+                },
+                {
+                  "date": "2017-10-27",
+                  "predictedRevenue": 2507.285355792984
+                },
+                {
+                  "date": "2017-10-28",
+                  "predictedRevenue": 2134.47277670445
+                },
+                {
+                  "date": "2017-10-29",
+                  "predictedRevenue": 2362.5764373271704
+                },
+                {
+                  "date": "2017-10-30",
+                  "predictedRevenue": 2581.7793524075223
+                },
+                {
+                  "date": "2017-10-31",
+                  "predictedRevenue": 2104.4818527243638
+                },
+                {
+                  "date": "2017-11-01",
+                  "predictedRevenue": 1450.9149354682802
+                }
+              ],
+              "metrics": {
+                "mae": 1607.0742951584743,
+                "rmse": 1637.7114159678608,
+                "evaluatedCount": 7
+              }
+            },
+            "naive": {
+              "predictions": [
+                {
+                  "date": "2017-10-26",
+                  "predictedRevenue": 529.085
+                },
+                {
+                  "date": "2017-10-27",
+                  "predictedRevenue": 529.085
+                },
+                {
+                  "date": "2017-10-28",
+                  "predictedRevenue": 529.085
+                },
+                {
+                  "date": "2017-10-29",
+                  "predictedRevenue": 529.085
+                },
+                {
+                  "date": "2017-10-30",
+                  "predictedRevenue": 529.085
+                },
+                {
+                  "date": "2017-10-31",
+                  "predictedRevenue": 529.085
+                },
+                {
+                  "date": "2017-11-01",
+                  "predictedRevenue": 529.085
+                }
+              ],
+              "metrics": {
+                "mae": 1074.9498571428571,
+                "rmse": 1635.7150351067091,
+                "evaluatedCount": 7
+              }
+            },
+            "coverage": 1
+          },
+          {
+            "originDate": "2017-11-01",
+            "horizon": 7,
+            "regression": {
+              "predictions": [
+                {
+                  "date": "2017-11-02",
+                  "predictedRevenue": 2278.1415476293837
+                },
+                {
+                  "date": "2017-11-03",
+                  "predictedRevenue": 2492.1548415998136
+                },
+                {
+                  "date": "2017-11-04",
+                  "predictedRevenue": 2118.105008097265
+                },
+                {
+                  "date": "2017-11-05",
+                  "predictedRevenue": 2342.9879996913446
+                },
+                {
+                  "date": "2017-11-06",
+                  "predictedRevenue": 2581.749003841742
+                },
+                {
+                  "date": "2017-11-07",
+                  "predictedRevenue": 2087.362286478201
+                },
+                {
+                  "date": "2017-11-08",
+                  "predictedRevenue": 1457.1610518034383
+                }
+              ],
+              "metrics": {
+                "mae": 2532.7387663522413,
+                "rmse": 3733.7350895997038,
+                "evaluatedCount": 7
+              }
+            },
+            "naive": {
+              "predictions": [
+                {
+                  "date": "2017-11-02",
+                  "predictedRevenue": 2921.43
+                },
+                {
+                  "date": "2017-11-03",
+                  "predictedRevenue": 2921.43
+                },
+                {
+                  "date": "2017-11-04",
+                  "predictedRevenue": 2921.43
+                },
+                {
+                  "date": "2017-11-05",
+                  "predictedRevenue": 2921.43
+                },
+                {
+                  "date": "2017-11-06",
+                  "predictedRevenue": 2921.43
+                },
+                {
+                  "date": "2017-11-07",
+                  "predictedRevenue": 2921.43
+                },
+                {
+                  "date": "2017-11-08",
+                  "predictedRevenue": 2921.43
+                }
+              ],
+              "metrics": {
+                "mae": 2530.5995714285714,
+                "rmse": 3441.013637049014,
+                "evaluatedCount": 7
+              }
+            },
+            "coverage": 1
+          },
+          {
+            "originDate": "2017-11-08",
+            "horizon": 7,
+            "regression": {
+              "predictions": [
+                {
+                  "date": "2017-11-09",
+                  "predictedRevenue": 2339.739168177529
+                },
+                {
+                  "date": "2017-11-10",
+                  "predictedRevenue": 2544.660148316725
+                },
+                {
+                  "date": "2017-11-11",
+                  "predictedRevenue": 2203.234787618476
+                },
+                {
+                  "date": "2017-11-12",
+                  "predictedRevenue": 2384.1117904846915
+                },
+                {
+                  "date": "2017-11-13",
+                  "predictedRevenue": 2632.443549529007
+                },
+                {
+                  "date": "2017-11-14",
+                  "predictedRevenue": 2131.575683552338
+                },
+                {
+                  "date": "2017-11-15",
+                  "predictedRevenue": 1492.7274082282486
+                }
+              ],
+              "metrics": {
+                "mae": 1574.4790604130158,
+                "rmse": 1962.0124786751182,
+                "evaluatedCount": 7
+              }
+            },
+            "naive": {
+              "predictions": [
+                {
+                  "date": "2017-11-09",
+                  "predictedRevenue": 384.1
+                },
+                {
+                  "date": "2017-11-10",
+                  "predictedRevenue": 384.1
+                },
+                {
+                  "date": "2017-11-11",
+                  "predictedRevenue": 384.1
+                },
+                {
+                  "date": "2017-11-12",
+                  "predictedRevenue": 384.1
+                },
+                {
+                  "date": "2017-11-13",
+                  "predictedRevenue": 384.1
+                },
+                {
+                  "date": "2017-11-14",
+                  "predictedRevenue": 384.1
+                },
+                {
+                  "date": "2017-11-15",
+                  "predictedRevenue": 384.1
+                }
+              ],
+              "metrics": {
+                "mae": 2689.1746,
+                "rmse": 3379.0621486184177,
+                "evaluatedCount": 7
+              }
+            },
+            "coverage": 1
+          },
+          {
+            "originDate": "2017-11-15",
+            "horizon": 7,
+            "regression": {
+              "predictions": [
+                {
+                  "date": "2017-11-16",
+                  "predictedRevenue": 2371.287288998548
+                },
+                {
+                  "date": "2017-11-17",
+                  "predictedRevenue": 2570.528155948576
+                },
+                {
+                  "date": "2017-11-18",
+                  "predictedRevenue": 2219.4408824416846
+                },
+                {
+                  "date": "2017-11-19",
+                  "predictedRevenue": 2404.803046707178
+                },
+                {
+                  "date": "2017-11-20",
+                  "predictedRevenue": 2671.3642289923055
+                },
+                {
+                  "date": "2017-11-21",
+                  "predictedRevenue": 2142.344038023626
+                },
+                {
+                  "date": "2017-11-22",
+                  "predictedRevenue": 1502.8770487542947
+                }
+              ],
+              "metrics": {
+                "mae": 3018.3385675036775,
+                "rmse": 4738.641349310815,
+                "evaluatedCount": 7
+              }
+            },
+            "naive": {
+              "predictions": [
+                {
+                  "date": "2017-11-16",
+                  "predictedRevenue": 559.2
+                },
+                {
+                  "date": "2017-11-17",
+                  "predictedRevenue": 559.2
+                },
+                {
+                  "date": "2017-11-18",
+                  "predictedRevenue": 559.2
+                },
+                {
+                  "date": "2017-11-19",
+                  "predictedRevenue": 559.2
+                },
+                {
+                  "date": "2017-11-20",
+                  "predictedRevenue": 559.2
+                },
+                {
+                  "date": "2017-11-21",
+                  "predictedRevenue": 559.2
+                },
+                {
+                  "date": "2017-11-22",
+                  "predictedRevenue": 559.2
+                }
+              ],
+              "metrics": {
+                "mae": 4244.270114285714,
+                "rmse": 5936.905403341372,
+                "evaluatedCount": 7
+              }
+            },
+            "coverage": 1
+          },
+          {
+            "originDate": "2017-11-22",
+            "horizon": 7,
+            "regression": {
+              "predictions": [
+                {
+                  "date": "2017-11-23",
+                  "predictedRevenue": 2424.7026032749786
+                },
+                {
+                  "date": "2017-11-24",
+                  "predictedRevenue": 2673.6774420450615
+                },
+                {
+                  "date": "2017-11-25",
+                  "predictedRevenue": 2260.396942991407
+                },
+                {
+                  "date": "2017-11-26",
+                  "predictedRevenue": 2474.8150588676335
+                },
+                {
+                  "date": "2017-11-27",
+                  "predictedRevenue": 2717.789521962937
+                },
+                {
+                  "date": "2017-11-28",
+                  "predictedRevenue": 2188.143308571501
+                },
+                {
+                  "date": "2017-11-29",
+                  "predictedRevenue": 1537.3745687765804
+                }
+              ],
+              "metrics": {
+                "mae": 2058.0709916484134,
+                "rmse": 2392.4485087104663,
+                "evaluatedCount": 7
+              }
+            },
+            "naive": {
+              "predictions": [
+                {
+                  "date": "2017-11-23",
+                  "predictedRevenue": 35.712
+                },
+                {
+                  "date": "2017-11-24",
+                  "predictedRevenue": 35.712
+                },
+                {
+                  "date": "2017-11-25",
+                  "predictedRevenue": 35.712
+                },
+                {
+                  "date": "2017-11-26",
+                  "predictedRevenue": 35.712
+                },
+                {
+                  "date": "2017-11-27",
+                  "predictedRevenue": 35.712
+                },
+                {
+                  "date": "2017-11-28",
+                  "predictedRevenue": 35.712
+                },
+                {
+                  "date": "2017-11-29",
+                  "predictedRevenue": 35.712
+                }
+              ],
+              "metrics": {
+                "mae": 3371.4544285714283,
+                "rmse": 4032.145736964359,
+                "evaluatedCount": 7
+              }
+            },
+            "coverage": 1
+          },
+          {
+            "originDate": "2017-11-29",
+            "horizon": 7,
+            "regression": {
+              "predictions": [
+                {
+                  "date": "2017-11-30",
+                  "predictedRevenue": 2437.9482403164475
+                },
+                {
+                  "date": "2017-12-01",
+                  "predictedRevenue": 2710.05695635363
+                },
+                {
+                  "date": "2017-12-02",
+                  "predictedRevenue": 2291.8993764494317
+                },
+                {
+                  "date": "2017-12-03",
+                  "predictedRevenue": 2512.282253241668
+                },
+                {
+                  "date": "2017-12-04",
+                  "predictedRevenue": 2736.654374380604
+                },
+                {
+                  "date": "2017-12-05",
+                  "predictedRevenue": 2240.1632523119993
+                },
+                {
+                  "date": "2017-12-06",
+                  "predictedRevenue": 1553.3810981969627
+                }
+              ],
+              "metrics": {
+                "mae": 2574.703200715961,
+                "rmse": 3535.0072488187297,
+                "evaluatedCount": 7
+              }
+            },
+            "naive": {
+              "predictions": [
+                {
+                  "date": "2017-11-30",
+                  "predictedRevenue": 491.888
+                },
+                {
+                  "date": "2017-12-01",
+                  "predictedRevenue": 491.888
+                },
+                {
+                  "date": "2017-12-02",
+                  "predictedRevenue": 491.888
+                },
+                {
+                  "date": "2017-12-03",
+                  "predictedRevenue": 491.888
+                },
+                {
+                  "date": "2017-12-04",
+                  "predictedRevenue": 491.888
+                },
+                {
+                  "date": "2017-12-05",
+                  "predictedRevenue": 491.888
+                },
+                {
+                  "date": "2017-12-06",
+                  "predictedRevenue": 491.888
+                }
+              ],
+              "metrics": {
+                "mae": 3564.8768571428577,
+                "rmse": 4741.327080939561,
+                "evaluatedCount": 7
+              }
+            },
+            "coverage": 1
+          },
+          {
+            "originDate": "2017-12-06",
+            "horizon": 7,
+            "regression": {
+              "predictions": [
+                {
+                  "date": "2017-12-07",
+                  "predictedRevenue": 2490.889744207501
+                },
+                {
+                  "date": "2017-12-08",
+                  "predictedRevenue": 2754.005235955529
+                },
+                {
+                  "date": "2017-12-09",
+                  "predictedRevenue": 2360.388311417753
+                },
+                {
+                  "date": "2017-12-10",
+                  "predictedRevenue": 2536.5082013560695
+                },
+                {
+                  "date": "2017-12-11",
+                  "predictedRevenue": 2766.5779334746726
+                },
+                {
+                  "date": "2017-12-12",
+                  "predictedRevenue": 2266.308181833444
+                },
+                {
+                  "date": "2017-12-13",
+                  "predictedRevenue": 1570.8859259126084
+                }
+              ],
+              "metrics": {
+                "mae": 1801.5082499168473,
+                "rmse": 2467.351352550017,
+                "evaluatedCount": 6
+              }
+            },
+            "naive": {
+              "predictions": [
+                {
+                  "date": "2017-12-07",
+                  "predictedRevenue": 10.68
+                },
+                {
+                  "date": "2017-12-08",
+                  "predictedRevenue": 10.68
+                },
+                {
+                  "date": "2017-12-09",
+                  "predictedRevenue": 10.68
+                },
+                {
+                  "date": "2017-12-10",
+                  "predictedRevenue": 10.68
+                },
+                {
+                  "date": "2017-12-11",
+                  "predictedRevenue": 10.68
+                },
+                {
+                  "date": "2017-12-12",
+                  "predictedRevenue": 10.68
+                },
+                {
+                  "date": "2017-12-13",
+                  "predictedRevenue": 10.68
+                }
+              ],
+              "metrics": {
+                "mae": 3874.054166666667,
+                "rmse": 4465.923523740246,
+                "evaluatedCount": 6
+              }
+            },
+            "coverage": 0.8571428571428571
+          },
+          {
+            "originDate": "2017-12-13",
+            "horizon": 7,
+            "regression": {
+              "predictions": [
+                {
+                  "date": "2017-12-14",
+                  "predictedRevenue": 2517.0842793511797
+                },
+                {
+                  "date": "2017-12-15",
+                  "predictedRevenue": 2806.2294443844307
+                },
+                {
+                  "date": "2017-12-16",
+                  "predictedRevenue": 2402.75437644847
+                },
+                {
+                  "date": "2017-12-17",
+                  "predictedRevenue": 2569.9576234182373
+                },
+                {
+                  "date": "2017-12-18",
+                  "predictedRevenue": 2793.866546040624
+                },
+                {
+                  "date": "2017-12-19",
+                  "predictedRevenue": 2293.6221924292786
+                },
+                {
+                  "date": "2017-12-20",
+                  "predictedRevenue": 1590.118824604943
+                }
+              ],
+              "metrics": {
+                "mae": 1204.0495194133653,
+                "rmse": 1372.4294611277726,
+                "evaluatedCount": 7
+              }
+            },
+            "naive": {
+              "predictions": [
+                {
+                  "date": "2017-12-14",
+                  "predictedRevenue": 580.936
+                },
+                {
+                  "date": "2017-12-15",
+                  "predictedRevenue": 580.936
+                },
+                {
+                  "date": "2017-12-16",
+                  "predictedRevenue": 580.936
+                },
+                {
+                  "date": "2017-12-17",
+                  "predictedRevenue": 580.936
+                },
+                {
+                  "date": "2017-12-18",
+                  "predictedRevenue": 580.936
+                },
+                {
+                  "date": "2017-12-19",
+                  "predictedRevenue": 580.936
+                },
+                {
+                  "date": "2017-12-20",
+                  "predictedRevenue": 580.936
+                }
+              ],
+              "metrics": {
+                "mae": 1414.0827142857145,
+                "rmse": 1867.4324294049532,
+                "evaluatedCount": 7
+              }
+            },
+            "coverage": 1
+          },
+          {
+            "originDate": "2017-12-20",
+            "horizon": 7,
+            "regression": {
+              "predictions": [
+                {
+                  "date": "2017-12-21",
+                  "predictedRevenue": 2523.4247129114747
+                },
+                {
+                  "date": "2017-12-22",
+                  "predictedRevenue": 2789.3923183019406
+                },
+                {
+                  "date": "2017-12-23",
+                  "predictedRevenue": 2391.153856189229
+                },
+                {
+                  "date": "2017-12-24",
+                  "predictedRevenue": 2563.383893753968
+                },
+                {
+                  "date": "2017-12-25",
+                  "predictedRevenue": 2794.1633354762644
+                },
+                {
+                  "date": "2017-12-26",
+                  "predictedRevenue": 2287.194687787877
+                },
+                {
+                  "date": "2017-12-27",
+                  "predictedRevenue": 1573.1157830526863
+                }
+              ],
+              "metrics": {
+                "mae": 1733.2111661945175,
+                "rmse": 2378.485720475533,
+                "evaluatedCount": 7
+              }
+            },
+            "naive": {
+              "predictions": [
+                {
+                  "date": "2017-12-21",
+                  "predictedRevenue": 377.736
+                },
+                {
+                  "date": "2017-12-22",
+                  "predictedRevenue": 377.736
+                },
+                {
+                  "date": "2017-12-23",
+                  "predictedRevenue": 377.736
+                },
+                {
+                  "date": "2017-12-24",
+                  "predictedRevenue": 377.736
+                },
+                {
+                  "date": "2017-12-25",
+                  "predictedRevenue": 377.736
+                },
+                {
+                  "date": "2017-12-26",
+                  "predictedRevenue": 377.736
+                },
+                {
+                  "date": "2017-12-27",
+                  "predictedRevenue": 377.736
+                }
+              ],
+              "metrics": {
+                "mae": 2741.4279999999994,
+                "rmse": 3690.065761903554,
+                "evaluatedCount": 7
+              }
+            },
+            "coverage": 1
+          },
+          {
+            "originDate": "2017-12-27",
+            "horizon": 3,
+            "regression": {
+              "predictions": [
+                {
+                  "date": "2017-12-28",
+                  "predictedRevenue": 2535.935630549929
+                },
+                {
+                  "date": "2017-12-29",
+                  "predictedRevenue": 2829.8014331752956
+                },
+                {
+                  "date": "2017-12-30",
+                  "predictedRevenue": 2405.469447205766
+                }
+              ],
+              "metrics": {
+                "mae": 885.3322815267999,
+                "rmse": 1101.6715677528712,
+                "evaluatedCount": 3
+              }
+            },
+            "naive": {
+              "predictions": [
+                {
+                  "date": "2017-12-28",
+                  "predictedRevenue": 177.636
+                },
+                {
+                  "date": "2017-12-29",
+                  "predictedRevenue": 177.636
+                },
+                {
+                  "date": "2017-12-30",
+                  "predictedRevenue": 177.636
+                }
+              ],
+              "metrics": {
+                "mae": 1584.5889333333332,
+                "rmse": 1823.2848067392947,
+                "evaluatedCount": 3
+              }
+            },
+            "coverage": 1
+          }
+        ],
+        "regression": {
+          "metrics": {
+            "mae": 1789.2735780268088,
+            "rmse": 2566.5168055250156,
+            "evaluatedCount": 203
+          }
+        },
+        "naive": {
+          "metrics": {
+            "mae": 2420.5662901477835,
+            "rmse": 3457.8963610107253,
+            "evaluatedCount": 203
+          }
+        }
+      }
+    },
+    "finalForecast": {
+      "model": {
+        "intercept": 1495.707840207165,
+        "coefficients": [
+          0.8971890601746277,
+          -515.6893998191529,
+          -1235.6142732332048,
+          -275.23403080225046,
+          22.69991630416797,
+          -411.2427569065132,
+          -210.86742363548316
+        ],
+        "featureCount": 7,
+        "method": "OLS-SVD"
+      },
+      "horizon": 7,
+      "regression": [
+        {
+          "date": "2017-12-31",
+          "predictedRevenue": 2592.942066306289
+        },
+        {
+          "date": "2018-01-01",
+          "predictedRevenue": 2804.706679001947
+        },
+        {
+          "date": "2018-01-02",
+          "predictedRevenue": 2289.9144682429687
+        },
+        {
+          "date": "2018-01-03",
+          "predictedRevenue": 1570.8867838890912
+        },
+        {
+          "date": "2018-01-04",
+          "predictedRevenue": 2532.1642153802204
+        },
+        {
+          "date": "2018-01-05",
+          "predictedRevenue": 2830.9953515468133
+        },
+        {
+          "date": "2018-01-06",
+          "predictedRevenue": 2397.949867396307
+        }
+      ],
+      "naive": [
+        {
+          "date": "2017-12-31",
+          "predictedRevenue": 713.79
+        },
+        {
+          "date": "2018-01-01",
+          "predictedRevenue": 713.79
+        },
+        {
+          "date": "2018-01-02",
+          "predictedRevenue": 713.79
+        },
+        {
+          "date": "2018-01-03",
+          "predictedRevenue": 713.79
+        },
+        {
+          "date": "2018-01-04",
+          "predictedRevenue": 713.79
+        },
+        {
+          "date": "2018-01-05",
+          "predictedRevenue": 713.79
+        },
+        {
+          "date": "2018-01-06",
+          "predictedRevenue": 713.79
+        }
+      ]
+    }
+  }
+}
