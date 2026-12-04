@@ -9,38 +9,38 @@ const BUSINESS_FIELDS = ["date", "amount", ...OPTIONAL_FIELDS];
  * Counts ignore surrounding whitespace and preserve case and leading zeros.
  */
 export function profileDataset(rows, columns, mapping) {
-  const mappedFields = {};
+    const mappedFields = {};
 
-  for (const field of BUSINESS_FIELDS) {
-    const column = mapping[field];
-    if (!column) continue;
+    for (const field of BUSINESS_FIELDS) {
+        const column = mapping[field];
+        if (!column) continue;
 
-    let missingCount = 0;
-    const distinct = OPTIONAL_FIELDS.has(field) ? new Set() : null;
+        let missingCount = 0;
+        const distinct = OPTIONAL_FIELDS.has(field) ? new Set() : null;
 
-    for (const row of rows) {
-      const value = String(row[column] ?? "").trim();
-      if (value === "") {
-        missingCount++;
-      } else {
-        distinct?.add(value);
-      }
+        for (const row of rows) {
+            const value = String(row[column] ?? "").trim();
+            if (value === "") {
+                missingCount++;
+            } else {
+                distinct?.add(value);
+            }
+        }
+
+        mappedFields[field] = {
+            column,
+            missingCount,
+            nonemptyCount: rows.length - missingCount
+        };
+        if (distinct) {
+            mappedFields[field].distinctNonemptyCount = distinct.size;
+        }
     }
 
-    mappedFields[field] = {
-      column,
-      missingCount,
-      nonemptyCount: rows.length - missingCount,
+    return {
+        totalRows: rows.length,
+        totalColumns: columns.length,
+        unmappedColumnCount: columns.length - Object.keys(mappedFields).length,
+        mappedFields
     };
-    if (distinct) {
-      mappedFields[field].distinctNonemptyCount = distinct.size;
-    }
-  }
-
-  return {
-    totalRows: rows.length,
-    totalColumns: columns.length,
-    unmappedColumnCount: columns.length - Object.keys(mappedFields).length,
-    mappedFields,
-  };
 }

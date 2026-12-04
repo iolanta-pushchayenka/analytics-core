@@ -1,0 +1,110 @@
+name: Analytics Core CI
+
+# Run checks on pushes, pull requests and manual launches.
+on:
+    push:
+    pull_request:
+    workflow_dispatch:
+
+permissions:
+    contents: read
+
+jobs:
+    # Job 1: Verify code quality and dependency security.
+    code-checks:
+        name: Code Checks
+        runs-on: ubuntu-latest
+
+        steps:
+            - name: Checkout repository
+              uses: actions/checkout@v6
+
+            - name: Set up Node.js
+              uses: actions/setup-node@v7
+              with:
+                  node-version: "22"
+                  cache: npm
+
+            - name: Install dependencies
+              run: npm ci
+
+            - name: Run ESLint
+              run: npm run lint -- --max-warnings 0
+
+            - name: Check Prettier formatting
+              run: npm run format:check
+
+            - name: Audit dependencies
+              run: npm audit --audit-level=high
+
+    # Job 2: Run tests and generate coverage reports.
+    tests:
+        name: Tests and Coverage
+        runs-on: ubuntu-latest
+
+        steps:
+            - name: Checkout repository
+              uses: actions/checkout@v6
+
+            - name: Set up Node.js
+              uses: actions/setup-node@v7
+              with:
+                  node-version: "22"
+                  cache: npm
+
+            - name: Install dependencies
+              run: npm ci
+
+            - name: Run tests with coverage
+              run: npm run test:coverage
+
+            # Save the coverage report for reviewing test quality.
+            - name: Upload coverage report
+              uses: actions/upload-artifact@v6
+              with:
+                  name: analytics-core-coverage
+                  path: coverage/
+                  if-no-files-found: error
+                  retention-days: 7
+
+    # Job 3: Validate exports and build an installable npm package.
+    package:
+        name: Build and Package
+        runs-on: ubuntu-latest
+        needs: [code-checks, tests]
+
+        steps:
+            - name: Checkout repository
+              uses: actions/checkout@v6
+
+            - name: Set up Node.js
+              uses: actions/setup-node@v7
+              with:
+                  node-version: "22"
+                  cache: npm
+
+            - name: Install dependencies
+              run: npm ci
+
+            # Check that Node.js can import the library.
+            - name: Verify library exports
+              run: |
+                  node --check src/index.js
+                  node --input-type=module -e "import('./src/index.js').then(() => console.log('Library imports successfully'))"
+
+            # Create a standard npm package.
+            - name: Package library
+              run: |
+                  mkdir -p artifacts
+                  npm pack --pack-destination artifacts
+                  tar -tzf artifacts/*.tgz
+                  tar -tzf artifacts/*.tgz | grep -q '^package/src/index.js$'
+
+            # Preserve the installable package.
+            - name: Upload package artifact
+              uses: actions/upload-artifact@v6
+              with:
+                  name: analytics-core-package
+                  path: artifacts/*.tgz
+                  if-no-files-found: error
+                  retention-days: 7
