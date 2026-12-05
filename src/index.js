@@ -83,3 +83,27 @@ export {
     generateFinalForecast,
     runForecast
 } from "./forecasts/runForecast.js";
+
+/* Customer segmentation: RFM feature calculation. */
+export { calculateRfm } from "./segmentation/calculateRfm.js";
+
+// Export RFM feature standardization.
+export { standardizeRfm } from "./segmentation/standardizeRfm.js";
+
+// Export K-means customer clustering.
+export { runKmeans } from "./segmentation/runKmeans.js";
+
+// Export the complete customer segmentation pipeline.
+export { runSegmentation } from "./segmentation/runSegmentation.js";
+
+// Export customer clustering quality evaluation.
+export { calculateSilhouetteScore } from "./segmentation/calculateSilhouetteScore.js";
+
+// Export comparison of K-means cluster counts.
+export { evaluateClusterCounts } from "./segmentation/evaluateClusterCounts.js";
+
+// Export customer segment business profiles.
+export { buildSegmentProfiles } from "./segmentation/buildSegmentProfiles.js";
+
+// Export rule-based customer segment interpretation.
+export { interpretSegments } from "./segmentation/interpretSegments.js";
