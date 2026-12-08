@@ -1,4 +1,4 @@
-# Machine Learning Criterion — Implementation and Verification Report
+# Machine Learning Criterion - Implementation and Verification Report
 
 **Project:** Predictive Business Analytics Web Platform for Small Businesses  
 **Technology:** JavaScript, analytics-core, React, Node.js/Express  
@@ -114,6 +114,8 @@ Results from the documented Sample Superstore experiment:
 
 The recorded experiment indicates lower forecasting error for the OLS model than for the naïve baseline.
 
+Detailed evaluation methodology and limitations are documented in `FORECASTING_REPORT.md`.
+
 ### 5.2 Customer Segmentation
 
 Dataset: Sample Superstore, 9,994 rows.
@@ -137,6 +139,8 @@ Automatic cluster evaluation:
 The automatic mode recommended K=2 based on the highest Silhouette Score in this experiment.
 
 The system also supports manual cluster-count selection.
+
+Detailed methodology, interpretation and limitations are documented in `SEGMENTATION_REPORT.md`.
 
 ## 6. Application and Reproducibility
 
