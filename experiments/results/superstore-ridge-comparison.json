@@ -1,0 +1,944 @@
+{
+  "schemaVersion": 1,
+  "experiment": "Sample Superstore Ridge Model Comparison",
+  "dataset": {
+    "name": "Sample Superstore",
+    "sha256": "a798cff935a7ffa8032b793d6116eb87f6cb9e371b0f286267d9f10abb0ba00a",
+    "inputRows": 9994,
+    "eligibleRows": 9994,
+    "calendarDays": 1458,
+    "observedDays": 1237,
+    "missingDays": 221
+  },
+  "preprocessing": {
+    "mapping": {
+      "date": "Order Date",
+      "amount": "Sales",
+      "customerId": "Customer ID",
+      "orderId": "Order ID",
+      "category": "Category"
+    },
+    "formats": {
+      "date": "DMY_SLASH",
+      "amount": "dot",
+      "twoDigitYearCentury": 2000
+    },
+    "featureOriginDate": "2014-01-03",
+    "features": [
+      "elapsed_calendar_days",
+      "tuesday",
+      "wednesday",
+      "thursday",
+      "friday",
+      "saturday",
+      "sunday"
+    ],
+    "missingDayPolicy": "Keep missing calendar dates; exclude null actuals from training and scoring",
+    "ridgeScaling": "Training-only standardization at each forecast origin",
+    "ridgeObjective": "Mean squared error plus lambda times squared standardized slopes"
+  },
+  "split": {
+    "train": {
+      "days": 1020,
+      "startDate": "2014-01-03",
+      "endDate": "2016-10-18"
+    },
+    "validation": {
+      "days": 218,
+      "startDate": "2016-10-19",
+      "endDate": "2017-05-24"
+    },
+    "test": {
+      "days": 220,
+      "startDate": "2017-05-25",
+      "endDate": "2017-12-30"
+    }
+  },
+  "validation": {
+    "method": "expanding_window_grid_search",
+    "objective": "validation_mae",
+    "tieBreakers": [
+      "rmse",
+      "smaller_lambda"
+    ],
+    "grid": [
+      0.0001,
+      0.001,
+      0.01,
+      0.1,
+      1,
+      10,
+      100
+    ],
+    "validation": {
+      "startDate": "2016-10-19",
+      "endDate": "2017-05-24",
+      "totalDays": 218,
+      "evaluatedDays": 187,
+      "coverage": 0.8577981651376146,
+      "windowCount": 32
+    },
+    "candidates": [
+      {
+        "lambda": 0.0001,
+        "status": "success",
+        "metrics": {
+          "mae": 1684.722006707372,
+          "rmse": 2315.6532980830957,
+          "evaluatedCount": 187
+        }
+      },
+      {
+        "lambda": 0.001,
+        "status": "success",
+        "metrics": {
+          "mae": 1684.6277323425047,
+          "rmse": 2315.60776954452,
+          "evaluatedCount": 187
+        }
+      },
+      {
+        "lambda": 0.01,
+        "status": "success",
+        "metrics": {
+          "mae": 1683.6812371334254,
+          "rmse": 2315.1810478165753,
+          "evaluatedCount": 187
+        }
+      },
+      {
+        "lambda": 0.1,
+        "status": "success",
+        "metrics": {
+          "mae": 1674.7517334758268,
+          "rmse": 2312.684116458995,
+          "evaluatedCount": 187
+        }
+      },
+      {
+        "lambda": 1,
+        "status": "success",
+        "metrics": {
+          "mae": 1629.3181643156472,
+          "rmse": 2315.4466588919277,
+          "evaluatedCount": 187
+        }
+      },
+      {
+        "lambda": 10,
+        "status": "success",
+        "metrics": {
+          "mae": 1597.1671892986792,
+          "rmse": 2336.8339595742527,
+          "evaluatedCount": 187
+        }
+      },
+      {
+        "lambda": 100,
+        "status": "success",
+        "metrics": {
+          "mae": 1591.8703358894343,
+          "rmse": 2343.53862531421,
+          "evaluatedCount": 187
+        }
+      }
+    ],
+    "selectedLambda": 100,
+    "modelMetrics": {
+      "ols": {
+        "mae": 1684.7324757393978,
+        "rmse": 2315.6583908844664,
+        "evaluatedCount": 187
+      },
+      "ridge": {
+        "mae": 1591.8703358894343,
+        "rmse": 2343.53862531421,
+        "evaluatedCount": 187
+      },
+      "naive": {
+        "mae": 1934.9870465240642,
+        "rmse": 2847.8332691358887,
+        "evaluatedCount": 187
+      }
+    },
+    "selectedModel": "ridge",
+    "selectionReason": "Lowest pooled Validation MAE; RMSE and model simplicity resolve ties. Test data was not used for selection."
+  },
+  "modelSelection": {
+    "selectedModel": "ridge",
+    "selectedLambda": 100,
+    "selectedOn": "validation",
+    "primaryMetric": "pooled_mae",
+    "secondaryMetric": "pooled_rmse",
+    "reason": "Lowest pooled Validation MAE; RMSE and model simplicity resolve ties. Test data was not used for selection.",
+    "productionModelChanged": false
+  },
+  "test": {
+    "startDate": "2017-05-25",
+    "endDate": "2017-12-30",
+    "horizon": 7,
+    "totalDays": 220,
+    "evaluatedDays": 203,
+    "coverage": 0.9227272727272727,
+    "lambda": 100,
+    "ols": {
+      "metrics": {
+        "mae": 1789.2735780268088,
+        "rmse": 2566.5168055250156,
+        "evaluatedCount": 203
+      }
+    },
+    "ridge": {
+      "metrics": {
+        "mae": 1837.2303671411848,
+        "rmse": 2734.029269442356,
+        "evaluatedCount": 203
+      }
+    },
+    "naive": {
+      "metrics": {
+        "mae": 2420.5662901477835,
+        "rmse": 3457.8963610107253,
+        "evaluatedCount": 203
+      }
+    },
+    "windows": [
+      {
+        "originDate": "2017-05-24",
+        "startDate": "2017-05-25",
+        "endDate": "2017-05-31",
+        "horizon": 7,
+        "observedCount": 6,
+        "coverage": 0.8571428571428571,
+        "ols": {
+          "mae": 1156.9612961231558,
+          "rmse": 1308.3388719118925,
+          "evaluatedCount": 6
+        },
+        "ridge": {
+          "mae": 809.7297716632823,
+          "rmse": 905.9151853473056,
+          "evaluatedCount": 6
+        },
+        "naive": {
+          "mae": 783.4432333333333,
+          "rmse": 982.9115643715834,
+          "evaluatedCount": 6
+        }
+      },
+      {
+        "originDate": "2017-05-31",
+        "startDate": "2017-06-01",
+        "endDate": "2017-06-07",
+        "horizon": 7,
+        "observedCount": 6,
+        "coverage": 0.8571428571428571,
+        "ols": {
+          "mae": 1980.3718413324834,
+          "rmse": 2066.7914510119545,
+          "evaluatedCount": 6
+        },
+        "ridge": {
+          "mae": 1747.5828306146575,
+          "rmse": 1896.4591773799532,
+          "evaluatedCount": 6
+        },
+        "naive": {
+          "mae": 1424.4328000000003,
+          "rmse": 2029.404199763441,
+          "evaluatedCount": 6
+        }
+      },
+      {
+        "originDate": "2017-06-07",
+        "startDate": "2017-06-08",
+        "endDate": "2017-06-14",
+        "horizon": 7,
+        "observedCount": 6,
+        "coverage": 0.8571428571428571,
+        "ols": {
+          "mae": 682.9646696425065,
+          "rmse": 759.4257639831545,
+          "evaluatedCount": 6
+        },
+        "ridge": {
+          "mae": 465.6257708330497,
+          "rmse": 552.937132833111,
+          "evaluatedCount": 6
+        },
+        "naive": {
+          "mae": 1651.3823333333332,
+          "rmse": 1741.1352162964447,
+          "evaluatedCount": 6
+        }
+      },
+      {
+        "originDate": "2017-06-14",
+        "startDate": "2017-06-15",
+        "endDate": "2017-06-21",
+        "horizon": 7,
+        "observedCount": 7,
+        "coverage": 1,
+        "ols": {
+          "mae": 1048.0768201708227,
+          "rmse": 1242.2499203957323,
+          "evaluatedCount": 7
+        },
+        "ridge": {
+          "mae": 1203.7176761285143,
+          "rmse": 1398.0896312452755,
+          "evaluatedCount": 7
+        },
+        "naive": {
+          "mae": 1283.3227857142858,
+          "rmse": 1675.7256341117786,
+          "evaluatedCount": 7
+        }
+      },
+      {
+        "originDate": "2017-06-21",
+        "startDate": "2017-06-22",
+        "endDate": "2017-06-28",
+        "horizon": 7,
+        "observedCount": 5,
+        "coverage": 0.7142857142857143,
+        "ols": {
+          "mae": 996.4274506302306,
+          "rmse": 1161.1772192522053,
+          "evaluatedCount": 5
+        },
+        "ridge": {
+          "mae": 864.4622017119782,
+          "rmse": 1251.386629561958,
+          "evaluatedCount": 5
+        },
+        "naive": {
+          "mae": 1259.8042,
+          "rmse": 1765.156612023364,
+          "evaluatedCount": 5
+        }
+      },
+      {
+        "originDate": "2017-06-28",
+        "startDate": "2017-06-29",
+        "endDate": "2017-07-05",
+        "horizon": 7,
+        "observedCount": 6,
+        "coverage": 0.8571428571428571,
+        "ols": {
+          "mae": 2261.17964386992,
+          "rmse": 2579.7086276170053,
+          "evaluatedCount": 6
+        },
+        "ridge": {
+          "mae": 2484.8329171240157,
+          "rmse": 2875.8936358504707,
+          "evaluatedCount": 6
+        },
+        "naive": {
+          "mae": 2486.999366666667,
+          "rmse": 2903.613539350007,
+          "evaluatedCount": 6
+        }
+      },
+      {
+        "originDate": "2017-07-05",
+        "startDate": "2017-07-06",
+        "endDate": "2017-07-12",
+        "horizon": 7,
+        "observedCount": 7,
+        "coverage": 1,
+        "ols": {
+          "mae": 899.3695193113732,
+          "rmse": 1132.4856187240816,
+          "evaluatedCount": 7
+        },
+        "ridge": {
+          "mae": 687.3797553462738,
+          "rmse": 970.1501925180104,
+          "evaluatedCount": 7
+        },
+        "naive": {
+          "mae": 825.8368571428572,
+          "rmse": 986.5532019236034,
+          "evaluatedCount": 7
+        }
+      },
+      {
+        "originDate": "2017-07-12",
+        "startDate": "2017-07-13",
+        "endDate": "2017-07-19",
+        "horizon": 7,
+        "observedCount": 6,
+        "coverage": 0.8571428571428571,
+        "ols": {
+          "mae": 854.5980952718119,
+          "rmse": 1113.777724084148,
+          "evaluatedCount": 6
+        },
+        "ridge": {
+          "mae": 965.0434269319406,
+          "rmse": 1120.059173457656,
+          "evaluatedCount": 6
+        },
+        "naive": {
+          "mae": 1804.6853333333336,
+          "rmse": 2121.8587808688717,
+          "evaluatedCount": 6
+        }
+      },
+      {
+        "originDate": "2017-07-19",
+        "startDate": "2017-07-20",
+        "endDate": "2017-07-26",
+        "horizon": 7,
+        "observedCount": 7,
+        "coverage": 1,
+        "ols": {
+          "mae": 906.3805209581029,
+          "rmse": 1038.504031202779,
+          "evaluatedCount": 7
+        },
+        "ridge": {
+          "mae": 917.639574916564,
+          "rmse": 1042.8585977905036,
+          "evaluatedCount": 7
+        },
+        "naive": {
+          "mae": 887.1942857142857,
+          "rmse": 1082.0237911205359,
+          "evaluatedCount": 7
+        }
+      },
+      {
+        "originDate": "2017-07-26",
+        "startDate": "2017-07-27",
+        "endDate": "2017-08-02",
+        "horizon": 7,
+        "observedCount": 6,
+        "coverage": 0.8571428571428571,
+        "ols": {
+          "mae": 824.0660223297076,
+          "rmse": 940.5756602217856,
+          "evaluatedCount": 6
+        },
+        "ridge": {
+          "mae": 524.3463855534336,
+          "rmse": 618.485158636929,
+          "evaluatedCount": 6
+        },
+        "naive": {
+          "mae": 724.8193333333332,
+          "rmse": 844.4980411708088,
+          "evaluatedCount": 6
+        }
+      },
+      {
+        "originDate": "2017-08-02",
+        "startDate": "2017-08-03",
+        "endDate": "2017-08-09",
+        "horizon": 7,
+        "observedCount": 5,
+        "coverage": 0.7142857142857143,
+        "ols": {
+          "mae": 1385.0565580886507,
+          "rmse": 1478.190563389657,
+          "evaluatedCount": 5
+        },
+        "ridge": {
+          "mae": 1225.7144241024835,
+          "rmse": 1335.180972529529,
+          "evaluatedCount": 5
+        },
+        "naive": {
+          "mae": 1451.4908,
+          "rmse": 1520.9225496606985,
+          "evaluatedCount": 5
+        }
+      },
+      {
+        "originDate": "2017-08-09",
+        "startDate": "2017-08-10",
+        "endDate": "2017-08-16",
+        "horizon": 7,
+        "observedCount": 7,
+        "coverage": 1,
+        "ols": {
+          "mae": 1011.2358256840771,
+          "rmse": 1231.9122336665023,
+          "evaluatedCount": 7
+        },
+        "ridge": {
+          "mae": 1023.8153696710415,
+          "rmse": 1202.1425635763983,
+          "evaluatedCount": 7
+        },
+        "naive": {
+          "mae": 1920.7245714285712,
+          "rmse": 2213.4610173135775,
+          "evaluatedCount": 7
+        }
+      },
+      {
+        "originDate": "2017-08-16",
+        "startDate": "2017-08-17",
+        "endDate": "2017-08-23",
+        "horizon": 7,
+        "observedCount": 7,
+        "coverage": 1,
+        "ols": {
+          "mae": 3751.156748787377,
+          "rmse": 4421.306675900411,
+          "evaluatedCount": 7
+        },
+        "ridge": {
+          "mae": 3758.178224432794,
+          "rmse": 4612.656960358902,
+          "evaluatedCount": 7
+        },
+        "naive": {
+          "mae": 4414.736857142857,
+          "rmse": 5742.9287454917985,
+          "evaluatedCount": 7
+        }
+      },
+      {
+        "originDate": "2017-08-23",
+        "startDate": "2017-08-24",
+        "endDate": "2017-08-30",
+        "horizon": 7,
+        "observedCount": 6,
+        "coverage": 0.8571428571428571,
+        "ols": {
+          "mae": 1985.7526345113129,
+          "rmse": 2222.7730296770046,
+          "evaluatedCount": 6
+        },
+        "ridge": {
+          "mae": 1694.838885642862,
+          "rmse": 2141.9700906618073,
+          "evaluatedCount": 6
+        },
+        "naive": {
+          "mae": 3605.851666666667,
+          "rmse": 3739.7604724877774,
+          "evaluatedCount": 6
+        }
+      },
+      {
+        "originDate": "2017-08-30",
+        "startDate": "2017-08-31",
+        "endDate": "2017-09-06",
+        "horizon": 7,
+        "observedCount": 6,
+        "coverage": 0.8571428571428571,
+        "ols": {
+          "mae": 2447.017542410941,
+          "rmse": 3398.8604368841166,
+          "evaluatedCount": 6
+        },
+        "ridge": {
+          "mae": 2449.3532254174006,
+          "rmse": 3553.3834332088154,
+          "evaluatedCount": 6
+        },
+        "naive": {
+          "mae": 3274.9635,
+          "rmse": 4489.022692388938,
+          "evaluatedCount": 6
+        }
+      },
+      {
+        "originDate": "2017-09-06",
+        "startDate": "2017-09-07",
+        "endDate": "2017-09-13",
+        "horizon": 7,
+        "observedCount": 7,
+        "coverage": 1,
+        "ols": {
+          "mae": 1499.3023132667745,
+          "rmse": 1793.0553546165083,
+          "evaluatedCount": 7
+        },
+        "ridge": {
+          "mae": 1820.3271837018203,
+          "rmse": 2114.5517964600967,
+          "evaluatedCount": 7
+        },
+        "naive": {
+          "mae": 2471.4307142857147,
+          "rmse": 3032.7706454913705,
+          "evaluatedCount": 7
+        }
+      },
+      {
+        "originDate": "2017-09-13",
+        "startDate": "2017-09-14",
+        "endDate": "2017-09-20",
+        "horizon": 7,
+        "observedCount": 7,
+        "coverage": 1,
+        "ols": {
+          "mae": 2658.5403153853395,
+          "rmse": 3323.420688592742,
+          "evaluatedCount": 7
+        },
+        "ridge": {
+          "mae": 2606.7095596198374,
+          "rmse": 3395.4395746886444,
+          "evaluatedCount": 7
+        },
+        "naive": {
+          "mae": 3984.263571428571,
+          "rmse": 4719.881695037175,
+          "evaluatedCount": 7
+        }
+      },
+      {
+        "originDate": "2017-09-20",
+        "startDate": "2017-09-21",
+        "endDate": "2017-09-27",
+        "horizon": 7,
+        "observedCount": 6,
+        "coverage": 0.8571428571428571,
+        "ols": {
+          "mae": 2262.894216594572,
+          "rmse": 2979.188752460626,
+          "evaluatedCount": 6
+        },
+        "ridge": {
+          "mae": 2246.4212256013884,
+          "rmse": 3216.527714001144,
+          "evaluatedCount": 6
+        },
+        "naive": {
+          "mae": 4204.612666666666,
+          "rmse": 4914.390386251551,
+          "evaluatedCount": 6
+        }
+      },
+      {
+        "originDate": "2017-09-27",
+        "startDate": "2017-09-28",
+        "endDate": "2017-10-04",
+        "horizon": 7,
+        "observedCount": 7,
+        "coverage": 1,
+        "ols": {
+          "mae": 1302.0472768741135,
+          "rmse": 1530.3144837596626,
+          "evaluatedCount": 7
+        },
+        "ridge": {
+          "mae": 1421.7414889123907,
+          "rmse": 1747.3395854344622,
+          "evaluatedCount": 7
+        },
+        "naive": {
+          "mae": 1462.6372857142856,
+          "rmse": 1806.0536371700039,
+          "evaluatedCount": 7
+        }
+      },
+      {
+        "originDate": "2017-10-04",
+        "startDate": "2017-10-05",
+        "endDate": "2017-10-11",
+        "horizon": 7,
+        "observedCount": 6,
+        "coverage": 0.8571428571428571,
+        "ols": {
+          "mae": 1768.837086845542,
+          "rmse": 2186.8775614693022,
+          "evaluatedCount": 6
+        },
+        "ridge": {
+          "mae": 1519.6282256134166,
+          "rmse": 2197.999726433391,
+          "evaluatedCount": 6
+        },
+        "naive": {
+          "mae": 2192.9835000000003,
+          "rmse": 3072.192100008315,
+          "evaluatedCount": 6
+        }
+      },
+      {
+        "originDate": "2017-10-11",
+        "startDate": "2017-10-12",
+        "endDate": "2017-10-18",
+        "horizon": 7,
+        "observedCount": 6,
+        "coverage": 0.8571428571428571,
+        "ols": {
+          "mae": 2577.7532522218794,
+          "rmse": 3093.2024333691556,
+          "evaluatedCount": 6
+        },
+        "ridge": {
+          "mae": 2705.007749650958,
+          "rmse": 3362.802236184498,
+          "evaluatedCount": 6
+        },
+        "naive": {
+          "mae": 2965.5488333333337,
+          "rmse": 4220.937358251699,
+          "evaluatedCount": 6
+        }
+      },
+      {
+        "originDate": "2017-10-18",
+        "startDate": "2017-10-19",
+        "endDate": "2017-10-25",
+        "horizon": 7,
+        "observedCount": 6,
+        "coverage": 0.8571428571428571,
+        "ols": {
+          "mae": 3230.7112983299708,
+          "rmse": 5433.774072038603,
+          "evaluatedCount": 6
+        },
+        "ridge": {
+          "mae": 3404.0397529521583,
+          "rmse": 5658.262413577884,
+          "evaluatedCount": 6
+        },
+        "naive": {
+          "mae": 4489.1955333333335,
+          "rmse": 6639.676012201778,
+          "evaluatedCount": 6
+        }
+      },
+      {
+        "originDate": "2017-10-25",
+        "startDate": "2017-10-26",
+        "endDate": "2017-11-01",
+        "horizon": 7,
+        "observedCount": 7,
+        "coverage": 1,
+        "ols": {
+          "mae": 1607.0742951584743,
+          "rmse": 1637.7114159678608,
+          "evaluatedCount": 7
+        },
+        "ridge": {
+          "mae": 1321.9461081130742,
+          "rmse": 1411.9175412871011,
+          "evaluatedCount": 7
+        },
+        "naive": {
+          "mae": 1074.9498571428571,
+          "rmse": 1635.7150351067091,
+          "evaluatedCount": 7
+        }
+      },
+      {
+        "originDate": "2017-11-01",
+        "startDate": "2017-11-02",
+        "endDate": "2017-11-08",
+        "horizon": 7,
+        "observedCount": 7,
+        "coverage": 1,
+        "ols": {
+          "mae": 2532.7387663522413,
+          "rmse": 3733.7350895997038,
+          "evaluatedCount": 7
+        },
+        "ridge": {
+          "mae": 3033.9362121462545,
+          "rmse": 4066.458232681757,
+          "evaluatedCount": 7
+        },
+        "naive": {
+          "mae": 2530.5995714285714,
+          "rmse": 3441.013637049014,
+          "evaluatedCount": 7
+        }
+      },
+      {
+        "originDate": "2017-11-08",
+        "startDate": "2017-11-09",
+        "endDate": "2017-11-15",
+        "horizon": 7,
+        "observedCount": 7,
+        "coverage": 1,
+        "ols": {
+          "mae": 1574.4790604130158,
+          "rmse": 1962.0124786751182,
+          "evaluatedCount": 7
+        },
+        "ridge": {
+          "mae": 1901.0525544765492,
+          "rmse": 2408.000698886593,
+          "evaluatedCount": 7
+        },
+        "naive": {
+          "mae": 2689.1746,
+          "rmse": 3379.0621486184177,
+          "evaluatedCount": 7
+        }
+      },
+      {
+        "originDate": "2017-11-15",
+        "startDate": "2017-11-16",
+        "endDate": "2017-11-22",
+        "horizon": 7,
+        "observedCount": 7,
+        "coverage": 1,
+        "ols": {
+          "mae": 3018.3385675036775,
+          "rmse": 4738.641349310815,
+          "evaluatedCount": 7
+        },
+        "ridge": {
+          "mae": 3446.71993909001,
+          "rmse": 5153.622462027556,
+          "evaluatedCount": 7
+        },
+        "naive": {
+          "mae": 4244.270114285714,
+          "rmse": 5936.905403341372,
+          "evaluatedCount": 7
+        }
+      },
+      {
+        "originDate": "2017-11-22",
+        "startDate": "2017-11-23",
+        "endDate": "2017-11-29",
+        "horizon": 7,
+        "observedCount": 7,
+        "coverage": 1,
+        "ols": {
+          "mae": 2058.0709916484134,
+          "rmse": 2392.4485087104663,
+          "evaluatedCount": 7
+        },
+        "ridge": {
+          "mae": 2212.7578080008557,
+          "rmse": 2718.4769935085906,
+          "evaluatedCount": 7
+        },
+        "naive": {
+          "mae": 3371.4544285714283,
+          "rmse": 4032.145736964359,
+          "evaluatedCount": 7
+        }
+      },
+      {
+        "originDate": "2017-11-29",
+        "startDate": "2017-11-30",
+        "endDate": "2017-12-06",
+        "horizon": 7,
+        "observedCount": 7,
+        "coverage": 1,
+        "ols": {
+          "mae": 2574.703200715961,
+          "rmse": 3535.0072488187297,
+          "evaluatedCount": 7
+        },
+        "ridge": {
+          "mae": 2835.796278027899,
+          "rmse": 3882.1626324773833,
+          "evaluatedCount": 7
+        },
+        "naive": {
+          "mae": 3564.8768571428577,
+          "rmse": 4741.327080939561,
+          "evaluatedCount": 7
+        }
+      },
+      {
+        "originDate": "2017-12-06",
+        "startDate": "2017-12-07",
+        "endDate": "2017-12-13",
+        "horizon": 7,
+        "observedCount": 6,
+        "coverage": 0.8571428571428571,
+        "ols": {
+          "mae": 1801.5082499168473,
+          "rmse": 2467.351352550017,
+          "evaluatedCount": 6
+        },
+        "ridge": {
+          "mae": 2457.149652885141,
+          "rmse": 3012.8419330376114,
+          "evaluatedCount": 6
+        },
+        "naive": {
+          "mae": 3874.054166666667,
+          "rmse": 4465.923523740246,
+          "evaluatedCount": 6
+        }
+      },
+      {
+        "originDate": "2017-12-13",
+        "startDate": "2017-12-14",
+        "endDate": "2017-12-20",
+        "horizon": 7,
+        "observedCount": 7,
+        "coverage": 1,
+        "ols": {
+          "mae": 1204.0495194133653,
+          "rmse": 1372.4294611277726,
+          "evaluatedCount": 7
+        },
+        "ridge": {
+          "mae": 1151.2325227634476,
+          "rmse": 1360.4235062384287,
+          "evaluatedCount": 7
+        },
+        "naive": {
+          "mae": 1414.0827142857145,
+          "rmse": 1867.4324294049532,
+          "evaluatedCount": 7
+        }
+      },
+      {
+        "originDate": "2017-12-20",
+        "startDate": "2017-12-21",
+        "endDate": "2017-12-27",
+        "horizon": 7,
+        "observedCount": 7,
+        "coverage": 1,
+        "ols": {
+          "mae": 1733.2111661945175,
+          "rmse": 2378.485720475533,
+          "evaluatedCount": 7
+        },
+        "ridge": {
+          "mae": 1979.9121746915391,
+          "rmse": 2801.719398138278,
+          "evaluatedCount": 7
+        },
+        "naive": {
+          "mae": 2741.4279999999994,
+          "rmse": 3690.065761903554,
+          "evaluatedCount": 7
+        }
+      },
+      {
+        "originDate": "2017-12-27",
+        "startDate": "2017-12-28",
+        "endDate": "2017-12-30",
+        "horizon": 3,
+        "observedCount": 3,
+        "coverage": 1,
+        "ols": {
+          "mae": 885.3322815267999,
+          "rmse": 1101.6715677528712,
+          "evaluatedCount": 3
+        },
+        "ridge": {
+          "mae": 801.748489137973,
+          "rmse": 905.8126872542417,
+          "evaluatedCount": 3
+        },
+        "naive": {
+          "mae": 1584.5889333333332,
+          "rmse": 1823.2848067392947,
+          "evaluatedCount": 3
+        }
+      }
+    ]
+  }
+}
