@@ -477,7 +477,7 @@ This is important because individual functions may pass their unit tests while p
 
 This section summarizes how the forecasting implementation supports the official Machine Learning diploma requirements.
 
-The complete Minimum and Maximum requirements audit is available in `ML_CRITERION_REPORT.md`.
+The complete Minimum and Maximum requirements audit is available in `ml_criterion_report.md`.
 
 | Requirement ID | Requirement                                 | Forecasting implementation                                                                                          | Verification                                                             |
 | -------------- | ------------------------------------------- | ------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------ |
@@ -508,3 +508,7 @@ The Sample Superstore experiment provides measurable evidence of forecasting per
 The current solution satisfies the main forecasting-related Minimum requirements and supports several advanced ML criteria.
 
 More advanced model optimization, experiment tracking and additional explainability methods remain outside the implemented forecasting scope.
+
+[Sample Superstore Experiment](../experiments/README.md)
+
+[Experiment Results](../experiments/results/superstore-forecast.json)

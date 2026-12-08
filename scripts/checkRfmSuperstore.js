@@ -362,3 +362,80 @@ verifyInterpretations(automaticSegmentation);
 verifyInterpretations(manualSegmentation);
 
 console.log("\nAll interpretation checks passed.");
+
+// Save verified, aggregated segmentation results for reproducibility.
+// Original Customer IDs and individual customer records are not exported.
+const experimentResults = {
+    dataset: {
+        name: "Sample Superstore",
+        totalRows: result.report.totalRows,
+        eligibleRows: result.report.eligibleRows,
+        excludedRows: result.report.excludedRows,
+        customers: result.report.customerCount,
+        orders: totalOrders,
+        totalMonetary,
+        referenceDate: result.report.referenceDate,
+        exclusions: result.report.exclusions
+    },
+
+    settings: {
+        seed: 42,
+        maxIterations: 100,
+        tolerance: 1e-6,
+        candidateK: [2, 3, 4, 5]
+    },
+
+    evaluation: {
+        recommendedK: evaluation.recommendedK,
+        candidates: evaluation.evaluations.map((item) => ({
+            k: item.k,
+            silhouetteScore: item.silhouetteScore,
+            inertia: item.inertia,
+            iterations: item.iterations,
+            converged: item.converged,
+            clusterSizes: item.clusterSizes,
+            minClusterSize: item.minClusterSize,
+            minClusterPercentage: item.minClusterPercentage
+        }))
+    },
+
+    results: {
+        automatic: summarizeSegmentation(automaticSegmentation),
+        manual: summarizeSegmentation(manualSegmentation)
+    }
+};
+
+// Export only aggregate metrics and segment profiles.
+function summarizeSegmentation(segmentationResult) {
+    return {
+        settings: segmentationResult.settings,
+        metrics: segmentationResult.metrics,
+        clusterSizes: segmentationResult.clusterSizes,
+        profiles: segmentationResult.profiles.map((profile) => ({
+            cluster: profile.cluster,
+            customerCount: profile.customerCount,
+            percentage: profile.percentage,
+            averageRecency: profile.averageRecency,
+            averageFrequency: profile.averageFrequency,
+            averageMonetary: profile.averageMonetary,
+            totalMonetary: profile.totalMonetary,
+            label: profile.label,
+            description: profile.description,
+            relativeRfm: profile.relativeRfm
+        }))
+    };
+}
+
+// Write the reproducible experiment summary.
+const resultsDirectory = new URL("../experiments/results/", import.meta.url);
+const outputFile = new URL("superstore-segmentation.json", resultsDirectory);
+
+fs.mkdirSync(resultsDirectory, { recursive: true });
+
+fs.writeFileSync(
+    outputFile,
+    JSON.stringify(experimentResults, null, 2) + "\n",
+    "utf8"
+);
+
+console.log("\nExperiment JSON saved successfully.");

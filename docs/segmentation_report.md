@@ -702,3 +702,9 @@ Automated tests and a reproducible implementation provide additional evidence of
 The solution supports the main segmentation-related Minimum requirements and several advanced ML criteria.
 
 Broader algorithm comparison, dedicated experiment tracking and additional clustering validation methods remain outside the current implementation.
+
+The segmentation experiment can be reproduced using the instructions
+in [Sample Superstore Segmentation Experiment](../experiments/SEGMENTATION.md).
+
+The aggregated evaluation results are available in
+[superstore-segmentation.json](../experiments/results/superstore-segmentation.json).

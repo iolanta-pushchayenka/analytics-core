@@ -1,0 +1,218 @@
+{
+  "dataset": {
+    "name": "Sample Superstore",
+    "totalRows": 9994,
+    "eligibleRows": 9994,
+    "excludedRows": 0,
+    "customers": 793,
+    "orders": 5009,
+    "totalMonetary": 2297200.8603000017,
+    "referenceDate": "2017-12-30",
+    "exclusions": {
+      "invalidDate": 0,
+      "invalidAmount": 0,
+      "nonPositiveAmount": 0,
+      "missingCustomerId": 0,
+      "missingOrderId": 0
+    }
+  },
+  "settings": {
+    "seed": 42,
+    "maxIterations": 100,
+    "tolerance": 0.000001,
+    "candidateK": [
+      2,
+      3,
+      4,
+      5
+    ]
+  },
+  "evaluation": {
+    "recommendedK": 2,
+    "candidates": [
+      {
+        "k": 2,
+        "silhouetteScore": 0.38162466746859025,
+        "inertia": 1648.8212593276633,
+        "iterations": 9,
+        "converged": true,
+        "clusterSizes": [
+          629,
+          164
+        ],
+        "minClusterSize": 164,
+        "minClusterPercentage": 20.68095838587642
+      },
+      {
+        "k": 3,
+        "silhouetteScore": 0.3655945901531615,
+        "inertia": 1101.1640824397239,
+        "iterations": 19,
+        "converged": true,
+        "clusterSizes": [
+          441,
+          111,
+          241
+        ],
+        "minClusterSize": 111,
+        "minClusterPercentage": 13.997477931904163
+      },
+      {
+        "k": 4,
+        "silhouetteScore": 0.3581916459368178,
+        "inertia": 836.4837086758444,
+        "iterations": 12,
+        "converged": true,
+        "clusterSizes": [
+          341,
+          101,
+          55,
+          296
+        ],
+        "minClusterSize": 55,
+        "minClusterPercentage": 6.935687263556116
+      },
+      {
+        "k": 5,
+        "silhouetteScore": 0.34058919214575734,
+        "inertia": 736.0290420382968,
+        "iterations": 15,
+        "converged": true,
+        "clusterSizes": [
+          303,
+          109,
+          55,
+          288,
+          38
+        ],
+        "minClusterSize": 38,
+        "minClusterPercentage": 4.791929382093317
+      }
+    ]
+  },
+  "results": {
+    "automatic": {
+      "settings": {
+        "mode": "auto",
+        "k": 2,
+        "seed": 42,
+        "maxIterations": 100,
+        "tolerance": 0.000001
+      },
+      "metrics": {
+        "inertia": 1648.8212593276633,
+        "silhouetteScore": 0.38162466746859025,
+        "iterations": 9,
+        "converged": true
+      },
+      "clusterSizes": [
+        629,
+        164
+      ],
+      "profiles": [
+        {
+          "cluster": 0,
+          "customerCount": 629,
+          "percentage": 79.31904161412359,
+          "averageRecency": 74.66613672496025,
+          "averageFrequency": 6.985691573926868,
+          "averageMonetary": 3276.7574305246444,
+          "totalMonetary": 2061080.4238000014,
+          "label": "High-value active customers",
+          "description": "More recent purchases, higher order frequency, and higher historical spending compared with the overall customer average.",
+          "relativeRfm": {
+            "recency": "low",
+            "frequency": "high",
+            "monetary": "high"
+          }
+        },
+        {
+          "cluster": 1,
+          "customerCount": 164,
+          "percentage": 20.68095838587642,
+          "averageRecency": 423.469512195122,
+          "averageFrequency": 3.75,
+          "averageMonetary": 1439.758759146342,
+          "totalMonetary": 236120.4365000001,
+          "label": "Less active customers",
+          "description": "Older last purchases, lower order frequency, and lower historical spending compared with the overall customer average.",
+          "relativeRfm": {
+            "recency": "high",
+            "frequency": "low",
+            "monetary": "low"
+          }
+        }
+      ]
+    },
+    "manual": {
+      "settings": {
+        "mode": "manual",
+        "k": 3,
+        "seed": 42,
+        "maxIterations": 100,
+        "tolerance": 0.000001
+      },
+      "metrics": {
+        "inertia": 1101.1640824397239,
+        "silhouetteScore": 0.3655945901531615,
+        "iterations": 19,
+        "converged": true
+      },
+      "clusterSizes": [
+        441,
+        111,
+        241
+      ],
+      "profiles": [
+        {
+          "cluster": 0,
+          "customerCount": 441,
+          "percentage": 55.61160151324086,
+          "averageRecency": 87.82312925170068,
+          "averageFrequency": 5.512471655328798,
+          "averageMonetary": 1843.9263637188205,
+          "totalMonetary": 813171.5263999999,
+          "label": "Recent lower-spending customers",
+          "description": "More recent purchases, lower order frequency, and lower historical spending compared with the overall customer average.",
+          "relativeRfm": {
+            "recency": "low",
+            "frequency": "low",
+            "monetary": "low"
+          }
+        },
+        {
+          "cluster": 1,
+          "customerCount": 111,
+          "percentage": 13.997477931904163,
+          "averageRecency": 530.4234234234234,
+          "averageFrequency": 3.774774774774775,
+          "averageMonetary": 1636.8649072072074,
+          "totalMonetary": 181692.00470000002,
+          "label": "Less active customers",
+          "description": "Older last purchases, lower order frequency, and lower historical spending compared with the overall customer average.",
+          "relativeRfm": {
+            "recency": "high",
+            "frequency": "low",
+            "monetary": "low"
+          }
+        },
+        {
+          "cluster": 2,
+          "customerCount": 241,
+          "percentage": 30.390920554854983,
+          "averageRecency": 78.03734439834025,
+          "averageFrequency": 8.95850622406639,
+          "averageMonetary": 5403.889332780081,
+          "totalMonetary": 1302337.3291999993,
+          "label": "High-value active customers",
+          "description": "More recent purchases, higher order frequency, and higher historical spending compared with the overall customer average.",
+          "relativeRfm": {
+            "recency": "low",
+            "frequency": "high",
+            "monetary": "high"
+          }
+        }
+      ]
+    }
+  }
+}
