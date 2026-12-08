@@ -1,0 +1,325 @@
+{
+  "schemaVersion": 1,
+  "experiment": "Sample Superstore OLS Explainability",
+  "dataset": {
+    "name": "Sample Superstore",
+    "sha256": "a798cff935a7ffa8032b793d6116eb87f6cb9e371b0f286267d9f10abb0ba00a",
+    "inputRows": 9994,
+    "eligibleRows": 9994,
+    "calendarDays": 1458,
+    "observedDays": 1237,
+    "missingDays": 221
+  },
+  "model": {
+    "method": "OLS-SVD",
+    "featureCount": 7,
+    "intercept": 1495.707840207165,
+    "coefficients": [
+      0.8971890601746277,
+      -515.6893998191529,
+      -1235.6142732332048,
+      -275.23403080225046,
+      22.69991630416797,
+      -411.2427569065132,
+      -210.86742363548316
+    ],
+    "featureOriginDate": "2014-01-03",
+    "trainingObservations": 1237
+  },
+  "explainability": {
+    "method": "interventional-linear-shap",
+    "backgroundSource": "final_ols_training_features",
+    "backgroundSize": 1237,
+    "backgroundAssumption": "Interventional marginal feature baseline",
+    "forecastHorizon": 7
+  },
+  "forecasts": [
+    {
+      "date": "2017-12-31",
+      "method": "interventional-linear-shap",
+      "featureNames": [
+        "elapsed_calendar_days",
+        "tuesday",
+        "wednesday",
+        "thursday",
+        "friday",
+        "saturday",
+        "sunday"
+      ],
+      "baseValue": 1857.0742605497178,
+      "prediction": 2592.942066306289,
+      "backgroundSize": 1237,
+      "backgroundMeans": [
+        747.6766370250606,
+        0.1422797089733226,
+        0.08245755860953927,
+        0.1309620048504446,
+        0.158447857720291,
+        0.16572352465642676,
+        0.15925626515763935
+      ],
+      "contributions": [
+        637.2943504475669,
+        73.37213772689647,
+        101.88573635391025,
+        36.04520047693174,
+        -3.5967531088253204,
+        68.15259916397345,
+        -177.28546530388238
+      ]
+    },
+    {
+      "date": "2018-01-01",
+      "method": "interventional-linear-shap",
+      "featureNames": [
+        "elapsed_calendar_days",
+        "tuesday",
+        "wednesday",
+        "thursday",
+        "friday",
+        "saturday",
+        "sunday"
+      ],
+      "baseValue": 1857.0742605497178,
+      "prediction": 2804.706679001947,
+      "backgroundSize": 1237,
+      "backgroundMeans": [
+        747.6766370250606,
+        0.1422797089733226,
+        0.08245755860953927,
+        0.1309620048504446,
+        0.158447857720291,
+        0.16572352465642676,
+        0.15925626515763935
+      ],
+      "contributions": [
+        638.1915395077415,
+        73.37213772689647,
+        101.88573635391025,
+        36.04520047693174,
+        -3.5967531088253204,
+        68.15259916397345,
+        33.581958331600774
+      ]
+    },
+    {
+      "date": "2018-01-02",
+      "method": "interventional-linear-shap",
+      "featureNames": [
+        "elapsed_calendar_days",
+        "tuesday",
+        "wednesday",
+        "thursday",
+        "friday",
+        "saturday",
+        "sunday"
+      ],
+      "baseValue": 1857.0742605497178,
+      "prediction": 2289.9144682429687,
+      "backgroundSize": 1237,
+      "backgroundMeans": [
+        747.6766370250606,
+        0.1422797089733226,
+        0.08245755860953927,
+        0.1309620048504446,
+        0.158447857720291,
+        0.16572352465642676,
+        0.15925626515763935
+      ],
+      "contributions": [
+        639.0887285679161,
+        -442.31726209225644,
+        101.88573635391025,
+        36.04520047693174,
+        -3.5967531088253204,
+        68.15259916397345,
+        33.581958331600774
+      ]
+    },
+    {
+      "date": "2018-01-03",
+      "method": "interventional-linear-shap",
+      "featureNames": [
+        "elapsed_calendar_days",
+        "tuesday",
+        "wednesday",
+        "thursday",
+        "friday",
+        "saturday",
+        "sunday"
+      ],
+      "baseValue": 1857.0742605497178,
+      "prediction": 1570.8867838890912,
+      "backgroundSize": 1237,
+      "backgroundMeans": [
+        747.6766370250606,
+        0.1422797089733226,
+        0.08245755860953927,
+        0.1309620048504446,
+        0.158447857720291,
+        0.16572352465642676,
+        0.15925626515763935
+      ],
+      "contributions": [
+        639.9859176280908,
+        73.37213772689647,
+        -1133.7285368792946,
+        36.04520047693174,
+        -3.5967531088253204,
+        68.15259916397345,
+        33.581958331600774
+      ]
+    },
+    {
+      "date": "2018-01-04",
+      "method": "interventional-linear-shap",
+      "featureNames": [
+        "elapsed_calendar_days",
+        "tuesday",
+        "wednesday",
+        "thursday",
+        "friday",
+        "saturday",
+        "sunday"
+      ],
+      "baseValue": 1857.0742605497178,
+      "prediction": 2532.1642153802204,
+      "backgroundSize": 1237,
+      "backgroundMeans": [
+        747.6766370250606,
+        0.1422797089733226,
+        0.08245755860953927,
+        0.1309620048504446,
+        0.158447857720291,
+        0.16572352465642676,
+        0.15925626515763935
+      ],
+      "contributions": [
+        640.8831066882653,
+        73.37213772689647,
+        101.88573635391025,
+        -239.18883032531872,
+        -3.5967531088253204,
+        68.15259916397345,
+        33.581958331600774
+      ]
+    },
+    {
+      "date": "2018-01-05",
+      "method": "interventional-linear-shap",
+      "featureNames": [
+        "elapsed_calendar_days",
+        "tuesday",
+        "wednesday",
+        "thursday",
+        "friday",
+        "saturday",
+        "sunday"
+      ],
+      "baseValue": 1857.0742605497178,
+      "prediction": 2830.9953515468133,
+      "backgroundSize": 1237,
+      "backgroundMeans": [
+        747.6766370250606,
+        0.1422797089733226,
+        0.08245755860953927,
+        0.1309620048504446,
+        0.158447857720291,
+        0.16572352465642676,
+        0.15925626515763935
+      ],
+      "contributions": [
+        641.78029574844,
+        73.37213772689647,
+        101.88573635391025,
+        36.04520047693174,
+        19.10316319534265,
+        68.15259916397345,
+        33.581958331600774
+      ]
+    },
+    {
+      "date": "2018-01-06",
+      "method": "interventional-linear-shap",
+      "featureNames": [
+        "elapsed_calendar_days",
+        "tuesday",
+        "wednesday",
+        "thursday",
+        "friday",
+        "saturday",
+        "sunday"
+      ],
+      "baseValue": 1857.0742605497178,
+      "prediction": 2397.949867396307,
+      "backgroundSize": 1237,
+      "backgroundMeans": [
+        747.6766370250606,
+        0.1422797089733226,
+        0.08245755860953927,
+        0.1309620048504446,
+        0.158447857720291,
+        0.16572352465642676,
+        0.15925626515763935
+      ],
+      "contributions": [
+        642.6774848086146,
+        73.37213772689647,
+        101.88573635391025,
+        36.04520047693174,
+        -3.5967531088253204,
+        -343.0901577425397,
+        33.581958331600774
+      ]
+    }
+  ],
+  "featureImportance": {
+    "method": "mean-absolute-linear-shap",
+    "sampleCount": 7,
+    "backgroundSize": 1237,
+    "features": [
+      {
+        "feature": "elapsed_calendar_days",
+        "index": 0,
+        "meanAbsoluteShap": 639.9859176280906,
+        "meanSignedShap": 639.9859176280906
+      },
+      {
+        "feature": "wednesday",
+        "index": 2,
+        "meanAbsoluteShap": 249.29185071467944,
+        "meanSignedShap": -74.63058839369043
+      },
+      {
+        "feature": "tuesday",
+        "index": 1,
+        "meanAbsoluteShap": 126.07858406480501,
+        "meanSignedShap": -0.2977765329825104
+      },
+      {
+        "feature": "saturday",
+        "index": 5,
+        "meanAbsoluteShap": 107.42939324662576,
+        "meanSignedShap": 9.403633891614422
+      },
+      {
+        "feature": "thursday",
+        "index": 3,
+        "meanAbsoluteShap": 65.06571902670132,
+        "meanSignedShap": -3.2739467805326115
+      },
+      {
+        "feature": "sunday",
+        "index": 6,
+        "meanAbsoluteShap": 54.111030756212436,
+        "meanSignedShap": 3.458040669388893
+      },
+      {
+        "feature": "friday",
+        "index": 4,
+        "meanAbsoluteShap": 5.811954549756367,
+        "meanSignedShap": -0.35390792251561043
+      }
+    ]
+  }
+}

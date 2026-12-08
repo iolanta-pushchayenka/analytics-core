@@ -107,3 +107,13 @@ export { buildSegmentProfiles } from "./segmentation/buildSegmentProfiles.js";
 
 // Export rule-based customer segment interpretation.
 export { interpretSegments } from "./segmentation/interpretSegments.js";
+
+// Export analytical Linear SHAP explanations for OLS forecasts.
+export {
+    LINEAR_SHAP_FEATURE_NAMES,
+    calculateBackgroundMeans,
+    calculateLinearShap
+} from "./explainability/calculateLinearShap.js";
+
+// Export global feature importance across SHAP explanations.
+export { calculateFeatureImportance } from "./explainability/calculateFeatureImportance.js";
