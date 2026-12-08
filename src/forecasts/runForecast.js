@@ -2,10 +2,18 @@ import { calculateDailyRevenue } from "./calculateDailyRevenue.js";
 import { prepareDailySeries } from "./prepareDailySeries.js";
 import { splitTimeSeries } from "./splitTimeSeries.js";
 import { evaluateForecastPeriod } from "./evaluateForecast.js";
-import { buildRegressionFeatures } from "./buildRegressionFeatures.js";
+import {
+    buildDateFeatures,
+    buildRegressionFeatures
+} from "./buildRegressionFeatures.js";
 import { trainLinearRegression } from "./trainLinearRegression.js";
 import { predictRevenue } from "./predictRevenue.js";
 import { calculateNaiveForecast } from "./calculateNaiveForecast.js";
+// Calculate local SHAP explanations for OLS forecasts.
+import { calculateLinearShap } from "../explainability/calculateLinearShap.js";
+
+// Calculate feature importance across forecast explanations.
+import { calculateFeatureImportance } from "../explainability/calculateFeatureImportance.js";
 
 /**
  * Prepare a continuous daily revenue series for forecasting.
@@ -126,11 +134,32 @@ export function generateFinalForecast(series, featureOriginDate) {
     // Calculate the same dates using the naïve baseline.
     const naiveForecast = calculateNaiveForecast(series, futureDates);
 
+    // Explain each future prediction using the final OLS training data.
+    const shapForecasts = regressionForecast.map((forecast) => {
+        const features = buildDateFeatures(forecast.date, featureOriginDate);
+
+        const explanation = calculateLinearShap(model, X, features);
+
+        return {
+            date: forecast.date,
+            ...explanation
+        };
+    });
+
+    // Rank feature contributions across the seven forecast dates.
+    const featureImportance = calculateFeatureImportance(shapForecasts);
+
     return {
         model,
         horizon: 7,
         regression: regressionForecast,
-        naive: naiveForecast
+        naive: naiveForecast,
+        explainability: {
+            method: "interventional-linear-shap",
+            backgroundSource: "final_ols_training_features",
+            forecasts: shapForecasts,
+            featureImportance
+        }
     };
 }
 
