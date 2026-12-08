@@ -114,7 +114,7 @@ Results from the documented Sample Superstore experiment:
 
 The recorded experiment indicates lower forecasting error for the OLS model than for the naïve baseline.
 
-Detailed evaluation methodology and limitations are documented in `FORECASTING_REPORT.md`.
+Detailed evaluation methodology and limitations are documented in `forecasting_report.md`.
 
 ### 5.2 Customer Segmentation
 
@@ -140,7 +140,7 @@ The automatic mode recommended K=2 based on the highest Silhouette Score in this
 
 The system also supports manual cluster-count selection.
 
-Detailed methodology, interpretation and limitations are documented in `SEGMENTATION_REPORT.md`.
+Detailed methodology, interpretation and limitations are documented in `segmentation_report.md`.
 
 ## 6. Application and Reproducibility
 
