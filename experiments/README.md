@@ -113,3 +113,23 @@ Repeat the experiment with the same dataset and dependency versions.
 The resulting model predictions and evaluation metrics should remain consistent.
 
 For a reproducibility check, compare the numerical results rather than the file's modification timestamp.
+
+## Ridge Regression and Grid Search (MAX-02)
+
+An additional forecasting experiment compares OLS Linear Regression, Ridge Regression and the Naïve Baseline.
+
+Ridge hyperparameter optimization uses a fixed grid of seven lambda values and expanding-window chronological validation. The selected configuration is then evaluated on the Test period without further tuning.
+
+**Run the experiment:**
+
+```bash
+node experiments/runSuperstoreRidge.js
+```
+
+**Results:** `experiments/results/superstore-ridge-comparison.json`
+
+**Detailed report:** `docs/ridge_grid_search_report.md`
+
+On Sample Superstore, the selected Ridge parameter was λ = 100. Ridge achieved lower Validation MAE, while OLS achieved lower Test MAE and RMSE. The deployed OLS forecasting model was retained.
+
+The experiment does not modify the existing forecasting API or the original Sample Superstore results.
