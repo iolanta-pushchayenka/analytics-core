@@ -1,14 +1,14 @@
-# ML-1 · Sample Superstore forecasting experiment
+# Sample Superstore forecasting experiment
 
 The experiment forecasts the next seven calendar days of total daily sales and compares ordinary least squares (OLS) linear regression with a last-observation naïve baseline. The [experiment runner](runSuperstore.js) uses the shared preparation and forecasting code. The [saved experiment JSON](results/superstore-forecast.json) contains the data quality report, each evaluation window, pooled metrics, and the final forecasts.
 
-## Dataset and provenance · MIN-02
+## Dataset and provenance MIN-02
 
 The input is `experiments/data/Sample_Superstore.csv`, a comma-delimited UTF-8 file with 9,994 order-line records. `Order Date` determines the aggregation date and `Sales` supplies the amount. The runner also maps `Order ID`, `Customer ID`, and `Category` for shared preparation. Forecast eligibility requires only the date and amount, and the regression uses only calendar features.
 
 The local file's Windows download metadata identifies a specific revision of a third-party GitHub Gist. The downloaded revision and the experiment input have the same SHA-256, `a798cff935a7ffa8032b793d6116eb87f6cb9e371b0f286267d9f10abb0ba00a`. The original Tableau release, any transformations before republication, and redistribution terms require confirmation. [Verified Gist download](https://gist.githubusercontent.com/SharmaAshwini/8bd642f6c46792a9c40c8ccad60391e9/raw/4fd45d58a0a81c69814d270d7658f5e2a2d81154/Sample_Superstore.csv) · [Tableau's Sample Superstore documentation](https://help.tableau.com/current/pro/desktop/en-us/getstarted_buildmanual_ex1basic.htm)
 
-## Data preparation and feature engineering · MIN-03
+## Data preparation and feature engineering MIN-03
 
 1. **Validate CSV structure.** The shared Papa Parse wrapper strips a UTF-8 BOM, detects the delimiter and line break, and skips bare blank lines. It rejects blank or duplicate headers, malformed quoting, inconsistent field counts, and files without usable headers or data. Mapped columns must exist and each can be used only once.
 2. **Normalize and select.** The runner uses explicit day/month/year parsing (`DMY_SLASH`, with two-digit years in the 2000s) to avoid ambiguous dates. Valid dates become `YYYY-MM-DD`. The `dot` amount format accepts signed decimal strings without thousands separators and canonicalizes them to at most 12 integer digits and six fractional digits. The integrity check gates selection. Rows with missing or invalid dates or amounts are excluded from daily sales. Valid zero and negative amounts are eligible, so the sum can reflect offsetting entries. The pipeline sums every eligible line without deduplicating by order ID. All 9,994 records were eligible, integrity passed, and the report recorded zero missing or invalid dates or amounts, zero negative or zero amounts, and zero missing customer IDs.
@@ -17,49 +17,99 @@ The local file's Windows download metadata identifies a specific revision of a t
 
 The regression uses seven predictors in this order: elapsed calendar days from the first series date (2014-01-03), followed by six binary weekday indicators for Tuesday through Sunday. Monday has six zeros. Omitting its indicator avoids exact collinearity with the intercept and lets each weekday coefficient represent a difference from Monday at the same trend level. A common UTC origin preserves elapsed time across gaps, evaluation windows, and future predictions. These calendar inputs are known in advance. The model uses raw day counts and binary indicators without feature scaling or target transformation, keeping the slope in sales units per calendar day.
 
-## Regression and naïve baseline · MIN-04
+## Regression and naïve baseline MIN-04
 
 **Linear regression.** The model fits one intercept and seven coefficients by minimizing the sum of squared errors on observed daily totals. The implementation adds a column of ones and solves the design matrix directly with `ml-matrix` singular value decomposition (`OLS-SVD`). It requires at least eight observed targets and a full-rank design. SVD supports the rank check and avoids forming the normal equations. The model has no regularization or tuning step. The final all-history fit has intercept `1495.707840` and coefficients `[0.897189, -515.689400, -1235.614273, -275.234031, 22.699916, -411.242757, -210.867424]`, rounded to six decimal places in the feature order above.
 
 **Naïve baseline.** At each origin, the baseline repeats the most recent observed daily revenue across the horizon, skipping trailing missing days. It has no fitted coefficients or tuning and measures whether the regression improves on simple persistence under the same information cutoff.
 
-## Evaluation protocol and results · MIN-07
+## Evaluation protocol and results MIN-02 and MIN-04
 
 The split is chronological and uses calendar days, including missing days. Train gets the floor of 70% of the days, Validation gets the floor of 15%, and Test gets the remainder. The Train dates below are derived from the first Validation date and the stored Train length.
 
-| Split | Inclusive dates | Calendar days |
-| --- | --- | ---: |
-| Train | 2014-01-03 to 2016-10-18 | 1,020 |
-| Validation | 2016-10-19 to 2017-05-24 | 218 |
-| Test | 2017-05-25 to 2017-12-30 | 220 |
+| Split      | Inclusive dates          | Calendar days |
+| ---------- | ------------------------ | ------------: |
+| Train      | 2014-01-03 to 2016-10-18 |         1,020 |
+| Validation | 2016-10-19 to 2017-05-24 |           218 |
+| Test       | 2017-05-25 to 2017-12-30 |           220 |
 
 Validation and Test each use 32 consecutive, non-overlapping forecast windows. The nominal horizon is seven days. The last window is shortened to one day in Validation and three days in Test to stay within the split. At each origin, OLS is refitted on all observed history through that date and the baseline is updated from the same history. The first Validation origin sees Train only. The first Test origin also sees all of Validation. Later origins can use earlier observations from their own split once those dates have passed. This simulates repeated forecasts as new actuals become available and keeps each window's actuals out of its own fit.
 
 MAE is the mean absolute error. RMSE is the square root of the mean squared error and gives more weight to large misses. Both use the original `Sales` units and are pooled across scored dates, with equal weight per observed day. Coverage is the share of forecast dates with observed actuals and is shared by both methods. Values below are rounded from the saved JSON.
 
-| Split | Scored days | Coverage | OLS MAE | OLS RMSE | Naïve MAE | Naïve RMSE |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| Validation | 187 / 218 | 85.78% | 1,684.73 | 2,315.66 | 1,934.99 | 2,847.83 |
-| Test | 203 / 220 | 92.27% | 1,789.27 | 2,566.52 | 2,420.57 | 3,457.90 |
+| Split      | Scored days | Coverage |  OLS MAE | OLS RMSE | Naïve MAE | Naïve RMSE |
+| ---------- | ----------: | -------: | -------: | -------: | --------: | ---------: |
+| Validation |   187 / 218 |   85.78% | 1,684.73 | 2,315.66 |  1,934.99 |   2,847.83 |
+| Test       |   203 / 220 |   92.27% | 1,789.27 | 2,566.52 |  2,420.57 |   3,457.90 |
 
 After the backtest, the runner refits OLS on all 1,237 observed dates and produces both forecasts for 2017-12-31 through 2018-01-06. These dates are beyond the observed series and excluded from the reported metrics.
 
-## Interpretation, limitations, and reproducibility · MIN-08
+## Interpretation, limitations, and reproducibility MIN-08
 
 OLS had lower MAE and RMSE than persistence on both splits, although its own errors were higher on Test than on Validation. The results support the trend-and-weekday model for this sample and evaluation procedure. The two periods cover different dates and have different coverage, so their errors summarize different sets of observations.
 
 The sample represents a single historical retail dataset. Forecasts aggregate across its product, customer, and geographic mix, which limits conclusions about individual segments or other retailers. If absent dates are concentrated on quiet days or reflect systematic omissions, training and scoring on observed days can bias the estimates and overstate performance across the full calendar. Large sales can influence the squared-error fit and RMSE. The regression assumes a linear trend with fixed weekday effects and has no explicit annual seasonality, holidays, promotions, or prediction intervals.
 
-### Reproduce the experiment
+### Step-by-Step Execution Guide
 
-Use Node.js 22, as in CI, and run from the repository root. Place the matching CSV at `experiments/data/Sample_Superstore.csv` and ensure `experiments/results/` exists.
+The experiment can be reproduced locally using Node.js 22.
 
-```sh
+**Step 1 — Open the repository**
+
+Clone the `analytics-core` repository or open an existing local copy.
+
+Open a terminal in the repository root directory, where `package.json` is located.
+
+**Step 2 — Install dependencies**
+
+```bash
 npm ci
+```
+
+This installs the dependency versions recorded in `package-lock.json`.
+
+**Step 3 — Prepare the dataset**
+
+Make sure the following file exists:
+
+`experiments/data/Sample_Superstore.csv`
+
+The dataset source and SHA-256 checksum are documented in the Dataset and Provenance section.
+
+**Step 4 — Run automated tests**
+
+```bash
 npm test
+```
+
+To execute only the forecasting tests:
+
+```bash
+npm test -- tests/forecasts
+```
+
+**Step 5 — Run the forecasting experiment**
+
+```bash
 node experiments/runSuperstore.js
 ```
 
-Run `npm test -- tests/forecasts` to execute only the [forecast tests](../tests/forecasts/). They cover aggregation, missing observations, feature encoding, fitting, baseline behavior, split boundaries, leakage, metrics, and end-to-end execution on synthetic data. If Vitest's default fork workers fail to start in a restricted environment, run `npm test -- --pool=threads`, or add `--pool=threads` after the test filter for the forecast-only run. In Windows PowerShell, use `npm.cmd` if execution policy blocks the `npm` script shim.
+The script executes the data preparation and forecasting pipeline using the Sample Superstore dataset.
 
-The runner overwrites `experiments/results/superstore-forecast.json`. Its output contains preparation counts, integrity diagnostics, forecasts, and evaluation metrics. Customer names and identifiers, order identifiers, and individual CSV records are excluded from the experiment JSON and console output.
+**Step 6 — Examine the results**
+
+The generated results are saved to:
+
+`experiments/results/superstore-forecast.json`
+
+The JSON file contains data-quality information, evaluation windows, MAE/RMSE metrics and seven-day forecasts.
+
+The main evaluation results can be compared with the tables in this README.
+
+**Step 7 — Verify reproducibility**
+
+Repeat the experiment with the same dataset and dependency versions.
+
+The resulting model predictions and evaluation metrics should remain consistent.
+
+For a reproducibility check, compare the numerical results rather than the file's modification timestamp.
