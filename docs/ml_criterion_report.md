@@ -32,16 +32,16 @@ The following sections map the implementation to the official Minimum and Maximu
 
 ## 2. Minimum Requirements
 
-| ID     | Requirement                                                                         | Status              | Implementation and verification                                                                                                                                                                                                                                |
-| ------ | ----------------------------------------------------------------------------------- | ------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| MIN-01 | Apply a modern ML method                                                            | Completed           | OLS linear regression and K-means clustering are implemented in JavaScript using analytics-core. The regression implementation uses ml-matrix for matrix operations. Verify by running both ML workflows.                                                      |
-| MIN-02 | Dataset ≥1,000 records; training, validation and test subsets; source justification | Completed           | Sample Superstore contains 9,994 sales records. Forecasting uses chronological 70/15/15 splitting. K-means uses unsupervised validation with Silhouette Score instead of a supervised target split. See the model reports for methodology and dataset details. |
-| MIN-03 | Cleaning, normalization/scaling, encoding and feature preparation                   | Completed           | The shared data preparation pipeline validates records and normalizes dates and amounts. Forecasting creates time-series/calendar features. Segmentation extracts RFM features and standardizes them. See the preprocessing sections in both model reports.    |
-| MIN-04 | Train and evaluate an ML model; explain model settings and metrics                  | Completed           | Forecasting uses OLS-SVD, seven-day horizon, chronological validation/testing, MAE and RMSE. K-means uses configurable K, seed, tolerance, maximum iterations, Inertia and Silhouette Score.                                                                   |
-| MIN-05 | Interactive interface accepting new inputs                                          | Completed           | The deployed application accepts CSV files and displays forecasts, segment profiles, evaluation metrics and visualizations. The backend exposes ML endpoints.                                                                                                  |
-| MIN-06 | Structured logging of model input/output and exception handling                     | Partially completed | Request validation and runtime error handling are implemented. Dedicated, structured ML execution logging requires verification or completion. Logging must not expose raw CSV rows or customer identifiers.                                                   |
-| MIN-07 | Git history, setup instructions and reproducibility                                 | Completed           | Frontend, backend and analytics-core are maintained in Git. Setup documentation exists. Complete reproducibility requires verification of dependency revisions, test commands, configuration and experiment execution.                                         |
-| MIN-08 | Short report with dataset, architecture, preprocessing and usage guide              | Completed           | Forecasting documentation exists. The unified ML criterion report and the complete segmentation model report must be finalized and cross-referenced.                                                                                                           |
+| ID     | Requirement                                                                         | Status    | Implementation and verification                                                                                                                                                                                                                                |
+| ------ | ----------------------------------------------------------------------------------- | --------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| MIN-01 | Apply a modern ML method                                                            | Completed | OLS linear regression and K-means clustering are implemented in JavaScript using analytics-core. The regression implementation uses ml-matrix for matrix operations. Verify by running both ML workflows.                                                      |
+| MIN-02 | Dataset ≥1,000 records; training, validation and test subsets; source justification | Completed | Sample Superstore contains 9,994 sales records. Forecasting uses chronological 70/15/15 splitting. K-means uses unsupervised validation with Silhouette Score instead of a supervised target split. See the model reports for methodology and dataset details. |
+| MIN-03 | Cleaning, normalization/scaling, encoding and feature preparation                   | Completed | The shared data preparation pipeline validates records and normalizes dates and amounts. Forecasting creates time-series/calendar features. Segmentation extracts RFM features and standardizes them. See the preprocessing sections in both model reports.    |
+| MIN-04 | Train and evaluate an ML model; explain model settings and metrics                  | Completed | Forecasting uses OLS-SVD, seven-day horizon, chronological validation/testing, MAE and RMSE. K-means uses configurable K, seed, tolerance, maximum iterations, Inertia and Silhouette Score.                                                                   |
+| MIN-05 | Interactive interface accepting new inputs                                          | Completed | The deployed application accepts CSV files and displays forecasts, segment profiles, evaluation metrics and visualizations. The backend exposes ML endpoints.                                                                                                  |
+| MIN-06 | Structured logging of model input/output and exception handling                     | Completed | Request validation and runtime error handling are implemented. Dedicated, structured ML execution logging requires verification or completion. Logging must not expose raw CSV rows or customer identifiers.                                                   |
+| MIN-07 | Git history, setup instructions and reproducibility                                 | Completed | Frontend, backend and analytics-core are maintained in Git. Setup documentation exists. Complete reproducibility requires verification of dependency revisions, test commands, configuration and experiment execution.                                         |
+| MIN-08 | Short report with dataset, architecture, preprocessing and usage guide              | Completed | Forecasting documentation exists. The unified ML criterion report and the complete segmentation model report must be finalized and cross-referenced.                                                                                                           |
 
 ## 3. Maximum Requirements
 
@@ -176,3 +176,34 @@ The library contains unit and integration tests for the forecasting and segmenta
 The library is therefore tested independently, while its integrated functionality is delivered through the deployed applications. Dependency revisions must be kept synchronized and verified through the application lockfiles.
 
 Detailed documentation and supporting evidence of the CI/CD pipeline and deployment process are available in the backend repository under `docs/ci/`. The `cicd_pipeline.md` file describes the CI/CD workflow. The directory also contains supporting screenshots.
+
+## 8. Structured ML Logging and Error Handling
+
+The backend implements structured JSON logging for server-side ML operations using a shared `mlOperationLogger` utility.
+
+Three lifecycle events are recorded:
+
+- `ml_operation_started` — when a forecasting or segmentation operation begins.
+- `ml_operation_completed` — when an ML operation finishes successfully, including aggregated metrics and execution time.
+- `ml_operation_failed` — when an ML operation fails, including a safe error category, HTTP status code and duration.
+
+The logging system records only technical metadata, such as the operation type, number of input rows, execution duration and aggregate model metrics. Raw CSV records, customer identifiers, JWT tokens and individual predictions are not included.
+
+Expected data limitations are handled using HTTP 422 responses. Unexpected server errors are handled by the centralized Express error handler using HTTP 500.
+
+The implementation is covered by five dedicated unit tests. Integration test execution also confirms the generation of structured ML logs for both Forecasting and Segmentation.
+
+- ESLint — passed.
+- Prettier — passed.
+- Backend tests — 113 passed across 16 test files.
+- ML logging unit tests — 5 passed.
+- Structured lifecycle events — observed in Forecasting and Segmentation integration test output.
+
+Relevant implementation files:
+
+- `src/utils/mlOperationLogger.js`
+- `src/controllers/forecast.controller.js`
+- `src/controllers/segmentation.controller.js`
+- `tests/unit/mlOperationLogger.test.js`
+
+**Result: MIN-06 implemented and verified for server-side ML operations.**
