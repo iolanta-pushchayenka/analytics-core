@@ -12,6 +12,7 @@ import {
     OPTIONAL_FIELDS
 } from "./buildPreparationIssues.js";
 import { checkPreparedDatasetIntegrity } from "./checkPreparedDatasetIntegrity.js";
+import { buildMlEligibility } from "./buildMlEligibility.js";
 
 // Validate the selected columns against the CSV headers
 export function validateMapping(columns, mapping) {
@@ -133,7 +134,10 @@ export function validateDataset(rows, columns, mapping, formats) {
             outlierRecordNumbers
         ),
         outlierAnalysis,
-        analysisEligibility: buildAnalysisEligibility(preparedRows, mapping)
+        analysisEligibility: {
+            ...buildAnalysisEligibility(preparedRows, mapping),
+            ...buildMlEligibility(preparedRows, mapping)
+        }
     };
 
     return {
