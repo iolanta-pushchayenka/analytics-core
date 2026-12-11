@@ -12,6 +12,7 @@ import { calculateMonthlySales } from "./calculateMonthlySales.js";
 import { calculateDailySales } from "./calculateDailySales.js";
 import { calculateSalesPerformanceHeatmap } from "./calculateSalesPerformanceHeatmap.js";
 import { calculateSalesByCategory } from "./calculateSalesByCategory.js";
+import { calculateMonthlySalesByCategory } from "./calculateMonthlySalesByCategory.js";
 import { calculateSalesDistribution } from "./calculateSalesDistribution.js";
 import { buildCorrelationAnalysis } from "./buildCorrelationAnalysis.js";
 
@@ -77,6 +78,12 @@ export function calculateEda({ result, mapping, columns = [], fullRows = [] }) {
             ? calculateSalesByCategory(categorySales.rows)
             : [];
 
+    // Calculate monthly revenue for each category using dated sales rows.
+    const monthlySalesByCategory =
+        categorySales.status === "available"
+            ? calculateMonthlySalesByCategory(categorySales.rows)
+            : [];
+
     // Calculate distribution of validated sales amounts.
     const salesDistribution = calculateSalesDistribution(salesRows);
 
@@ -98,6 +105,7 @@ export function calculateEda({ result, mapping, columns = [], fullRows = [] }) {
         dailySales,
         salesPerformanceHeatmap,
         salesByCategory,
+        monthlySalesByCategory,
         salesDistribution,
         correlationAnalysis
     };
