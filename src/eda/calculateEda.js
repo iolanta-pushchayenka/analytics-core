@@ -8,6 +8,7 @@ import {
 
 import { calculateMonthlyKpiChanges } from "./calculateMonthlyKpiChanges.js";
 import { calculateMonthlySales } from "./calculateMonthlySales.js";
+import { calculateDailySales } from "./calculateDailySales.js";
 import { calculateSalesByCategory } from "./calculateSalesByCategory.js";
 import { calculateSalesDistribution } from "./calculateSalesDistribution.js";
 import { buildCorrelationAnalysis } from "./buildCorrelationAnalysis.js";
@@ -45,12 +46,17 @@ export function calculateEda({ result, mapping, columns = [], fullRows = [] }) {
             ? calculateUniqueCustomers(customerRows)
             : null;
 
-    // Calculate monthly sales and KPI changes.
+    // Calculate monthly and daily revenue from the same eligible records.
     const datedSales = selectAnalysisRows(result, "dailySalesTrends");
 
     const monthlySales =
         datedSales.status === "available"
             ? calculateMonthlySales(datedSales.rows)
+            : [];
+
+    const dailySales =
+        datedSales.status === "available"
+            ? calculateDailySales(datedSales.rows)
             : [];
 
     const monthlyChanges =
@@ -84,6 +90,7 @@ export function calculateEda({ result, mapping, columns = [], fullRows = [] }) {
         uniqueCustomers,
         monthlyChanges,
         monthlySales,
+        dailySales,
         salesByCategory,
         salesDistribution,
         correlationAnalysis
