@@ -26,12 +26,12 @@ vi.mock("../src/eda/calculateMonthlyKpiChanges.js", () => ({
 }));
 
 vi.mock("../src/eda/calculateMonthlySales.js", () => ({
-    calculateMonthlySales: vi.fn(() => [{ month: "2026-01", sales: 600 }])
+    calculateMonthlySales: vi.fn(() => [{ month: "2026-01", revenue: 600 }])
 }));
 
 vi.mock("../src/eda/calculateSalesByCategory.js", () => ({
     calculateSalesByCategory: vi.fn(() => [
-        { category: "Furniture", sales: 600 }
+        { category: "Furniture", revenue: 600 }
     ])
 }));
 
@@ -48,12 +48,17 @@ vi.mock("../src/eda/buildCorrelationAnalysis.js", () => ({
 }));
 
 describe("calculateEda", () => {
-    it("returns all analytics results", () => {
+    it("returns all analytics results including daily sales and heatmap", () => {
         const eda = calculateEda({
             result: {
                 overallNetSales: [{ amount: "100" }],
                 customerLinkedSales: [{ customerId: "C1" }],
-                dailySalesTrends: [{ amount: "100" }],
+                dailySalesTrends: [
+                    { date: "2026-01-05", amount: "100.25" },
+                    { date: "2026-01-05", amount: "49.75" },
+                    { date: "2026-01-12", amount: "200.00" },
+                    { date: "2026-01-06", amount: "250.00" }
+                ],
                 salesByCategory: [{ category: "Furniture" }]
             },
             mapping: {
@@ -64,16 +69,49 @@ describe("calculateEda", () => {
             fullRows: [{ Sales: "100", Profit: "20" }]
         });
 
+        // Verify existing business KPIs.
         expect(eda.totalRevenue).toBe("600.00");
         expect(eda.numberOfOrders).toBe(3);
         expect(eda.averageOrderValue).toBe("200.00");
         expect(eda.uniqueCustomers).toBe(2);
+
+        // Verify existing EDA calculations.
         expect(eda.monthlyChanges.changes.totalSales).toBe(10);
-        expect(eda.monthlySales).toHaveLength(1);
+
+        expect(eda.monthlySales).toEqual([{ month: "2026-01", revenue: 600 }]);
+
         expect(eda.salesByCategory).toHaveLength(1);
         expect(eda.salesDistribution).toHaveLength(1);
         expect(eda.correlationAnalysis.status).toBe("available");
 
+        // Verify real daily aggregation.
+        expect(eda.dailySales).toEqual([
+            { date: "2026-01-05", revenue: 150 },
+            { date: "2026-01-06", revenue: 250 },
+            { date: "2026-01-12", revenue: 200 }
+        ]);
+
+        // Verify real heatmap aggregation.
+        expect(eda.salesPerformanceHeatmap).toEqual([
+            {
+                year: 2026,
+                month: 1,
+                weekdayIndex: 0,
+                totalRevenue: 350,
+                averageRevenue: 175,
+                daysCount: 2
+            },
+            {
+                year: 2026,
+                month: 1,
+                weekdayIndex: 1,
+                totalRevenue: 250,
+                averageRevenue: 250,
+                daysCount: 1
+            }
+        ]);
+
+        // Verify correlation analysis receives original CSV values.
         expect(buildCorrelationAnalysis).toHaveBeenCalledWith({
             columns: ["Sales", "Profit"],
             rows: [{ Sales: "100", Profit: "20" }],
@@ -108,5 +146,9 @@ describe("calculateEda", () => {
 
         expect(eda.numberOfOrders).toBeNull();
         expect(eda.averageOrderValue).toBeNull();
+
+        // No dated sales means no daily observations or heatmap cells.
+        expect(eda.dailySales).toEqual([]);
+        expect(eda.salesPerformanceHeatmap).toEqual([]);
     });
 });
