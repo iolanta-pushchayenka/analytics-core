@@ -1,4 +1,5 @@
 import { selectAnalysisRows } from "../preparation/buildAnalysisEligibility.js";
+
 import {
     calculateTotalRevenue,
     calculateNumberOfOrders,
@@ -9,6 +10,7 @@ import {
 import { calculateMonthlyKpiChanges } from "./calculateMonthlyKpiChanges.js";
 import { calculateMonthlySales } from "./calculateMonthlySales.js";
 import { calculateDailySales } from "./calculateDailySales.js";
+import { calculateSalesPerformanceHeatmap } from "./calculateSalesPerformanceHeatmap.js";
 import { calculateSalesByCategory } from "./calculateSalesByCategory.js";
 import { calculateSalesDistribution } from "./calculateSalesDistribution.js";
 import { buildCorrelationAnalysis } from "./buildCorrelationAnalysis.js";
@@ -24,7 +26,6 @@ export function calculateEda({ result, mapping, columns = [], fullRows = [] }) {
     const customers = selectAnalysisRows(result, "customerLinkedSales");
 
     const salesRows = sales.status === "available" ? sales.rows : [];
-
     const customerRows = customers.status === "available" ? customers.rows : [];
 
     // Calculate business KPIs.
@@ -46,7 +47,7 @@ export function calculateEda({ result, mapping, columns = [], fullRows = [] }) {
             ? calculateUniqueCustomers(customerRows)
             : null;
 
-    // Calculate monthly and daily revenue from the same eligible records.
+    // Calculate dated sales and KPI changes.
     const datedSales = selectAnalysisRows(result, "dailySalesTrends");
 
     const monthlySales =
@@ -64,6 +65,10 @@ export function calculateEda({ result, mapping, columns = [], fullRows = [] }) {
             ? calculateMonthlyKpiChanges(datedSales.rows, mapping)
             : null;
 
+    // Build the calendar heatmap using prepared daily revenue.
+    const salesPerformanceHeatmap =
+        calculateSalesPerformanceHeatmap(dailySales);
+
     // Calculate revenue grouped by category.
     const categorySales = selectAnalysisRows(result, "salesByCategory");
 
@@ -75,7 +80,7 @@ export function calculateEda({ result, mapping, columns = [], fullRows = [] }) {
     // Calculate distribution of validated sales amounts.
     const salesDistribution = calculateSalesDistribution(salesRows);
 
-    // Calculate Pearson correlations from original CSV columns.
+    // Keep correlation analysis for compatibility with existing consumers.
     const correlationAnalysis = buildCorrelationAnalysis({
         columns,
         rows: fullRows,
@@ -91,6 +96,7 @@ export function calculateEda({ result, mapping, columns = [], fullRows = [] }) {
         monthlyChanges,
         monthlySales,
         dailySales,
+        salesPerformanceHeatmap,
         salesByCategory,
         salesDistribution,
         correlationAnalysis
