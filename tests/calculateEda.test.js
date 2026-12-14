@@ -74,6 +74,11 @@ describe("calculateEda", () => {
         expect(eda.numberOfOrders).toBe(3);
         expect(eda.averageOrderValue).toBe("200.00");
         expect(eda.uniqueCustomers).toBe(2);
+        // Verify that concentration is blocked without passed data integrity.
+        expect(eda.revenueConcentration).toEqual({
+            status: "unavailable",
+            reason: "integrity_not_passed"
+        });
 
         // Verify existing EDA calculations.
         expect(eda.monthlyChanges.changes.totalSales).toBe(10);
@@ -149,6 +154,135 @@ describe("calculateEda", () => {
 
         // No dated sales means no daily observations or heatmap cells.
         expect(eda.dailySales).toEqual([]);
+        expect(eda.salesPerformanceHeatmap).toEqual([]);
+    });
+
+    it("calculates customer net revenue concentration including returns", () => {
+        const eda = calculateEda({
+            result: {
+                integrity: { status: "passed" },
+                preparedRows: [
+                    {
+                        customerId: "C-1",
+                        amount: "500",
+                        validForSales: true
+                    },
+                    {
+                        customerId: "C-1",
+                        amount: "-100",
+                        validForSales: true
+                    },
+                    {
+                        customerId: "C-2",
+                        amount: "40",
+                        validForSales: true
+                    },
+                    {
+                        customerId: "C-3",
+                        amount: "30",
+                        validForSales: true
+                    },
+                    {
+                        customerId: "C-4",
+                        amount: "20",
+                        validForSales: true
+                    },
+                    {
+                        customerId: "C-5",
+                        amount: "10",
+                        validForSales: true
+                    }
+                ]
+            },
+            mapping: {
+                date: "Order Date",
+                amount: "Sales",
+                customerId: "Customer ID"
+            }
+        });
+
+        const concentration = eda.revenueConcentration;
+
+        expect(concentration.status).toBe("available");
+        expect(concentration.customerCount).toBe(5);
+
+        expect(concentration.top20Count).toBe(1);
+        expect(concentration.remainingCount).toBe(4);
+
+        // C-1 net revenue: 500 - 100 = 400.
+        expect(concentration.top20Revenue).toBe(400);
+        expect(concentration.remainingRevenue).toBe(100);
+        expect(concentration.totalRevenue).toBe(500);
+
+        expect(concentration.top20RevenuePercent).toBe(80);
+        expect(concentration.remainingRevenuePercent).toBe(20);
+        expect(concentration.customersFor80Percent).toBe(1);
+    });
+
+    it("returns unavailable when customer ID mapping is missing", () => {
+        const eda = calculateEda({
+            result: {
+                integrity: { status: "passed" },
+                preparedRows: [
+                    {
+                        customerId: null,
+                        amount: "100",
+                        validForSales: true
+                    }
+                ]
+            },
+            mapping: {
+                date: "Order Date",
+                amount: "Sales"
+            }
+        });
+
+        expect(eda.revenueConcentration).toEqual({
+            status: "unavailable",
+            reason: "missing_customer_mapping"
+        });
+
+        // Other EDA results must remain accessible.
+        expect(eda.totalRevenue).toBe("600.00");
+        expect(eda.dailySales).toEqual([]);
+    });
+
+    it("returns unavailable for negative customer net revenue", () => {
+        const eda = calculateEda({
+            result: {
+                integrity: { status: "passed" },
+                preparedRows: [
+                    {
+                        customerId: "C-1",
+                        amount: "500",
+                        validForSales: true
+                    },
+                    {
+                        customerId: "C-2",
+                        amount: "100",
+                        validForSales: true
+                    },
+                    {
+                        customerId: "C-2",
+                        amount: "-150",
+                        validForSales: true
+                    }
+                ]
+            },
+            mapping: {
+                date: "Order Date",
+                amount: "Sales",
+                customerId: "Customer ID"
+            }
+        });
+
+        expect(eda.revenueConcentration).toEqual({
+            status: "unavailable",
+            reason: "negative_customer_revenue"
+        });
+
+        // Unavailable concentration must not break other EDA results.
+        expect(eda.totalRevenue).toBe("600.00");
         expect(eda.salesPerformanceHeatmap).toEqual([]);
     });
 });

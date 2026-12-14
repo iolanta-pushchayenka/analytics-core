@@ -16,6 +16,7 @@ import { calculateMonthlySalesByCategory } from "./calculateMonthlySalesByCatego
 import { calculateDailySalesByCategory } from "./calculateDailySalesByCategory.js";
 import { calculateSalesDistribution } from "./calculateSalesDistribution.js";
 import { buildCorrelationAnalysis } from "./buildCorrelationAnalysis.js";
+import { calculateRevenueConcentration } from "./calculateRevenueConcentration.js";
 
 // Calculate all EDA results using shared JavaScript algorithms.
 export function calculateEda({ result, mapping, columns = [], fullRows = [] }) {
@@ -48,6 +49,12 @@ export function calculateEda({ result, mapping, columns = [], fullRows = [] }) {
         customers.status === "available"
             ? calculateUniqueCustomers(customerRows)
             : null;
+
+    // Calculate customer revenue concentration including returns.
+    const revenueConcentration =
+        result.integrity?.status === "passed"
+            ? calculateRevenueConcentration(result.preparedRows, mapping)
+            : { status: "unavailable", reason: "integrity_not_passed" };
 
     // Calculate dated sales and KPI changes.
     const datedSales = selectAnalysisRows(result, "dailySalesTrends");
@@ -107,6 +114,7 @@ export function calculateEda({ result, mapping, columns = [], fullRows = [] }) {
         numberOfOrders,
         averageOrderValue,
         uniqueCustomers,
+        revenueConcentration,
         monthlyChanges,
         monthlySales,
         dailySales,
