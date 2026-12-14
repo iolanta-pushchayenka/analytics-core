@@ -24,6 +24,7 @@ export {
 
 // Export Exploratory Data Analysis calculations.
 export { calculateEda } from "./eda/calculateEda.js";
+export { calculateRevenueConcentration } from "./eda/calculateRevenueConcentration.js";
 
 // Export automatic CSV column mapping.
 export {
