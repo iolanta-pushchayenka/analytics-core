@@ -67,11 +67,65 @@ jobs:
                   if-no-files-found: error
                   retention-days: 7
 
-    # Job 3: Validate exports and build an installable npm package.
+    # Job 3: Analyze source code and verify the Quality Gate.
+    sonarqube:
+        name: SonarQube Analysis
+        runs-on: ubuntu-latest
+        needs: [code-checks, tests]
+
+        if: github.event_name == 'pull_request' || (github.event_name == 'push' && github.ref == 'refs/heads/main')
+
+        permissions:
+            contents: read
+            id-token: write
+
+        steps:
+            - name: Checkout repository
+              uses: actions/checkout@v6
+              with:
+                  fetch-depth: 0
+
+            - name: Download coverage report
+              uses: actions/download-artifact@v7
+              with:
+                  name: analytics-core-coverage
+                  path: coverage
+
+            - name: Cache SonarQube packages
+              uses: actions/cache@v4
+              with:
+                  path: ~/.sonar/cache
+                  key: ${{ runner.os }}-sonar
+                  restore-keys: ${{ runner.os }}-sonar
+
+            - name: Authenticate with SonarQube Cloud
+              uses: SonarSource/sonarqube-auth-action@b372e2c2930aadfcc4f4399446da1e12772709ad # v1.2.0
+              id: auth
+
+            - name: SonarQube Scan
+              uses: SonarSource/sonarqube-scan-action@70bad232163b09d998ea0707ee80c0ec80798c16 # v8.5.1
+              with:
+                  args: >
+                      -Dsonar.organization=${{ steps.auth.outputs.organization }}
+                      -Dsonar.projectKey=${{ steps.auth.outputs.project-key }}
+                      -Dsonar.sources=src
+                      -Dsonar.javascript.lcov.reportPaths=coverage/lcov.info
+                      -Dsonar.qualitygate.wait=true
+
+    # Job 4: Validate exports and build an installable npm package.
     package:
         name: Build and Package
         runs-on: ubuntu-latest
-        needs: [code-checks, tests]
+
+        needs: [code-checks, tests, sonarqube]
+
+        # Allow skipped analysis, but block failed checks.
+        if: >
+            always() &&
+            needs.code-checks.result == 'success' &&
+            needs.tests.result == 'success' &&
+            (needs.sonarqube.result == 'success' ||
+            needs.sonarqube.result == 'skipped')
 
         steps:
             - name: Checkout repository

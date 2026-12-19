@@ -12,7 +12,7 @@ export default defineConfig({
             exclude: ["node_modules/**", "coverage/**"],
 
             // Generate terminal, HTML and machine-readable reports.
-            reporter: ["text", "html", "json-summary"],
+            reporter: ["text", "html", "json-summary", "lcov"],
 
             // Require at least 70% coverage for every metric.
             thresholds: {
